@@ -32,7 +32,7 @@ ALLOWED_HOSTS = [
     '127.0.0.1',
     'localhost',
     'endanger-resisting-rice.ngrok-free.dev',
-    '.onrender.com',
+    '.railway.com',
 ]
 # Application definition
 INSTALLED_APPS = [
