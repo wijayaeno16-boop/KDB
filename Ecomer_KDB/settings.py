@@ -34,7 +34,7 @@ ALLOWED_HOSTS = [
     "endanger-resisting-rice.ngrok-free.dev",
     ".railway.com",
     ".up.railway.app",
-    "kdb-production-fa64b759.up.railway.app",
+    "kdb-production-8f765d08.up.railway.app",
 ]
 # Application definition
 INSTALLED_APPS = [
