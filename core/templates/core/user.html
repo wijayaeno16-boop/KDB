@@ -1,0 +1,471 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil Akun - Bogor Diecasters</title>
+    <link rel="stylesheet" href="{% static 'core/css/style.css' %}">
+    <style>
+        :root {
+            --bg-deep: #080808;
+            --bg-card: #121212;
+            --accent-orange: #06b6d4;
+            --accent-orange-glow: rgba(255, 123, 0, 0.25);
+            --border-color: #222;
+        }
+
+        body {
+            background-color: var(--bg-deep) !important;
+            color: #f0f0f0 !important;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important;
+            overflow-x: hidden !important;
+            animation: fadeInPage 0.4s ease-out forwards;
+            margin: 0;
+        }
+
+        @keyframes fadeInPage {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .navbar {
+            background: rgba(12, 12, 12, 0.85) !important;
+            backdrop-filter: blur(12px) !important;
+            border-bottom: 1px solid var(--border-color) !important;
+            position: sticky !important;
+            top: 0;
+            z-index: 1000;
+        }
+        .nav-links a {
+            position: relative;
+            transition: color 0.3s ease;
+            color: #ffffff !important; /* Warna default teks putih */
+            text-decoration: none;
+        }
+        .nav-links a:hover {
+            color: #06b6d4 !important; /* Berubah jadi biru saat kursor mendekat */
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: #06b6d4; /* Garis bawah juga jadi biru */
+            transition: width 0.3s ease;
+        }
+        .nav-links a:hover::after { width: 100%; }
+
+        main.content-section {
+            width: 100% !important;
+            max-width: 800px !important;
+            box-sizing: border-box !important;
+            padding: 20px !important;
+            margin: 30px auto !important;
+        }
+        .profile-container {
+            width: 100% !important;
+            box-sizing: border-box !important;
+            background-color: var(--bg-card) !important;
+            border: 1px solid var(--border-color) !important;
+            border-radius: 16px !important;
+            padding: 30px !important;
+            color: #fff !important;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6) !important;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        .profile-container:hover {
+            border-color: rgba(255, 123, 0, 0.4);
+            box-shadow: 0 20px 50px var(--accent-orange-glow);
+        }
+
+        .table-responsive-wrapper {
+            width: 100% !important;
+            overflow-x: auto !important;
+            -webkit-overflow-scrolling: touch !important;
+        }
+
+        /* ================= CSS FLOATING CHAT WIDGET MODERN ================= */
+        .chat-widget-btn {
+            position: fixed !important;
+            bottom: 25px !important;
+            right: 25px !important;
+            background: linear-gradient(135deg, #06b6d4, #ff5500) !important;
+            color: #fff !important;
+            width: 60px !important;
+            height: 60px !important;
+            border-radius: 50% !important;
+            display: flex !important;
+            justify-content: center !important;
+            align-items: center !important;
+            box-shadow: 0 6px 20px rgba(255, 123, 0, 0.4) !important;
+            cursor: pointer !important;
+            z-index: 99999 !important;
+            font-size: 1.5rem !important;
+            transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+        }
+        .chat-widget-btn:hover {
+            transform: scale(1.1) rotate(5deg) !important;
+        }
+        
+        .chat-window {
+            position: fixed !important;
+            bottom: 95px !important;
+            right: 20px !important;
+            width: 90% !important;
+            max-width: 340px !important;
+            height: 460px !important;
+            background: #141414 !important;
+            border: 1px solid var(--border-color) !important;
+            border-radius: 16px !important;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.8) !important;
+            display: none;
+            flex-direction: column !important;
+            z-index: 99998 !important;
+            overflow: hidden !important;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important;
+            animation: popUpChat 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes popUpChat {
+            from { opacity: 0; transform: translateY(15px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .chat-header {
+            background: #1a1a1a !important;
+            padding: 16px !important;
+            color: #fff !important;
+            font-weight: bold !important;
+            display: flex !important;
+            justify-content: space-between !important;
+            align-items: center !important;
+            border-bottom: 1px solid var(--border-color) !important;
+        }
+        .chat-header span { color: var(--accent-orange) !important; }
+        .close-chat {
+            background: none !important;
+            border: none !important;
+            color: #888 !important;
+            font-size: 1.3rem !important;
+            cursor: pointer !important;
+            transition: color 0.2s;
+        }
+        .close-chat:hover { color: #fff !important; }
+        
+        .chat-body {
+            flex: 1 !important;
+            padding: 16px !important;
+            overflow-y: auto !important;
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 12px !important;
+            background: #0a0a0a !important;
+        }
+        .chat-bubble {
+            max-width: 85% !important;
+            padding: 10px 14px !important;
+            border-radius: 12px !important;
+            font-size: 0.85rem !important;
+            line-height: 1.4 !important;
+            word-break: break-word !important;
+        }
+        .chat-bubble.user {
+            background: linear-gradient(135deg, #06b6d4, #ff5500) !important;
+            color: #fff !important;
+            align-self: flex-end !important;
+            border-bottom-right-radius: 3px !important;
+        }
+        .chat-bubble.admin {
+            background: #1c1c1c !important;
+            color: #ddd !important;
+            align-self: flex-start !important;
+            border-bottom-left-radius: 3px !important;
+            border: 1px solid #2a2a2a !important;
+        }
+        
+        .chat-footer {
+            padding: 12px 16px !important;
+            background: #141414 !important;
+            border-top: 1px solid var(--border-color) !important;
+        }
+        .chat-form { display: flex !important; gap: 8px !important; }
+        .chat-input {
+            flex: 1 !important;
+            background: #1a1a1a !important;
+            border: 1px solid #333 !important;
+            color: #fff !important;
+            padding: 10px 14px !important;
+            border-radius: 8px !important;
+            font-size: 0.85rem !important;
+            outline: none !important;
+            transition: border-color 0.3s;
+        }
+        .chat-input:focus { border-color: var(--accent-orange) !important; }
+        .chat-submit {
+            background: linear-gradient(135deg, #06b6d4, #ff5500) !important;
+            color: #fff !important;
+            border: none !important;
+            padding: 8px 16px !important;
+            border-radius: 8px !important;
+            font-weight: bold !important;
+            cursor: pointer !important;
+            transition: opacity 0.2s;
+        }
+        .chat-submit:hover { opacity: 0.9 !important; }
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo-section">
+            <img src="{% static 'core/images/logo-kdb.png' %}" alt="Logo KDB" class="logo-img" onerror="this.style.display='none'" style="height: 60px;">
+        </div>
+        <div class="nav-links">
+            <a href="{% url 'index' %}">BERANDA</a>
+            <a href="{% url 'galeri' %}">GALERI</a>
+            <a href="{% url 'jualan' %}">JUALAN</a>
+            
+            {% if request.user.is_superuser or request.user.is_staff %}
+                <a href="{% url 'dashboard_penjual' %}" style="color: var(--accent-orange); font-weight: bold;">PANEL PENJUAL</a>
+            {% else %}
+                <a href="{% url 'riwayat_transaksi' %}">RIWAYAT TRANSAKSI</a>
+            {% endif %}
+
+            <a href="{% url 'logout' %}" class="btn-keluar" style="background-color: #06b6d4; color: #fff; padding: 6px 14px; border-radius: 8px; font-weight: bold; text-decoration: none;">KELUAR</a>
+        </div>
+    </header>
+
+    <main class="content-section">
+        <div class="profile-container">
+            
+            {% if request.user.is_superuser or request.user.is_staff %}
+                <span style="background: rgba(255,69,0,0.2); color: var(--accent-orange); padding: 6px 14px; border-radius: 20px; font-size: 11px; font-weight: bold; border: 1px solid rgba(255,69,0,0.4); display: inline-block;">ADMIN KDB</span>
+            {% else %}
+                <span style="background: rgba(255,123,0,0.15); color: var(--accent-orange); padding: 6px 14px; border-radius: 20px; font-size: 11px; font-weight: bold; border: 1px solid rgba(255,123,0,0.3); display: inline-block;">MEMBER KDB</span>
+            {% endif %}
+
+            <h2 style="margin-top: 15px; margin-bottom: 25px; font-size: 1.6rem; color: #fff;">Profil Akun</h2>
+            
+            <div style="display: flex; flex-direction: column; gap: 20px; font-size: 15px; color: #ccc;">
+                <!-- Informasi Akun -->
+                <div style="background: #181818; padding: 18px; border-radius: 10px; border: 1px solid #282828; word-break: break-word;">
+                    <strong style="color: var(--accent-orange); display: block; margin-bottom: 6px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px;">Username:</strong>
+                    <span style="font-size: 1.05rem; color: #fff;">{{ user.username }}</span>
+                </div>
+                
+                <div style="background: #181818; padding: 18px; border-radius: 10px; border: 1px solid #282828;">
+                    <form method="POST">
+                        {% csrf_token %}
+                        <strong style="color: var(--accent-orange); display: block; margin-bottom: 8px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px;">Email:</strong>
+                        <input type="email" name="email" value="{{ user.email }}" style="width: 100%; background: #222; color: #fff; border: 1px solid #444; padding: 12px; border-radius: 8px; font-size: 14px; box-sizing: border-box; outline: none; transition: border-color 0.3s;" onfocus="this.style.borderColor='#ff7b00'" onblur="this.style.borderColor='#444'">
+                        <button type="submit" style="margin-top: 12px; background: linear-gradient(135deg, #06b6d4, #ff5500); color: #fff; border: none; padding: 9px 16px; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 13px; box-shadow: 0 4px 12px rgba(255,123,0,0.3); transition: all 0.2s;">Simpan Email</button>
+                    </form>
+                </div>
+
+                <div style="background: #181818; padding: 18px; border-radius: 10px; border: 1px solid #282828;">
+                    <strong style="color: var(--accent-orange); display: block; margin-bottom: 6px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px;">Status Keanggotaan:</strong>
+                    <span style="color: #fff;">
+                        {% if request.user.is_superuser or request.user.is_staff %}
+                            Admin Utama / Pengelola Toko Bogor Diecasters (KDB)
+                        {% else %}
+                            Member Resmi / Kolektor Bogor Diecasters (KDB)
+                        {% endif %}
+                    </span>
+                </div>
+
+                <!-- KHUSUS MEMBER: Poin Belanja & Diskon -->
+                {% if not request.user.is_superuser and not request.user.is_staff %}
+                <div style="background: #181818; padding: 20px; border-radius: 10px; border: 1px solid rgba(255, 123, 0, 0.4); box-shadow: 0 4px 15px rgba(255,123,0,0.1);">
+                    <h3 style="color: var(--accent-orange); margin-top: 0; margin-bottom: 12px; font-size: 1.1rem;">🎁 Poin Belanja & Diskon Anda</h3>
+                    <p style="margin: 6px 0;"><strong>Total Poin:</strong> <span style="color: #4cd137; font-size: 1.1em; font-weight: bold;">{{ total_poin }} Poin</span></p>
+                    <p style="margin: 6px 0;"><strong>Nilai Diskon:</strong> <span style="color: #fff; font-weight: bold;">Rp {{ nilai_rupiah_poin|floatformat:0 }}</span></p>
+                    <small style="color: #888; display: block; margin-top: 10px; line-height: 1.4;">*Poin didapat dari riwayat belanja dan dapat digunakan sebagai potongan harga saat checkout produk.</small>
+                </div>
+                {% endif %}
+
+                <!-- KHUSUS MEMBER: Riwayat Pesanan & Resi Pengiriman -->
+                {% if not request.user.is_superuser and not request.user.is_staff %}
+                <div style="background: #181818; padding: 20px; border-radius: 10px; border: 1px solid #282828;">
+                    <strong style="color: var(--accent-orange); display: block; margin-bottom: 15px; font-size: 1.1rem;">📦 Riwayat Pesanan & Resi Pengiriman Anda:</strong>
+                    
+                    {% if transaksis %}
+                        <div style="display: flex; flex-direction: column; gap: 14px;">
+                            {% for trx in transaksis %}
+                            <div style="background: #141414; padding: 15px; border-radius: 8px; border: 1px solid #2a2a2a; font-size: 14px; word-break: break-word;">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 6px; flex-wrap: wrap; gap: 6px;">
+                                    <span style="color: #fff; font-weight: bold; font-size: 1rem;">{{ trx.produk_nama }}</span>
+                                    <span style="color: var(--accent-orange); font-weight: bold;">Rp {{ trx.harga }}</span>
+                                </div>
+                                <div style="font-size: 12px; color: #888; margin-bottom: 12px;">
+                                    Tanggal Pesan: {{ trx.tanggal_pesan|date:"d M Y, H:i" }}
+                                </div>
+                                <div style="background: #1a1a1a; padding: 12px; border-radius: 6px; display: flex; justify-content: space-between; align-items: center; border: 1px solid #282828; margin-bottom: 12px; flex-wrap: wrap; gap: 8px;">
+                                    <div>
+                                        <span style="color: #777; font-size: 11px; display: block;">Kurir:</span>
+                                        <strong style="color: #4db6ac; font-size: 0.9rem;">{{ trx.kurir|default:"Belum diatur penjual" }}</strong>
+                                    </div>
+                                    <div style="text-align: right;">
+                                        <span style="color: #777; font-size: 11px; display: block;">Nomor Resi:</span>
+                                        <strong style="color: #06b6d4; font-size: 0.9rem;">{{ trx.no_resi|default:"Belum ada resi" }}</strong>
+                                    </div>
+                                </div>
+
+                                <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px; border-top: 1px solid #222; padding-top: 10px; flex-wrap: wrap; gap: 8px;">
+                                    <div>
+                                        <span style="color: #777; font-size: 11px; display: block;">Status:</span>
+                                        {% if trx.status == 'Selesai' %}
+                                            <span style="color: #4caf50; font-weight: bold; font-size: 0.9rem;">✔ Pesanan Selesai</span>
+                                        {% else %}
+                                            <span style="color: var(--accent-orange); font-weight: bold; font-size: 0.9rem;">📦 Sedang Dikirim</span>
+                                        {% endif %}
+                                    </div>
+
+                                    {% if trx.status != 'Selesai' and trx.no_resi %}
+                                        <a href="{% url 'konfirmasi_diterima' trx.pk %}" style="background: #4caf50; color: #fff; padding: 6px 14px; border-radius: 6px; text-decoration: none; font-size: 12px; font-weight: bold; transition: opacity 0.2s;" onclick="return confirm('Apakah Anda yakin pesanan sudah diterima?')">Pesanan Diterima</a>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <p style="color: #777; font-size: 14px; text-align: center; margin: 20px 0;">Belum ada riwayat pesanan produk yang Anda lakukan.</p>
+                    {% endif %}
+                </div>
+                {% endif %}
+
+            </div>
+
+            <div style="margin-top: 35px; display: flex; gap: 12px; flex-wrap: wrap;">
+                <a href="{% url 'jualan' %}" style="flex: 1; min-width: 140px; text-align: center; text-decoration: none; padding: 12px; background: #222; color: #fff; border-radius: 10px; font-size: 14px; border: 1px solid #333; font-weight: bold;">Kembali ke Jualan</a>
+                {% if request.user.is_superuser or request.user.is_staff %}
+                    <a href="{% url 'dashboard_penjual' %}" style="flex: 1; min-width: 140px; text-align: center; text-decoration: none; padding: 12px; background: linear-gradient(135deg, #06b6d4, #ff5500); color: #fff; font-weight: bold; border-radius: 10px; font-size: 14px; box-shadow: 0 4px 12px rgba(255,123,0,0.3);">Panel Penjual</a>
+                {% endif %}
+            </div>
+        </div>
+    </main>
+
+    <!-- ================= FLOATING CHAT BOT WIDGET ================= -->
+    {% if not request.user.is_superuser and not request.user.is_staff %}
+    <div class="chat-widget-btn" onclick="toggleChat()" title="Live Chat KDB">
+        💬
+    </div>
+
+    <div class="chat-window" id="chatWindow">
+        <div class="chat-header" id="chat-box">
+            <div>Chat <span>Bogor Diecasters</span></div>
+            <button class="close-chat" onclick="toggleChat()">&times;</button>
+        </div>
+        <div class="chat-body" id="chatBody">
+            <div class="chat-bubble admin">
+                Halo! Ada yang bisa dibantu terkait produk diecast atau pesanan Anda di KDB? 😊
+            </div>
+
+            {% for c in chats %}
+                {% if c.pengirim == request.user %}
+                    <div class="chat-bubble user" onclick="toggleMenu('{{ c.pk }}')" style="display: flex; flex-direction: column; gap: 4px; align-items: flex-end; cursor: pointer;" title="Klik untuk Edit/Hapus">
+                        <div id="text-chat-{{ c.pk }}" style="word-break: break-word; text-align: right; width: 100%;">
+                            {{ c.isi_pesan }}
+                        </div>
+                        
+                        <form id="form-edit-{{ c.pk }}" action="{% url 'edit_chat' c.pk %}" method="POST" onclick="event.stopPropagation();" style="display: none; width: 100%; margin-top: 2px;">
+                            {% csrf_token %}
+                            <input type="text" name="isi_pesan" value="{{ c.isi_pesan }}" style="width: 100%; background: #1a1a1a; color: #fff; border: 1px solid var(--accent-orange); padding: 6px 10px; border-radius: 6px; font-size: 0.8rem; outline: none; box-sizing: border-box;" required>
+                            <div style="display: flex; gap: 6px; margin-top: 6px; justify-content: flex-end;">
+                                <button type="button" onclick="batalEdit('{{ c.pk }}')" style="background: #333; color: #fff; border: none; padding: 3px 8px; border-radius: 4px; font-size: 0.7rem; cursor: pointer;">Batal</button>
+                                <button type="submit" style="background: var(--accent-orange); color: #fff; border: none; padding: 3px 8px; border-radius: 4px; font-size: 0.7rem; cursor: pointer; font-weight: bold;">Simpan</button>
+                            </div>
+                        </form>
+
+                        <div id="action-btns-{{ c.pk }}" style="display: none; gap: 8px; font-size: 0.7rem; border-top: 1px solid rgba(255,255,255,0.2); padding-top: 4px; margin-top: 4px; width: 100%; justify-content: flex-end;">
+                            <button onclick="event.stopPropagation(); bukaEdit('{{ c.pk }}')" title="Edit Pesan" style="background: rgba(0,0,0,0.2); color: #fff; border: none; cursor: pointer; padding: 2px 8px; border-radius: 4px;">Edit</button>
+                            <a href="{% url 'hapus_chat' c.pk %}" onclick="return confirm('Yakin ingin menghapus pesan ini?')" title="Hapus Pesan" style="background: rgba(0,0,0,0.2); color: #ffdddd; border: none; cursor: pointer; padding: 2px 8px; border-radius: 4px; text-decoration: none;">Hapus</a>
+                        </div>
+                    </div>
+                {% else %}
+                    <div class="chat-bubble admin">
+                        {{ c.isi_pesan }}
+                    </div>
+                {% endif %}
+            {% endfor %}
+        </div>
+        <div class="chat-footer">
+            {% if user.is_authenticated %}
+            <form action="{% url 'kirim_chat' %}" method="POST" class="chat-form" onsubmit="localStorage.setItem('chatOpen', 'true');">
+                {% csrf_token %}
+                <input type="text" name="isi_pesan" placeholder="Ketik pesan..." class="chat-input" required autocomplete="off">
+                <button type="submit" class="chat-submit">Kirim</button>
+            </form>
+            {% else %}
+            <div style="text-align: center; font-size: 0.8rem; color: #888;">
+                <a href="{% url 'login' %}" style="color: var(--accent-orange); text-decoration: none;">Login</a> untuk mulai mengirim pesan.
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <script>
+        function toggleChat() {
+            const win = document.getElementById('chatWindow');
+            if (win.style.display === 'flex') {
+                win.style.display = 'none';
+                localStorage.setItem('chatOpen', 'false');
+            } else {
+                win.style.display = 'flex';
+                localStorage.setItem('chatOpen', 'true');
+                const body = document.getElementById('chatBody');
+                body.scrollTop = body.scrollHeight;
+            }
+        }
+
+        function toggleMenu(id) {
+            const btns = document.getElementById('action-btns-' + id);
+            if (btns) {
+                btns.style.display = btns.style.display === 'flex' ? 'none' : 'flex';
+            }
+        }
+
+        function bukaEdit(id) {
+            document.getElementById('text-chat-' + id).style.display = 'none';
+            document.getElementById('action-btns-' + id).style.display = 'none';
+            document.getElementById('form-edit-' + id).style.display = 'block';
+        }
+
+        function batalEdit(id) {
+            document.getElementById('form-edit-' + id).style.display = 'none';
+            document.getElementById('text-chat-' + id).style.display = 'block';
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            if (localStorage.getItem('chatOpen') === 'true' || window.location.hash === '#chat-box') {
+                const win = document.getElementById('chatWindow');
+                if (win) {
+                    win.style.display = 'flex';
+                    localStorage.setItem('chatOpen', 'true');
+                    const body = document.getElementById('chatBody');
+                    if (body) {
+                        setTimeout(() => {
+                            body.scrollTop = body.scrollHeight;
+                        }, 50);
+                    }
+                }
+            }
+        });
+    </script>
+    {% endif %}
+
+    <!-- Skrip Inisialisasi Google Translate -->
+    <script type="text/javascript">
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({
+                pageLanguage: 'id',
+                includedLanguages: 'en,id',
+                layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+            }, 'google_translate_element');
+        }
+    </script>
+    <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+</body>
+</html>

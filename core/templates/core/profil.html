@@ -1,0 +1,466 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KDB - Panel Member / Profil</title>
+    <!-- Memanggil CSS Eksternal -->
+    <link rel="stylesheet" href="{% static 'core/css/style.css' %}">
+    <style>
+        :root {
+            --bg-deep: #0b0b0b;
+            --bg-card: #161616;
+            --bg-input: #222;
+            --accent-orange: #00d2ff; /* Diubah menjadi warna biru terang */
+            --accent-orange-glow: rgba(0, 210, 255, 0.3);
+            --border-color: #222;
+        }
+
+        body {
+            background-color: var(--bg-deep) !important;
+            color: #ffffff !important;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important;
+            animation: fadeInPage 0.4s ease-out forwards;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        @keyframes fadeInPage {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .navbar {
+            background: rgba(11, 11, 11, 0.85) !important;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color) !important;
+            position: sticky !important;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            position: relative;
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-links a:hover {
+            color: var(--accent-orange);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: var(--accent-orange);
+            transition: width 0.3s ease;
+        }
+        .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+
+        .profile-container {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 30px;
+        }
+        @media (max-width: 768px) {
+            .profile-container { grid-template-columns: 1fr; }
+        }
+
+        /* Kartu Profil & Pengaturan dengan Efek Interaktif */
+        .profile-card, .settings-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 30px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        .profile-card:hover, .settings-card:hover {
+            border-color: rgba(0, 210, 255, 0.4);
+            box-shadow: 0 12px 30px var(--accent-orange-glow);
+        }
+
+        .profile-card {
+            text-align: center;
+            height: fit-content;
+        }
+        .profile-avatar {
+            width: 100px; height: 100px;
+            background-color: var(--accent-orange);
+            color: #000;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            font-weight: bold;
+            margin: 0 auto 20px auto;
+            box-shadow: 0 6px 20px var(--accent-orange-glow);
+            transition: transform 0.3s ease;
+        }
+        .profile-card:hover .profile-avatar {
+            transform: scale(1.05);
+        }
+
+        .profile-card h3 { margin: 0 0 5px 0; font-size: 22px; }
+        .profile-card p { color: #888; font-size: 14px; margin-bottom: 20px; }
+
+        .settings-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .settings-card h3 { margin-top: 0; color: var(--accent-orange); margin-bottom: 20px; font-size: 20px; }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; font-size: 13px; color: #aaa; margin-bottom: 6px; }
+        .form-group input {
+            width: 100%;
+            padding: 11px 15px;
+            background-color: var(--bg-input);
+            border: 1px solid #333;
+            border-radius: 8px;
+            color: #fff;
+            font-size: 14px;
+            outline: none;
+            box-sizing: border-box;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        .form-group input:focus { 
+            border-color: var(--accent-orange); 
+            box-shadow: 0 0 8px rgba(0, 210, 255, 0.25);
+        }
+
+        .btn-save {
+            background-color: var(--accent-orange);
+            color: #000;
+            border: none;
+            padding: 11px 22px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: opacity 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .btn-save:hover { 
+            opacity: 0.9; 
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px var(--accent-orange-glow);
+        }
+
+        .btn-nav-custom {
+            display: block;
+            width: 100%;
+            padding: 11px;
+            margin-top: 10px;
+            background-color: var(--bg-input);
+            color: #fff;
+            border: 1px solid #444;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            text-align: center;
+            box-sizing: border-box;
+            transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+        }
+        .btn-nav-custom:hover { 
+            background-color: #2a2a2a; 
+            border-color: var(--accent-orange);
+            transform: translateY(-2px);
+        }
+
+        /* ================= CSS FLOATING CHAT WIDGET ================= */
+        .chat-widget-btn {
+            position: fixed !important;
+            bottom: 25px !important;
+            right: 25px !important;
+            background: var(--accent-orange) !important;
+            color: #000 !important;
+            width: 60px !important;
+            height: 60px !important;
+            border-radius: 50% !important;
+            display: flex !important;
+            justify-content: center !important;
+            align-items: center !important;
+            box-shadow: 0 6px 20px var(--accent-orange-glow) !important;
+            cursor: pointer !important;
+            z-index: 99999 !important;
+            font-size: 1.5rem !important;
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+        }
+        .chat-widget-btn:hover {
+            transform: scale(1.1) rotate(5deg) !important;
+        }
+
+        .chat-window {
+            position: fixed !important;
+            bottom: 95px !important;
+            right: 25px !important;
+            width: 330px !important;
+            height: 450px !important;
+            background: var(--bg-card) !important;
+            border: 1px solid #282828 !important;
+            border-radius: 14px !important;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.7) !important;
+            display: none;
+            flex-direction: column !important;
+            z-index: 99998 !important;
+            overflow: hidden !important;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important;
+            transform-origin: bottom right;
+        }
+
+        @keyframes chatPopup {
+            from { opacity: 0; transform: scale(0.85) translateY(15px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .chat-window.active {
+            display: flex !important;
+            animation: chatPopup 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .chat-header {
+            background: #1e1e1e !important;
+            padding: 15px !important;
+            color: #fff !important;
+            font-weight: bold !important;
+            display: flex !important;
+            justify-content: space-between !important;
+            align-items: center !important;
+            border-bottom: 1px solid #282828 !important;
+        }
+        .chat-header span { color: var(--accent-orange) !important; }
+        .close-chat {
+            background: none !important;
+            border: none !important;
+            color: #aaa !important;
+            font-size: 1.2rem !important;
+            cursor: pointer !important;
+            transition: color 0.2s ease;
+        }
+        .close-chat:hover { color: #fff !important; }
+        
+        .chat-body {
+            flex: 1 !important;
+            padding: 15px !important;
+            overflow-y: auto !important;
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 10px !important;
+            background: #0d0d0d !important;
+        }
+        .chat-bubble {
+            max-width: 80% !important;
+            padding: 10px 14px !important;
+            border-radius: 10px !important;
+            font-size: 0.85rem !important;
+            line-height: 1.4 !important;
+        }
+        .chat-bubble.user {
+            background: var(--accent-orange) !important;
+            color: #000 !important;
+            font-weight: 500;
+            align-self: flex-end !important;
+            border-bottom-right-radius: 2px !important;
+        }
+        .chat-bubble.admin {
+            background: #222 !important;
+            color: #ddd !important;
+            align-self: flex-start !important;
+            border-bottom-left-radius: 2px !important;
+            border: 1px solid #333 !important;
+        }
+        .chat-footer {
+            padding: 12px !important;
+            background: var(--bg-card) !important;
+            border-top: 1px solid #282828 !important;
+        }
+        .chat-form { display: flex !important; gap: 8px !important; }
+        .chat-input {
+            flex: 1 !important;
+            background: var(--bg-input) !important;
+            border: 1px solid #444 !important;
+            color: #fff !important;
+            padding: 8px 12px !important;
+            border-radius: 6px !important;
+            font-size: 0.85rem !important;
+            outline: none !important;
+            transition: border-color 0.2s ease;
+        }
+        .chat-input:focus { border-color: var(--accent-orange) !important; }
+        .chat-submit {
+            background: var(--accent-orange) !important;
+            color: #000 !important;
+            border: none !important;
+            padding: 8px 14px !important;
+            border-radius: 6px !important;
+            font-weight: bold !important;
+            cursor: pointer !important;
+            transition: opacity 0.2s ease;
+        }
+        .chat-submit:hover { opacity: 0.85 !important; }
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo-section">
+            <img src="{% static 'core/images/logo-kdb.png' %}" alt="Logo KDB" class="logo-img" onerror="this.style.display='none'" style="height: 60px;">
+        </div>
+        <div class="nav-links">
+            <a href="{% url 'index' %}">BERANDA</a>
+            <a href="{% url 'galeri' %}">GALERI</a>
+            <a href="{% url 'jualan' %}">JUALAN</a>
+            <a href="{% url 'riwayat' %}">RIWAYAT TRANSAKSI</a>
+            <a href="{% url 'profil' %}" class="active">PROFIL AKUN</a>
+            
+            {% if user.is_authenticated %}
+                <a href="{% url 'logout' %}" class="btn-keluar" style="color: var(--accent-orange);">KELUAR</a>
+            {% else %}
+                <a href="{% url 'login' %}" class="btn-masuk" style="color: var(--accent-orange);">MASUK</a>
+            {% endif %}
+        </div>
+    </header>
+
+    <main class="content-section" style="padding: 40px; max-width: 1100px; margin: 0 auto;">
+        <h1>PANEL <span class="text-orange" style="color: var(--accent-orange);">MEMBER</span></h1>
+        <p class="hero-desc" style="color: #888; margin-bottom: 40px;">Kelola informasi identitas dan keamanan akun komunitas Anda.</p>
+
+        <div class="profile-container">
+            <!-- Kartu Informasi Singkat -->
+            <div class="profile-card">
+                <div class="profile-avatar">
+                    {% if user.is_authenticated %}
+                        {{ user.username|slice:":1"|upper }}
+                    {% else %}
+                        U
+                    {% endif %}
+                </div>
+                <h3>{% if user.is_authenticated %}{{ user.username }}{% else %}Tamu Undangan{% endif %}</h3>
+                <p>{% if user.is_authenticated %}{{ user.email|default:"email@domain.com" }}{% else %}Silakan login terlebih dahulu{% endif %}</p>
+                <div class="badge-member" style="color: var(--accent-orange); font-weight: bold; margin-bottom: 20px;">Anggota Komunitas KDB</div>
+
+                <!-- Tombol Navigasi Pintasan -->
+                <a href="{% url 'jualan' %}" class="btn-nav-custom">Kembali ke Jualan</a>
+                {% if user.is_authenticated and user.is_staff %}
+                    <a href="{% url 'dashboard_penjual' %}" class="btn-nav-custom" style="background-color: var(--accent-orange); color: #000; border-color: var(--accent-orange);">Buka Panel Penjual</a>
+                {% endif %}
+            </div>
+
+            <!-- Wrapper Form (Edit Profil & Ganti Sandi) -->
+            <div class="settings-wrapper">
+                <!-- Kartu Edit Data Profil -->
+                <div class="settings-card">
+                    <h3>Pengaturan Informasi Akun</h3>
+                    <form onsubmit="event.preventDefault(); alert('Perubahan profil berhasil disimpan!');">
+                        <div class="form-group">
+                            <label>Nama Pengguna (Username)</label>
+                            <input type="text" value="{% if user.is_authenticated %}{{ user.username }}{% endif %}" placeholder="Username Anda">
+                        </div>
+                        <div class="form-group">
+                            <label>Alamat Email</label>
+                            <input type="email" value="{% if user.is_authenticated %}{{ user.email }}{% endif %}" placeholder="email@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label>Nomor Telepon / WhatsApp</label>
+                            <input type="text" placeholder="Contoh: 081234567890">
+                        </div>
+                        <div class="form-group">
+                            <label>Domisili / Kota</label>
+                            <input type="text" value="Bogor" placeholder="Kota domisili Anda">
+                        </div>
+                        <button type="submit" class="btn-save">Simpan Perubahan</button>
+                    </form>
+                </div>
+
+                <!-- Kartu Ganti Kata Sandi -->
+                <div class="settings-card">
+                    <h3>Ganti Kata Sandi</h3>
+                    <form onsubmit="event.preventDefault(); alert('Kata sandi berhasil diperbarui!');">
+                        <div class="form-group">
+                            <label>Kata Sandi Lama</label>
+                            <input type="password" placeholder="Masukkan sandi saat ini">
+                        </div>
+                        <div class="form-group">
+                            <label>Kata Sandi Baru</label>
+                            <input type="password" placeholder="Masukkan sandi baru">
+                        </div>
+                        <div class="form-group">
+                            <label>Konfirmasi Kata Sandi Baru</label>
+                            <input type="password" placeholder="Ulangi sandi baru">
+                        </div>
+                        <button type="submit" class="btn-save">Perbarui Sandi</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ================= FLOATING CHAT BOT WIDGET ================= -->
+    <div class="chat-widget-btn" onclick="toggleChat()" title="Live Chat KDB">
+        💬
+    </div>
+
+    <div class="chat-window" id="chatWindow">
+        <div class="chat-header">
+            <div>Chat <span>Bogor Diecasters</span></div>
+            <button class="close-chat" onclick="toggleChat()">&times;</button>
+        </div>
+        <div class="chat-body" id="chatBody">
+            <div class="chat-bubble admin">
+                Halo! Ada yang bisa dibantu terkait produk diecast atau pesanan Anda di KDB? 😊
+            </div>
+        </div>
+        <div class="chat-footer">
+            {% if user.is_authenticated %}
+            <form action="{% url 'kirim_chat' %}" method="POST" class="chat-form">
+                {% csrf_token %}
+                <input type="text" name="isi_pesan" placeholder="Ketik pesan..." class="chat-input" required autocomplete="off">
+                <button type="submit" class="chat-submit">Kirim</button>
+            </form>
+            {% else %}
+            <div style="text-align: center; font-size: 0.8rem; color: #888;">
+                <a href="{% url 'login' %}" style="color: var(--accent-orange); text-decoration: none;">Login</a> untuk mulai mengirim pesan.
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <script>
+        function toggleChat() {
+            const win = document.getElementById('chatWindow');
+            if (win.classList.contains('active')) {
+                win.classList.remove('active');
+                setTimeout(() => {
+                    win.style.display = 'none';
+                }, 250);
+            } else {
+                win.style.display = 'flex';
+                win.classList.add('active');
+                const body = document.getElementById('chatBody');
+                body.scrollTop = body.scrollHeight;
+            }
+        }
+    </script>
+    <!-- ================= END CHAT BOT WIDGET ================= -->
+
+</body>
+</html>

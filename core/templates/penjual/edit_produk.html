@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Produk - Bogor Diecasters</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'core/css/style.css' %}">
+    <style>
+        :root {
+            --bg-deep: #080808;
+            --bg-card: #121212;
+            --accent-orange: #06b6d4;
+            --accent-orange-glow: rgba(255, 123, 0, 0.25);
+            --border-color: #222;
+        }
+
+        body {
+            background-color: var(--bg-deep) !important;
+            color: #f0f0f0 !important;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important;
+            animation: fadeInPage 0.4s ease-out forwards;
+            margin: 0;
+            padding: 0;
+        }
+
+        @keyframes fadeInPage {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .form-wrapper {
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
+
+        .form-box { 
+            background-color: var(--bg-card); 
+            border: 1px solid var(--border-color); 
+            border-radius: 16px; 
+            padding: 35px; 
+            width: 100%;
+            max-width: 600px; 
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .form-box:hover {
+            border-color: rgba(255, 123, 0, 0.4);
+            box-shadow: 0 20px 50px var(--accent-orange-glow);
+        }
+
+        .form-box p { 
+            margin-bottom: 22px; 
+            display: flex; 
+            flex-direction: column; 
+            gap: 8px; 
+            font-size: 14px; 
+        }
+
+        .form-box label {
+            font-weight: 600;
+            color: #ddd;
+        }
+
+        .form-box input[type="text"], 
+        .form-box input[type="number"], 
+        .form-box input[type="url"],
+        .form-box textarea, 
+        .form-box select {
+            width: 100%; 
+            padding: 12px 15px; 
+            background-color: #1a1a1a; 
+            border: 1px solid #333; 
+            border-radius: 10px; 
+            color: #fff; 
+            font-size: 14px; 
+            outline: none;
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+        }
+
+        .form-box input:focus, .form-box textarea:focus, .form-box select:focus { 
+            border-color: var(--accent-orange); 
+            background-color: #202020;
+            box-shadow: 0 0 0 3px var(--accent-orange-glow);
+        }
+
+        .form-box input[type="file"] {
+            color: #fff;
+            padding: 10px 0;
+            font-size: 13px;
+        }
+
+        .helptext {
+            font-size: 12px;
+            color: #777;
+        }
+
+        .btn-kembali {
+            background: #222;
+            color: #fff;
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-weight: bold;
+            text-decoration: none;
+            text-align: center;
+            flex: 1;
+            border: 1px solid #333;
+            transition: all 0.25s ease;
+        }
+        .btn-kembali:hover {
+            background: #2a2a2a;
+            border-color: #555;
+        }
+
+        .btn-simpan {
+            background: linear-gradient(135deg, #06b6d4, #1d4ed8);
+            color: #fff;
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-weight: bold;
+            text-decoration: none;
+            text-align: center;
+            flex: 1;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 123, 0, 0.3);
+            transition: all 0.25s ease;
+        }
+        .btn-simpan:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.1);
+            box-shadow: 0 6px 20px rgba(255, 123, 0, 0.4);
+        }
+    </style>
+</head>
+<body>
+    <div class="form-wrapper">
+        <div class="form-box">
+            <span class="badge-hero" style="background: rgba(255,123,0,0.15); color: #06b6d4; padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: bold; border: 1px solid rgba(255,123,0,0.3); display: inline-block; margin-bottom: 15px;">FORMULIR EDIT</span>
+            <h2 style="margin-top: 0; margin-bottom: 25px; font-size: 1.6rem; color: #fff;">Edit Produk Diecast</h2>
+            
+            <form method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+                
+                <!-- Render form Django secara umum -->
+                {{ form.as_p }}
+
+                <!-- Tambahan Input Khusus untuk Link URL Gambar -->
+                <p>
+                    <label for="id_gambar_url">Atau Masukkan Link URL Gambar:</label>
+                    <input type="url" name="gambar_url" id="id_gambar_url" placeholder="https://contoh.com/gambar-diecast.jpg">
+                    <span class="helptext">Opsional: Isi jika ingin menggunakan gambar langsung dari link internet alih-alih upload file.</span>
+                </p>
+
+                <div style="display: flex; gap: 15px; margin-top: 35px;">
+                    <a href="{% url 'dashboard_penjual' %}" class="btn-kembali">Kembali</a>
+                    <button type="submit" class="btn-simpan">Simpan Perubahan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

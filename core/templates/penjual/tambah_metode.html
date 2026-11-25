@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kelola Metode Pembayaran - KDB Admin</title>
+    <style>
+        :root {
+            --bg-deep: #080808;
+            --bg-card: #121212;
+            --accent-orange: #06b6d4;
+            --accent-orange-glow: rgba(255, 123, 0, 0.25);
+            --border-color: #222;
+        }
+        * { box-sizing: border-box; }
+        body {
+            background-color: var(--bg-deep);
+            color: #ffffff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0; padding: 40px 20px;
+            display: flex; justify-content: center; align-items: center; min-height: 100vh;
+        }
+        .form-container {
+            max-width: 600px; width: 100%;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px; padding: 35px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+        }
+        h2 { color: #fff; margin-top: 0; margin-bottom: 25px; font-size: 1.6rem; border-left: 4px solid var(--accent-orange); padding-left: 12px; }
+        label { display: block; margin-bottom: 8px; font-weight: 600; font-size: 14px; color: #ddd; }
+        input[type="text"], select {
+            width: 100%; padding: 12px 15px; background-color: #1a1a1a;
+            border: 1px solid #333; border-radius: 10px; color: #fff; font-size: 14px; margin-bottom: 22px; outline: none;
+        }
+        input[type="text"]:focus, select:focus { border-color: var(--accent-orange); background-color: #202020; }
+        .btn-submit {
+            background: linear-gradient(135deg, #06b6d4, #1d4ed8); color: #fff;
+            padding: 13px 20px; border: none; border-radius: 10px; font-weight: bold;
+            font-size: 15px; cursor: pointer; width: 100%; box-shadow: 0 4px 15px rgba(255, 123, 0, 0.3);
+        }
+        .btn-kembali { display: inline-block; margin-top: 20px; color: #888; text-decoration: none; font-size: 14px; }
+        .btn-kembali:hover { color: var(--accent-orange); }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h2>Tambah Metode Pembayaran / No. WhatsApp</h2>
+        <form method="POST">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn-submit">Simpan Metode Pembayaran</button>
+        </form>
+        <a href="{% url 'dashboard_penjual' %}" class="btn-kembali">&larr; Kembali ke Dashboard</a>
+    </div>
+</body>
+</html>

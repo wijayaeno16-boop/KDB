@@ -1,0 +1,32 @@
+from django import forms
+from .models import Produk, Transaksi
+from .models import MemberKDB
+from .models import MetodePembayaran
+
+class ProdukForm(forms.ModelForm):
+    class Meta:
+        model = Produk
+        fields = ['nama_produk', 'harga', 'stok', 'deskripsi', 'gambar']
+
+class TransaksiForm(forms.ModelForm):
+    class Meta:
+        model = Transaksi
+        fields = [
+            'produk_nama', 'harga', 'nama_lengkap', 
+            'wilayah', 'alamat', 'metode_pembayaran', 'bukti_pembayaran'
+        ]
+
+class MemberKDBForm(forms.ModelForm):
+    class Meta:
+        model = MemberKDB
+        fields = ['nama', 'peran', 'foto', 'bio']
+        widgets = {
+            'nama': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Nama Anggota'}),
+            'peran': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Contoh: Kolektor Senior / Builder'}),
+            'bio': forms.Textarea(attrs={'class': 'form-control', 'rows': 3, 'placeholder': 'Bio singkat...'}),
+        }
+
+class MetodePembayaranForm(forms.ModelForm):
+    class Meta:
+        model = MetodePembayaran
+        fields = ['nama_metode', 'nomor_tujuan', 'pemilik', 'is_aktif']

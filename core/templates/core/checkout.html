@@ -1,0 +1,220 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - Bogor Diecasters</title>
+    <link rel="stylesheet" href="{% static 'core/css/style.css' %}">
+    <style>
+        :root {
+            --bg-deep: #0f0f0f;
+            --bg-card: #161616;
+            --bg-input: #1a1a1a;
+            --accent-orange: #06b6d4;
+            --accent-orange-glow: rgba(255, 123, 0, 0.3);
+            --border-color: #222;
+        }
+
+        body {
+            background-color: var(--bg-deep) !important;
+            color: #fff !important;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important;
+            margin: 0;
+            padding: 20px 0;
+            animation: fadeInPage 0.4s ease-out forwards;
+            overflow-x: hidden;
+        }
+
+        @keyframes fadeInPage {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .checkout-card {
+            max-width: 600px;
+            margin: 20px auto;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 35px;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.6);
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        .checkout-card:hover {
+            border-color: rgba(255, 123, 0, 0.4);
+            box-shadow: 0 16px 45px var(--accent-orange-glow);
+        }
+
+        .form-control-custom {
+            width: 100%;
+            padding: 12px 15px;
+            background-color: var(--bg-input);
+            border: 1px solid #333;
+            border-radius: 8px;
+            color: #fff;
+            font-size: 14px;
+            outline: none;
+            box-sizing: border-box;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        .form-control-custom:focus {
+            border-color: var(--accent-orange);
+            box-shadow: 0 0 8px rgba(255, 123, 0, 0.25);
+        }
+
+        textarea.form-control-custom {
+            resize: vertical;
+        }
+
+        .btn-action-back {
+            flex: 1;
+            text-align: center;
+            text-decoration: none;
+            padding: 14px;
+            background: #282828;
+            color: #fff;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: background 0.2s ease, transform 0.2s ease;
+        }
+        .btn-action-back:hover {
+            background: #383838;
+            transform: translateY(-2px);
+        }
+
+        .btn-action-submit {
+            flex: 2;
+            border: none;
+            cursor: pointer;
+            padding: 14px;
+            background: var(--accent-orange);
+            color: #000;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 15px;
+            transition: opacity 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .btn-action-submit:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px var(--accent-orange-glow);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Menyimpan data harga dan potongan ke dalam atribut data HTML agar aman dibaca JS -->
+    <div id="checkoutData" data-harga="{{ produk.harga }}" data-potongan="{{ nilai_maks_potongan|default:0 }}" class="checkout-card">
+        <h2 style="margin-top: 0; color: var(--accent-orange); margin-bottom: 20px; font-size: 24px;">Formulir Checkout Pesanan</h2>
+
+        <!-- Ringkasan Produk -->
+        <div style="background: var(--bg-input); padding: 16px; border-radius: 10px; border: 1px solid #333; margin-bottom: 20px;">
+            <p style="margin: 5px 0;"><strong>Produk:</strong> {{ produk.nama_produk }}</p>
+            <p style="margin: 5px 0;"><strong>Harga Produk:</strong> Rp {{ produk.harga }}</p>
+            <p style="margin: 5px 0;"><strong>Status:</strong> <span style="color: #28a745; font-weight: bold;">Ready Stock</span></p>
+        </div>
+
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            
+            <div style="margin-bottom: 15px;">
+                <label style="display: block; margin-bottom: 6px; font-size: 13px; color: #aaa;">Nama Lengkap:</label>
+                <input type="text" name="nama_lengkap" placeholder="Masukkan nama lengkap penerima..." required class="form-control-custom">
+            </div>
+
+            <div style="margin-bottom: 15px;">
+                <label style="display: block; margin-bottom: 6px; font-size: 13px; color: #aaa;">Wilayah Pengiriman:</label>
+                <select name="wilayah" required class="form-control-custom">
+                    <option value="">-- Pilih Wilayah Pengiriman --</option>
+                    <option value="bogor">Kota / Kabupaten Bogor</option>
+                    <option value="jabodetabek">Jabodetabek</option>
+                    <option value="luar_jabodetabek">Luar Jabodetabek</option>
+                </select>
+            </div>
+
+            <div style="margin-bottom: 20px;">
+                <label style="display: block; margin-bottom: 6px; font-size: 13px; color: #aaa;">Alamat Pengiriman Lengkap:</label>
+                <textarea name="alamat" rows="3" placeholder="Jalan, Nomor Rumah, Kecamatan, Kota, Kode Pos..." required class="form-control-custom"></textarea>
+            </div>
+
+            <!-- Opsi Penukaran Poin -->
+            {% if total_poin_user > 0 %}
+            <div style="background: var(--bg-input); border: 1px solid #444; padding: 15px; border-radius: 10px; margin-bottom: 20px;">
+                <label style="display: flex; align-items: flex-start; gap: 12px; cursor: pointer;">
+                    <input type="checkbox" id="checkPoin" name="pakai_poin" value="1" style="margin-top: 3px; width: 18px; height: 18px; accent-color: var(--accent-orange); cursor: pointer;" onchange="hitungTotal()">
+                    <div>
+                        <span style="color: #fff; font-weight: bold; display: block; margin-bottom: 2px;">Gunakan Poin KDB Anda ({{ total_poin_user }} Poin)</span>
+                        <span style="color: #aaa; font-size: 13px;">Dapatkan potongan harga sebesar Rp <span id="nilaiPotonganText">{{ nilai_maks_potongan }}</span> dari total pembayaran.</span>
+                    </div>
+                </label>
+            </div>
+            {% endif %}
+
+            <!-- Rincian Harga -->
+            <div style="background: #1f1b16; border: 1px solid rgba(255, 123, 0, 0.5); padding: 16px; border-radius: 10px; margin-bottom: 20px;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 14px; color: #ccc;">
+                    <span>Subtotal Produk:</span>
+                    <span>Rp <span id="subtotalText">{{ produk.harga }}</span>.00</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 14px; color: #ccc;">
+                    <span>Biaya Pengiriman:</span>
+                    <span>Rp 0</span>
+                </div>
+                <hr style="border-color: #333; margin: 10px 0;">
+                <div style="display: flex; justify-content: space-between; font-weight: bold; font-size: 16px; color: var(--accent-orange);">
+                    <span>Total Pembayaran:</span>
+                    <span>Rp <span id="totalText">{{ produk.harga }}</span>.00</span>
+                </div>
+            </div>
+
+            <!-- Bagian Metode Pembayaran dengan jarak margin bawah yang lebih aman -->
+            <div style="margin-bottom: 30px;">
+                <label style="display: block; margin-bottom: 6px; font-size: 13px; color: #aaa;">Metode Pembayaran:</label>
+                <select name="metode_pembayaran" required class="form-control-custom">
+                    <option value="">-- Pilih Metode Pembayaran (Transfer Bank / WhatsApp) --</option>
+                    {% for metode in metode_pembayaran_list %}
+                        <option value="{{ metode.nama_metode }} - {{ metode.nomor_tujuan }}">
+                            {{ metode.nama_metode }} ({{ metode.nomor_tujuan }}) {% if metode.pemilik %} - a.n {{ metode.pemilik }}{% endif %}
+                        </option>
+                    {% empty %}
+                        <option value="" disabled>Belum ada metode pembayaran yang ditambahkan admin.</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <!-- Bagian Upload Bukti Pembayaran -->
+            <div style="margin-bottom: 25px;">
+                <label style="display: block; margin-bottom: 6px; font-size: 13px; color: #aaa;">Upload Bukti Pembayaran:</label>
+                <input type="file" name="bukti_pembayaran" required style="color: #aaa; padding: 6px 0; font-size: 13px;">
+                <small style="display: block; color: #06b6d4; font-size: 12px; margin-top: 5px;">Wajib mengupload bukti transfer/pembayaran agar pesanan dapat diproses.</small>
+            </div>
+
+            <div style="display: flex; gap: 15px;">
+                <a href="{% url 'jualan' %}" class="btn-action-back">Kembali</a>
+                <button type="submit" class="btn-action-submit">✓ Konfirmasi & Buat Pesanan</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Script JavaScript untuk kalkulasi total pembayaran dengan poin -->
+    <script>
+        function hitungTotal() {
+            const container = document.getElementById('checkoutData');
+            const hargaAwal = parseFloat(container.getAttribute('data-harga')) || 0;
+            const nilaiPotongan = parseFloat(container.getAttribute('data-potongan')) || 0;
+            const checkbox = document.getElementById('checkPoin');
+            const totalText = document.getElementById('totalText');
+
+            if (checkbox && checkbox.checked) {
+                let hargaAkhir = hargaAwal - nilaiPotongan;
+                if (hargaAkhir < 0) hargaAkhir = 0;
+                totalText.innerText = hargaAkhir.toLocaleString('id-ID');
+            } else {
+                totalText.innerText = hargaAwal.toLocaleString('id-ID');
+            }
+        }
+    </script>
+
+</body>
+</html>

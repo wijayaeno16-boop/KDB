@@ -1,0 +1,161 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KDB - Masuk Akun</title>
+    <!-- Memanggil CSS Eksternal -->
+    <link rel="stylesheet" href="{% static 'core/css/style.css' %}">
+    <style>
+        :root {
+            --bg-deep: #0f0f0f;
+            --bg-card: #161616;
+            --bg-input: #222;
+            --accent-orange: #06b6d4;
+            --accent-orange-glow: rgba(255, 123, 0, 0.3);
+            --border-color: #222;
+        }
+
+        /* Style khusus untuk halaman auth agar berada di tengah layar */
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: var(--bg-deep) !important;
+            color: #fff !important;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important;
+            animation: fadeInPage 0.4s ease-out forwards;
+            overflow: hidden;
+        }
+
+        @keyframes fadeInPage {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 35px;
+            border-radius: 16px;
+            width: 100%;
+            max-width: 380px;
+            box-shadow: 0 12px 35px rgba(0,0,0,0.6);
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card:hover {
+            border-color: rgba(255, 123, 0, 0.4);
+            box-shadow: 0 16px 45px var(--accent-orange-glow);
+        }
+
+        .card h2 {
+            text-align: center;
+            margin-top: 0;
+            margin-bottom: 25px;
+            font-size: 24px;
+            letter-spacing: 1px;
+        }
+
+        .text-orange {
+            color: var(--accent-orange);
+        }
+
+        /* Penyesuaian form Django (.as_p) agar rapi */
+        .card form p {
+            margin-bottom: 15px;
+        }
+        .card label {
+            display: block;
+            font-size: 13px;
+            color: #aaa;
+            margin-bottom: 6px;
+        }
+        .card input {
+            width: 100%;
+            padding: 11px 15px;
+            background-color: var(--bg-input);
+            border: 1px solid #333;
+            border-radius: 8px;
+            color: #fff;
+            font-size: 14px;
+            outline: none;
+            box-sizing: border-box;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card input:focus {
+            border-color: var(--accent-orange);
+            box-shadow: 0 0 8px rgba(255, 123, 0, 0.25);
+        }
+
+        .btn-submit {
+            width: 100%;
+            background-color: var(--accent-orange);
+            color: #000;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+            font-size: 14px;
+            transition: opacity 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .btn-submit:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px var(--accent-orange-glow);
+        }
+
+        .links {
+            margin-top: 22px;
+            text-align: center;
+            font-size: 13px;
+        }
+        .links a {
+            color: var(--accent-orange);
+            text-decoration: none;
+            display: block;
+            margin-top: 8px;
+            transition: color 0.2s ease;
+        }
+        .links a:hover {
+            text-decoration: underline;
+            color: #ffa533;
+        }
+
+        /* Error list styling default Django */
+        .errorlist {
+            color: #06b6d4;
+            font-size: 12px;
+            list-style: none;
+            padding: 0;
+            margin: 5px 0 0 0;
+        }
+    </style>
+</head>
+<body>
+   <div class="card">
+        <h2>MASUK <span class="text-orange">AKUN</span></h2>
+        
+        <!-- Menampilkan Pesan Error / Sisa Kesempatan -->
+        {% if messages %}
+            {% for message in messages %}
+                <div style="color: #06b6d4; font-size: 12px; margin-bottom: 15px; text-align: center;">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn-submit">Login</button>
+        </form>
+        <div class="links">
+            <a href="{% url 'password_reset' %}">Lupa kata sandi?</a>
+            <a href="{% url 'register' %}">Belum punya akun? Daftar di sini</a>
+        </div>
+    </div>
+</body>
+</html>

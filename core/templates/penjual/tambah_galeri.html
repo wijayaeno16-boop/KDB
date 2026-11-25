@@ -1,0 +1,122 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KDB - Tambah Galeri</title>
+    <link rel="stylesheet" href="{% static 'core/css/style_13.css' %}">
+    <style>
+        .form-container {
+            max-width: 600px;
+            margin: 40px auto;
+            background-color: rgba(15, 15, 15, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 14px;
+            padding: 35px;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.8);
+        }
+        .form-title {
+            font-size: 22px;
+            font-weight: 800;
+            color: #fff;
+            border-left: 5px solid #06b6d4;
+            padding-left: 12px;
+            margin-bottom: 25px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            color: #ccc;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            background-color: #1a1a1a;
+            border: 1px solid #333;
+            border-radius: 8px;
+            color: #fff;
+            font-size: 14px;
+            outline: none;
+        }
+        .form-control:focus {
+            border-color: #06b6d4;
+        }
+        textarea.form-control {
+            resize: vertical;
+            min-height: 90px;
+        }
+        .btn-submit {
+            display: block;
+            width: 100%;
+            background-color: #06b6d4;
+            color: #000;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 15px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        .btn-submit:hover { opacity: 0.9; }
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: #aaa;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        .back-link:hover { color: #06b6d4; }
+    </style>
+</head>
+<body style="background-color: #0b0b0b; color: #fff; font-family: 'Segoe UI', sans-serif; margin: 0; padding: 20px;">
+
+    <div class="form-container">
+        <h2 class="form-title">Tambah Konten Galeri Baru</h2>
+        
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            
+            <div class="form-group">
+                <label for="judul">Judul:</label>
+                <input type="text" id="judul" name="judul" class="form-control" placeholder="Judul Foto / Video" required autocomplete="off">
+            </div>
+
+            <div class="form-group">
+                <label for="kategori">Kategori:</label>
+                <select id="kategori" name="kategori" class="form-control" required>
+                    <option value="foto">Foto</option>
+                    <option value="video">Video</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="media_url">Link YouTube (URL) - Khusus Video:</label>
+                <input type="url" id="media_url" name="media_url" class="form-control" placeholder="https://www.youtube.com/watch?v=..." autocomplete="off">
+                <small style="color: #888; font-size: 12px; margin-top: 5px; display: block;">Isi jika kategori berupa Video YouTube.</small>
+            </div>
+
+            <div class="form-group">
+                <label for="gambar_atau_media">Upload File (Foto / Video Pendukung):</label>
+                <input type="file" id="gambar_atau_media" name="gambar_atau_media" class="form-control">
+            </div>
+
+            <div class="form-group">
+                <label for="deskripsi">Deskripsi:</label>
+                <textarea id="deskripsi" name="deskripsi" class="form-control" placeholder="Deskripsi singkat..."></textarea>
+            </div>
+
+            <button type="submit" class="btn-submit">Simpan Galeri</button>
+        </form>
+
+        <a href="{% url 'dashboard_penjual' %}" class="back-link">← Kembali ke Dashboard</a>
+    </div>
+
+</body>
+</html>

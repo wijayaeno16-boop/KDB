@@ -1,0 +1,535 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KDB - Galeri Diorama & Koleksi</title>
+    <style>
+        :root {
+            --bg-card: rgba(15, 15, 15, 0.85); 
+            --accent-orange: #06b6d4;
+            --accent-orange-glow: rgba(6, 182, 212, 0.3);
+            --border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        * { box-sizing: border-box; }
+        
+        html, body {
+            margin: 0;
+            padding: 0;
+            background-color: #0b0b0b !important;
+            color: #ffffff !important;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important;
+            overflow-x: hidden;
+            animation: fadeInPage 0.4s ease-out forwards;
+        }
+
+        @keyframes fadeInPage {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .navbar {
+            background: rgba(11, 11, 11, 0.95) !important;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color) !important;
+            position: sticky !important;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .logo-section { display: flex; align-items: center; }
+        .logo-img { height: 40px; object-fit: contain; }
+        
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        .nav-links a {
+            position: relative;
+            transition: color 0.3s ease;
+            text-decoration: none;
+            color: #fff;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: var(--accent-orange);
+            transition: width 0.3s ease;
+        }
+        .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+        .nav-links a:hover, .nav-links a.active { color: var(--accent-orange); }
+
+        .btn-masuk { background-color: var(--accent-orange); color: black !important; padding: 6px 14px; border-radius: 6px; font-weight: bold; text-decoration: none; }
+        .btn-keluar { background-color:#06b6d4; color: white !important; padding: 6px 14px; border-radius: 6px; text-decoration: none; }
+
+        .search-container {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 100%;
+            background: rgba(11, 11, 11, 0.95);
+            padding: 15px;
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .search-container.active { display: block; }
+        .search-input {
+            width: 100%;
+            max-width: 400px;
+            padding: 10px 15px;
+            background-color: #1a1a1a;
+            border: 1px solid var(--accent-orange);
+            border-radius: 8px;
+            color: #fff;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .banner-wrapper {
+            position: relative;
+            width: 100%;
+            background-image: linear-gradient(rgba(11, 11, 11, 0.65), rgba(11, 11, 11, 0.92)), url("{% static 'core/images/kdb-banner.png' %}");
+            background-size: cover;
+            background-position: center top;
+            background-repeat: no-repeat;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 30px;
+            box-sizing: border-box;
+        }
+
+        .hero-section {
+            width: 100%;
+            max-width: 900px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 10px 20px;
+            box-sizing: border-box;
+            z-index: 2;
+            margin-bottom: 30px;
+        }
+
+        .badge-hero {
+            background-color: rgba(6, 182, 212, 0.25);
+            color: var(--accent-orange);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 12px;
+            border: 1px solid rgba(6, 182, 212, 0.4);
+        }
+
+        .hero-title {
+            font-size: 42px;
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 15px;
+            color: #fff;
+            text-shadow: 0 3px 12px rgba(0,0,0,0.95);
+        }
+
+        .hero-desc {
+            color: #ddd;
+            font-size: 16px;
+            margin-bottom: 22px;
+            line-height: 1.6;
+            max-width: 650px;
+            margin-left: auto;
+            margin-right: auto;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.9);
+        }
+
+        .container-extra {
+            position: relative;
+            z-index: 2;
+            max-width: 1100px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 20px 20px 60px 20px;
+            box-sizing: border-box;
+        }
+
+        .section-title {
+            font-size: 22px;
+            color: #ffffff;
+            border-left: 5px solid var(--accent-orange);
+            padding-left: 12px;
+            margin-bottom: 20px;
+            margin-top: 40px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.9);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .gallery-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(8px);
+            opacity: 0;
+            transform: translateY(40px) scale(0.92);
+            animation: cardAppear 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .gallery-card:nth-child(1) { animation-delay: 0.1s; }
+        .gallery-card:nth-child(2) { animation-delay: 0.2s; }
+        .gallery-card:nth-child(3) { animation-delay: 0.3s; }
+        .gallery-card:nth-child(4) { animation-delay: 0.4s; }
+        .gallery-card:nth-child(5) { animation-delay: 0.5s; }
+        .gallery-card:nth-child(6) { animation-delay: 0.6s; }
+
+        @keyframes cardAppear {
+            0% {
+                opacity: 0;
+                transform: translateY(40px) scale(0.92);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .gallery-card:hover {
+            transform: translateY(-6px) scale(1.01);
+            border-color: rgba(6, 182, 212, 0.8);
+            box-shadow: 0 16px 35px var(--accent-orange-glow);
+        }
+
+        .gallery-placeholder {
+            width: 100%;
+            height: 200px;
+            background-color: rgba(10, 10, 10, 0.85);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #aaa;
+            font-weight: bold;
+            margin-bottom: 15px;
+            overflow: hidden;
+            position: relative;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .gallery-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; 
+            background-color: rgba(0,0,0,0.5);
+            cursor: pointer;
+            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .gallery-card:hover .gallery-placeholder img { transform: scale(1.03); }
+
+        .gallery-card h3 {
+            margin: 10px 0 8px 0;
+            font-size: 1.1rem;
+            color: #fff;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.8);
+            transition: color 0.2s ease;
+        }
+        .gallery-card:hover h3 { color: var(--accent-orange); }
+
+        /* Footer Styling */
+        .footer-kdb {
+            background: rgba(11, 11, 11, 0.98);
+            border-top: 1px solid var(--border-color);
+            padding: 40px 20px;
+            text-align: center;
+            width: 100%;
+            margin-top: 60px;
+            box-sizing: border-box;
+            position: relative;
+            z-index: 10;
+        }
+
+        .footer-content {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .footer-text {
+            color: #9ca3af;
+            font-size: 0.9rem;
+            margin: 0;
+            letter-spacing: 0.5px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .social-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #ffffff !important;
+            background-color: #1a1a1a;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        .social-btn:hover {
+            background-color: var(--accent-orange);
+            color: #000000 !important;
+            border-color: var(--accent-orange);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px var(--accent-orange-glow);
+        }
+
+        .image-modal {
+            display: none;
+            position: fixed;
+            z-index: 99999;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(5px);
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        .image-modal img {
+            max-width: 90%;
+            max-height: 90vh;
+            object-fit: contain;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+        }
+        .modal-close {
+            position: absolute;
+            top: 25px; right: 35px;
+            color: #fff; font-size: 40px; font-weight: bold; cursor: pointer;
+        }
+        .modal-close:hover { color: var(--accent-orange); }
+
+        .no-result {
+            display: none;
+            color: #888;
+            text-align: center;
+            grid-column: 1 / -1;
+            font-size: 16px;
+            padding: 30px;
+            background: var(--bg-card);
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+        hr {
+            border: none;
+            border-top: 1px solid rgba(255, 255, 255, 0.25);
+            margin: 40px 0;
+        }
+    </style>
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo-section">
+            <a href="{% url 'index' %}">
+                <img src="{% static 'core/images/logo-kdb.png' %}" alt="Logo KDB" class="logo-img" onerror="this.style.display='none'" style="height: 60px;">
+            </a>
+        </div>
+        <ul class="nav-links">
+            <li><a href="{% url 'index' %}">BERANDA</a></li>
+            <li><a href="{% url 'galeri' %}" class="active">GALERI</a></li>
+            <li><a href="{% url 'jualan' %}">JUALAN</a></li>
+            {% if user.is_authenticated %}
+                <li><a href="{% url 'profil' %}">PROFIL</a></li>
+            {% endif %}
+            <li><a id="search-trigger" title="Cari Galeri" style="cursor: pointer;">🔍</a></li>
+            {% if user.is_authenticated %}
+                <li><a href="{% url 'logout' %}" class="btn-keluar">KELUAR</a></li>
+            {% else %}
+                <li><a href="{% url 'login' %}" class="btn-masuk">MASUK</a></li>
+            {% endif %}
+        </ul>
+        <div class="search-container" id="searchBoxContainer">
+            <input type="text" id="searchInput" class="search-input" placeholder="Cari galeri (misal: Sentul, Rare Item)..." autocomplete="off">
+        </div>
+    </header>
+
+    <div class="banner-wrapper">
+        <div class="hero-section">
+            <div class="badge-hero">DIECASTERS</div>
+            <h1 class="hero-title">GALERI <span style="color: var(--accent-orange);">DIORAMA & KOLEKSI</span></h1>
+            <p class="hero-desc">Dokumentasi pameran, custom diecast, dan arena balap miniatur anggota KDB.</p>
+        </div>
+
+        <main class="content-section" style="width: 100%;">
+            <div class="container-extra">
+                <h2 class="section-title">Galeri Foto Diorama & Koleksi</h2>
+                <div class="gallery-grid" id="fotoGrid">
+                    {% for foto in foto_list %}
+                    <div class="gallery-card" data-name="{{ foto.judul|lower }}">
+                        <div class="gallery-placeholder">
+                            {% if foto.gambar_atau_media %}
+                                <img src="{{ foto.gambar_atau_media.url }}" alt="{{ foto.judul }}" onclick="openModal('{{ foto.gambar_atau_media.url }}')">
+                            {% else %}
+                                <span>Foto Diorama</span>
+                            {% endif %}
+                        </div>
+                        <h3>{{ foto.judul }}</h3>
+                        <p style="color: #ccc; font-size: 14px; margin: 0; line-height: 1.4;">{{ foto.deskripsi|default:"-" }}</p>
+                    </div>
+                    {% empty %}
+                    <p style="color: #ccc; grid-column: 1/-1; text-align: center; padding: 20px;">Belum ada foto galeri yang di-upload.</p>
+                    {% endfor %}
+                </div>
+
+                <hr>
+
+                <h2 class="section-title">Galeri Video Kegiatan & Review</h2>
+                <div class="gallery-grid" id="videoGrid">
+                    {% for video in video_list %}
+                    <a href="{{ video.media_url }}" target="_blank" style="text-decoration: none; color: inherit; display: block;" title="Tonton video di YouTube">
+                        <div class="gallery-card" data-name="{{ video.judul|lower }}">
+                            <div class="gallery-placeholder" style="position: relative; background-color: #000; padding: 0; height: 200px;">
+                                {% if video.gambar_atau_media %}
+                                    <img src="{{ video.gambar_atau_media.url }}" alt="{{ video.judul }}" style="width:100%; height:100%; object-fit:cover;">
+                                {% else %}
+                                    <!-- Thumbnail otomatis aman dari ID YouTube -->
+                                    <img src="https://img.youtube.com/vi/{{ video.media_url|slice:'-11:' }}/hqdefault.jpg" alt="{{ video.judul }}" style="width:100%; height:100%; object-fit:cover;" onerror="this.src='https://img.youtube.com/vi/default/hqdefault.jpg'">
+                                {% endif %}
+                                
+                                <!-- Tombol Play Overlay di Tengah Thumbnail -->
+                                <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: rgba(6, 182, 212, 0.9); color: #000; width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: bold; box-shadow: 0 4px 15px rgba(0,0,0,0.6);">
+                                    ▶
+                                </div>
+                            </div>
+                            <h3>{{ video.judul }}</h3>
+                            <p style="color: #ccc; font-size: 14px; margin: 0; line-height: 1.4;">{{ video.deskripsi|default:"-" }}</p>
+                            <span style="display: inline-block; margin-top: 12px; color: var(--accent-orange); font-size: 13px; font-weight: bold;">Tonton di YouTube ↗</span>
+                        </div>
+                    </a>
+                    {% empty %}
+                    <p style="color: #ccc; grid-column: 1/-1; text-align: center; padding: 20px;">Belum ada video galeri yang di-upload.</p>
+                    {% endfor %}
+                </div>
+                <div id="noResultText" class="no-result">Pencarian galeri tidak ditemukan.</div>
+            </div>
+        </main>
+    </div>
+
+  <!-- Footer / Bagian Bawah Sosial Media Profesional -->
+    <footer class="footer-kdb">
+        <div class="footer-content">
+            <!-- Informasi Alamat Sekretariat KDB dengan Link Google Maps Resmi -->
+            <div class="footer-address" style="margin-bottom: 15px; text-align: center;">
+                <a href="https://www.google.com/maps/search/?api=1&query=Komunitas+Diecast+Bogor+Jl.+Artzimar+II+No.6+Bogor" target="_blank" style="text-decoration: none; display: inline-block; transition: opacity 0.2s;" onmouseover="this.style.opacity='0.8'" onmouseout="this.style.opacity='1'">
+                    <p style="font-weight: 600; color: #06b6d4; margin-bottom: 4px;">Sekretariat Komunitas Diecast Bogor (KDB)</p>
+                    <p style="font-size: 0.9rem; color: #94a3b8; max-width: 600px; margin: 0 auto; line-height: 1.5;">
+                        Jl. Artzimar II No.6, RT.02/RW.01, Tegal Gundil, Kec. Bogor Utara, Kota Bogor, Jawa Barat 16152 
+                        <span style="display: block; font-size: 0.8rem; color: #38bdf8; margin-top: 4px;">📍 Klik untuk buka di Google Maps</span>
+                    </p>
+                </a>
+            </div>
+
+            <div class="social-icons" style="margin-bottom: 15px;">
+                <a href="https://www.instagram.com/komunitasdiecastbogor/" target="_blank" class="social-btn"> Instagram</a>
+            </div>
+
+            <p class="footer-text">© 2026 Komunitas Diecast Bogor (KDB). Seluruh Hak Cipta Dilindungi.</p>
+        </div>
+    </footer>
+
+    <div id="imgModal" class="image-modal" onclick="closeModal()">
+        <span class="modal-close">&times;</span>
+        <img id="modalImage" src="" alt="Preview Full">
+    </div>
+
+    <script>
+        const searchTrigger = document.getElementById('search-trigger');
+        const searchBoxContainer = document.getElementById('searchBoxContainer');
+        const searchInput = document.getElementById('searchInput');
+        const noResultText = document.getElementById('noResultText');
+        const allCards = document.querySelectorAll('.gallery-card');
+
+        searchTrigger.addEventListener('click', function(e) {
+            e.preventDefault();
+            searchBoxContainer.classList.toggle('active');
+            if (searchBoxContainer.classList.contains('active')) { 
+                searchInput.focus(); 
+            } else { 
+                searchInput.value = ''; 
+                filterGallery(''); 
+            }
+        });
+
+        searchInput.addEventListener('keyup', function() {
+            let filter = searchInput.value.toLowerCase();
+            filterGallery(filter);
+        });
+
+        function filterGallery(filter) {
+            let visibleCount = 0;
+            allCards.forEach(card => {
+                let cardName = card.getAttribute('data-name') || '';
+                if (cardName.includes(filter)) { 
+                    card.style.display = ""; 
+                    visibleCount++; 
+                } else { 
+                    card.style.display = "none"; 
+                }
+            });
+            if (noResultText) {
+                noResultText.style.display = (visibleCount === 0) ? "block" : "none";
+            }
+        }
+
+        function openModal(imgUrl) {
+            document.getElementById('imgModal').style.display = 'flex';
+            document.getElementById('modalImage').src = imgUrl;
+        }
+        
+        function closeModal() { 
+            document.getElementById('imgModal').style.display = 'none'; 
+        }
+    </script>
+</body>
+</html>

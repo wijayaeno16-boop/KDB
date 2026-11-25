@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tambah Produk & Metode Pembayaran - KDB Admin</title>
+    <style>
+        :root {
+            --bg-deep: #080808;
+            --bg-card: #121212;
+            --accent-orange: #06b6d4;
+            --accent-orange-glow: rgba(255, 123, 0, 0.25);
+            --border-color: #222;
+        }
+
+        * { box-sizing: border-box; }
+        body {
+            background-color: var(--bg-deep);
+            color: #ffffff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0; 
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            animation: fadeInPage 0.4s ease-out forwards;
+        }
+
+        @keyframes fadeInPage {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .form-container {
+            max-width: 650px;
+            width: 100%;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 35px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .form-container:hover {
+            border-color: rgba(255, 123, 0, 0.4);
+            box-shadow: 0 20px 50px var(--accent-orange-glow);
+        }
+
+        h2, h3 { 
+            color: #fff; 
+            margin-top: 0; 
+            margin-bottom: 20px; 
+            border-left: 4px solid var(--accent-orange);
+            padding-left: 12px;
+        }
+        
+        h2 { font-size: 1.6rem; }
+        h3 { font-size: 1.2rem; margin-top: 25px; }
+
+        label { 
+            display: block; 
+            margin-bottom: 8px; 
+            font-weight: 600; 
+            font-size: 14px; 
+            color: #ddd;
+        }
+
+        input[type="text"], input[type="number"], select, textarea, input[type="file"] {
+            width: 100%;
+            padding: 12px 15px;
+            background-color: #1a1a1a;
+            border: 1px solid #333;
+            border-radius: 10px;
+            color: #fff;
+            font-size: 14px;
+            margin-bottom: 22px;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        input[type="text"]:focus, input[type="number"]:focus, select:focus, textarea:focus {
+            border-color: var(--accent-orange);
+            background-color: #202020;
+            box-shadow: 0 0 0 3px var(--accent-orange-glow);
+        }
+
+        input[type="file"] {
+            color: #aaa;
+            padding: 10px 0;
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, #06b6d4, #1d4ed8);
+            color: #fff;
+            padding: 13px 20px;
+            border: none;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 15px;
+            cursor: pointer;
+            width: 100%;
+            box-shadow: 0 4px 15px rgba(255, 123, 0, 0.3);
+            transition: all 0.25s ease;
+            margin-top: 10px;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.1);
+            box-shadow: 0 6px 20px rgba(255, 123, 0, 0.4);
+        }
+
+        .btn-kembali {
+            display: inline-block;
+            margin-top: 20px;
+            color: #888;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+        .btn-kembali:hover { color: var(--accent-orange); }
+        
+        hr {
+            border: 0;
+            border-top: 1px solid #222;
+            margin: 30px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="form-container">
+        <h2>Tambah Produk & Metode Pembayaran</h2>
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            
+            <h3 style="color: var(--accent-orange);">Informasi Produk</h3>
+            {{ form_produk.as_p }}
+
+            <hr>
+
+            <h3 style="color: var(--accent-orange);">Metode Pembayaran Baru</h3>
+            {{ form_metode.as_p }}
+
+            <button type="submit" class="btn-submit">Simpan Produk & Metode</button>
+        </form>
+        <a href="{% url 'dashboard_penjual' %}" class="btn-kembali">&larr; Kembali ke Dashboard</a>
+    </div>
+
+</body>
+</html>

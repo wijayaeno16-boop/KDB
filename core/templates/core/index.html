@@ -1,0 +1,558 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KDB - Beranda & Galeri</title>
+    <link rel="stylesheet" href="{% static 'core/css/style.css' %}">
+    <style>
+        :root {
+            --bg-card: rgba(18, 18, 18, 0.9); 
+            --accent-orange: #06b6d4;
+            --accent-glow: rgba(6, 182, 212, 0.3);
+            --border-color: rgba(255, 255, 255, 0.15);
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            background-color: #0b0b0b !important;
+            color: #ffffff !important;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important;
+            overflow-x: hidden;
+        }
+
+        /* Splash Screen / Animasi Pembuka F40 */
+        #splash-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background-image: linear-gradient(rgba(11, 11, 11, 0.5), rgba(11, 11, 11, 0.9)), url("{% static 'core/images/ferrari-f40.jpg' %}");
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+
+        #splash-screen.fade-out {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .splash-content {
+            text-align: center;
+            color: #fff;
+            animation: pulseSplash 1.5s infinite alternate;
+        }
+
+        .splash-content h1 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            letter-spacing: 6px;
+            color: var(--accent-orange);
+            margin-bottom: 5px;
+            text-shadow: 0 4px 25px rgba(0,0,0,0.9);
+        }
+
+        .splash-content p {
+            font-size: 1.1rem;
+            color: #ddd;
+            letter-spacing: 2px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.9);
+        }
+
+        @keyframes pulseSplash {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.03); }
+        }
+
+        /* Navbar Profesional */
+        .navbar {
+            background: rgba(11, 11, 11, 0.95) !important;
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color) !important;
+            position: sticky !important;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 40px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .logo-section img {
+            height: 45px;
+            object-fit: contain;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            position: relative;
+            transition: color 0.3s ease;
+            text-decoration: none;
+            color: #ddd;
+            font-weight: 600;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+        }
+        .nav-links a:hover, .nav-links a.active {
+            color: #fff;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: var(--accent-orange);
+            transition: width 0.3s ease;
+        }
+        .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+
+        /* Search Dropdown */
+        .search-container {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 100%;
+            background: rgba(11, 11, 11, 0.98);
+            padding: 20px;
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+        }
+        .search-container.active { display: block; }
+        .search-input {
+            width: 100%;
+            max-width: 450px;
+            padding: 12px 18px;
+            background-color: #1a1a1a;
+            border: 1px solid var(--accent-orange);
+            border-radius: 8px;
+            color: #fff;
+            font-size: 14px;
+            outline: none;
+        }
+
+        /* Banner Utama dengan kdb-banner.png */
+        .banner-wrapper {
+            position: relative;
+            width: 100%;
+            min-height: 90vh;
+            background-image: linear-gradient(rgba(11, 11, 11, 0.82), rgba(11, 11, 11, 0.95)), url("{% static 'core/images/kdb-banner.png' %}");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-bottom: 50px;
+            box-sizing: border-box;
+        }
+
+        .hero-section {
+            width: 100%;
+            max-width: 900px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 60px 20px 30px 20px;
+            box-sizing: border-box;
+            z-index: 2;
+        }
+
+        .badge-hero {
+            background-color: rgba(6, 182, 212, 0.15);
+            color: var(--accent-orange);
+            padding: 6px 18px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            display: inline-block;
+            margin-bottom: 15px;
+            border: 1px solid rgba(6, 182, 212, 0.3);
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 15px;
+            color: #fff;
+            letter-spacing: 4px;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.9);
+        }
+
+        .hero-desc {
+            color: #ccc;
+            font-size: 1.05rem;
+            margin-bottom: 25px;
+            line-height: 1.6;
+            max-width: 650px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.9);
+        }
+
+        .hero-buttons { 
+            display: flex; 
+            gap: 15px; 
+            justify-content: center; 
+            flex-wrap: wrap; 
+        }
+
+        .btn-jelajahi {
+            border: 1px solid rgba(255,255,255,0.2);
+            background: rgba(20, 20, 20, 0.85);
+            color: #fff;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+        .btn-jelajahi:hover { 
+            border-color: var(--accent-orange); 
+            color: var(--accent-orange); 
+        }
+
+        .btn-daftar {
+            background-color: var(--accent-orange);
+            color: #000;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 14px;
+            text-decoration: none;
+            transition: opacity 0.2s ease;
+        }
+        .btn-daftar:hover { opacity: 0.9; }
+
+        .btn-keluar { 
+            background-color: rgba(239, 68, 68, 0.15); 
+            color: #ef4444 !important; 
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            padding: 6px 14px; 
+            border-radius: 6px; 
+            text-decoration: none; 
+        }
+        .btn-masuk { 
+            background-color: var(--accent-orange); 
+            color: #000 !important; 
+            padding: 6px 16px; 
+            border-radius: 6px; 
+            font-weight: 700; 
+            text-decoration: none; 
+        }
+
+        /* Container & Grid Konten */
+        .container-extra {
+            position: relative;
+            z-index: 2;
+            max-width: 1150px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        
+        .history-box {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 35px;
+            margin-bottom: 45px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(10px);
+        }
+        .history-box h2 {
+            color: var(--accent-orange);
+            margin-top: 0;
+            font-size: 1.4rem;
+            border-left: 4px solid var(--accent-orange);
+            padding-left: 12px;
+            margin-bottom: 15px;
+        }
+        .history-box p {
+            color: #d1d5db;
+            line-height: 1.8;
+            margin-bottom: 0;
+            font-size: 0.95rem;
+        }
+
+        .section-title {
+            font-size: 1.3rem;
+            color: #ffffff;
+            border-left: 4px solid var(--accent-orange);
+            padding-left: 12px;
+            margin-bottom: 25px;
+            margin-top: 50px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .gallery-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 18px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+        .gallery-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(6, 182, 212, 0.6);
+        }
+
+        .gallery-placeholder {
+            width: 100%;
+            height: 190px;
+            background-color: rgba(10, 10, 10, 0.9);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #888;
+            font-weight: 600;
+            margin-bottom: 15px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .gallery-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; 
+        }
+
+        .gallery-card h3 {
+            margin: 10px 0 6px 0;
+            font-size: 1.05rem;
+            color: #fff;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid var(--border-color);
+            margin: 50px 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- Splash Screen Animasi Mobil F40 -->
+    <div id="splash-screen">
+        <div class="splash-content">
+            <h1 class="hero-title">
+                <span class="letter-k">K</span><span class="letter-d">D</span><span class="letter-b">B</span>
+            </h1>
+            <p>KOMUNITAS DIECAST BOGOR</p>
+        </div>
+    </div>
+
+    <!-- Navbar dengan logo-kdb.png -->
+    <header class="navbar">
+        <div class="logo-section">
+            <a href="{% url 'index' %}">
+                <img src="{% static 'core/images/logo-kdb.png' %}" alt="Logo KDB" onerror="this.style.display='none'">
+            </a>
+        </div>
+        <div class="nav-links">
+            <a href="{% url 'index' %}" class="active">BERANDA</a>
+            <a href="{% url 'galeri' %}">GALERI</a>
+            <a href="{% url 'jualan' %}">JUALAN</a>
+            {% if user.is_authenticated %}
+                <a href="{% url 'profil' %}">PROFIL</a>
+                {% if user.is_staff %}
+                    <a href="{% url 'dashboard_penjual' %}" style="color: var(--accent-orange);">PANEL PENJUAL</a>
+                {% endif %}
+            {% endif %}
+            <a id="search-trigger" title="Cari Beranda" style="cursor: pointer;">🔍</a>
+            {% if user.is_authenticated %}
+                <a href="{% url 'logout' %}" class="btn-keluar">KELUAR</a>
+            {% else %}
+                <a href="{% url 'login' %}" class="btn-masuk">MASUK</a>
+            {% endif %}
+        </div>
+        <div class="search-container" id="searchBoxContainer">
+            <input type="text" id="searchInput" class="search-input" placeholder="Cari informasi beranda..." autocomplete="off">
+        </div>
+    </header>
+
+    <!-- Banner Utama -->
+    <div class="banner-wrapper">
+        <div class="hero-section">
+            <div class="badge-hero">KDB OFFICIAL SITE</div>
+             <h1 class="hero-title">
+                <span class="letter-k">K</span><span class="letter-d">D</span><span class="letter-b">B</span>
+             </h1>
+            <p class="hero-desc" style="font-size: 1.25rem; font-weight: 700; color: #ffffff; margin-bottom: 8px;">
+                Komunitas Diecast Bogor
+            </p>
+            <p class="hero-desc">
+                 Wadah silaturahmi, pameran koleksi, dan kompetisi seru bagi para pecinta diecast di seluruh Bogor.</p>
+            <div class="hero-buttons">
+                <a href="{% url 'galeri' %}" class="btn-jelajahi">Jelajahi Galeri</a>
+                <a href="{% url 'register' %}" class="btn-daftar">Gabung Komunitas</a>
+            </div>
+        </div>
+
+        <main class="content-section" style="width: 100%;">
+            <div class="container-extra">
+                <div class="history-box">
+                    <h2>Histori Komunitas Diecasters Bogor (KDB)</h2>
+                    <p>Komunitas Diecasters Bogor (KDB) berawal dari perkumpulan kecil para penghobi dan kolektor mobil mainan skala 1:64 di wilayah Bogor. Seiring berjalannya waktu, komunitas ini berkembang menjadi wadah resmi yang menyatukan berbagai kalangan pencinta diecast, mulai dari pencinta custom track, pemburu rare item, hingga penyelenggara kompetisi balap miniatur rutin yang menjunjung tinggi kebersamaan.</p>
+                </div>
+
+                <h2 class="section-title">Galeri Foto Diorama & Koleksi</h2>
+                <div class="gallery-grid">
+                    {% for foto in foto_list %}
+                    <a href="{% url 'galeri' %}" style="text-decoration: none; color: inherit; display: block;">
+                        <div class="gallery-card">
+                            <div class="gallery-placeholder">
+                                {% if foto.gambar_atau_media %}
+                                    <img src="{{ foto.gambar_atau_media.url }}" alt="{{ foto.judul }}">
+                                {% else %}
+                                    <span>Foto Diorama</span>
+                                {% endif %}
+                            </div>
+                            <h3>{{ foto.judul }}</h3>
+                            <p style="color: #aaa; font-size: 13px; margin: 0; line-height: 1.4;">{{ foto.deskripsi|default:"-" }}</p>
+                        </div>
+                    </a>
+                    {% empty %}
+                    <a href="{% url 'galeri' %}" style="text-decoration: none; color: inherit; display: block;">
+                        <div class="gallery-card">
+                            <div class="gallery-placeholder">Foto Diorama 1</div>
+                            <h3>Custom Track Sentul</h3>
+                            <p style="color: #aaa; font-size: 13px; margin: 0;">Arena balap mini resmi komunitas.</p>
+                        </div>
+                    </a>
+                    {% endfor %}
+                </div>
+
+                <hr>
+
+                <h2 class="section-title">Galeri Video Kegiatan & Review</h2>
+                <div class="gallery-grid">
+                    {% for video in video_list %}
+                    <a href="{% url 'galeri' %}" style="text-decoration: none; color: inherit; display: block;">
+                        <div class="gallery-card">
+                            <div class="gallery-placeholder" style="position: relative; background-color: #000; padding: 0; height: 190px;">
+                                {% if video.gambar_atau_media %}
+                                    <img src="{{ video.gambar_atau_media.url }}" alt="{{ video.judul }}" style="width:100%; height:100%; object-fit:cover;">
+                                {% else %}
+                                    <!-- Menampilkan thumbnail YouTube otomatis agar tidak hitam polos -->
+                                    <img src="https://img.youtube.com/vi/{{ video.media_url|slice:'-11:' }}/hqdefault.jpg" alt="{{ video.judul }}" style="width:100%; height:100%; object-fit:cover;" onerror="this.src='https://img.youtube.com/vi/default/hqdefault.jpg'">
+                                {% endif %}
+                                
+                                <!-- Tombol Play Overlay di Tengah -->
+                                <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: rgba(6, 182, 212, 0.85); color: #000; width: 45px; height: 45px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: bold; box-shadow: 0 4px 15px rgba(0,0,0,0.5);">
+                                    ▶
+                                </div>
+                            </div>
+                            <h3>{{ video.judul }}</h3>
+                            <p style="color: #aaa; font-size: 13px; margin: 0; line-height: 1.4;">{{ video.deskripsi|default:"-" }}</p>
+                        </div>
+                    </a>
+                    {% empty %}
+                    <a href="{% url 'galeri' %}" style="text-decoration: none; color: inherit; display: block;">
+                        <div class="gallery-card">
+                            <div class="gallery-placeholder" style="color: var(--accent-orange);"> Video Keseruan</div>
+                            <h3>Race Day Sentul Circuit</h3>
+                            <p style="color: #aaa; font-size: 13px; margin: 0;">Dokumentasi video perlombaan bulanan.</p>
+                        </div>
+                    </a>
+                    {% endfor %}
+                </div>
+
+                <hr>
+
+                <h2 class="section-title">Anggota & Member KDB</h2>
+                <div class="gallery-grid">
+                    {% for member in member_list %}
+                    <div class="gallery-card">
+                        <h3 style="color: #fff; margin-bottom: 4px;">{{ member.nama }}</h3>
+                        <p style="color: var(--accent-orange); font-weight: 600; font-size: 0.85rem; margin-bottom: 8px;">{{ member.peran }}</p>
+                        <p style="color: #aaa; font-size: 0.8rem; margin: 0;">{{ member.bio|default:"Aktif dalam komunitas Bogor Diecasters." }}</p>
+                    </div>
+                    {% empty %}
+                    <p style="color: #aaa; grid-column: 1 / -1; text-align: center; padding: 20px;">Belum ada data anggota KDB yang ditambahkan.</p>
+                    {% endfor %}
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Footer / Bagian Bawah Sosial Media Profesional -->
+    <footer class="footer-kdb">
+        <div class="footer-content">
+            <!-- Informasi Alamat Sekretariat KDB dengan Link Google Maps Resmi -->
+            <div class="footer-address" style="margin-bottom: 15px; text-align: center;">
+                <a href="https://www.google.com/maps/search/?api=1&query=Komunitas+Diecast+Bogor+Jl.+Artzimar+II+No.6+Bogor" target="_blank" style="text-decoration: none; display: inline-block; transition: opacity 0.2s;" onmouseover="this.style.opacity='0.8'" onmouseout="this.style.opacity='1'">
+                    <p style="font-weight: 600; color: #06b6d4; margin-bottom: 4px;">Sekretariat Komunitas Diecast Bogor (KDB)</p>
+                    <p style="font-size: 0.9rem; color: #94a3b8; max-width: 600px; margin: 0 auto; line-height: 1.5;">
+                        Jl. Artzimar II No.6, RT.02/RW.01, Tegal Gundil, Kec. Bogor Utara, Kota Bogor, Jawa Barat 16152 
+                        <span style="display: block; font-size: 0.8rem; color: #38bdf8; margin-top: 4px;">📍 Klik untuk buka di Google Maps</span>
+                    </p>
+                </a>
+            </div>
+
+            <div class="social-icons" style="margin-bottom: 15px;">
+                <a href="https://www.instagram.com/komunitasdiecastbogor/" target="_blank" class="social-btn"> Instagram</a>
+            </div>
+
+            <p class="footer-text">© 2026 Komunitas Diecast Bogor (KDB). Seluruh Hak Cipta Dilindungi.</p>
+        </div>
+    </footer>
+    <script>
+        // Sembunyikan Splash Screen setelah 1.5 detik
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                const splash = document.getElementById('splash-screen');
+                splash.classList.add('fade-out');
+            }, 1500); 
+        });
+
+        // Interaksi Kotak Pencarian
+        const searchTrigger = document.getElementById('search-trigger');
+        const searchBoxContainer = document.getElementById('searchBoxContainer');
+        const searchInput = document.getElementById('searchInput');
+
+        searchTrigger.addEventListener('click', function(e) {
+            e.preventDefault();
+            searchBoxContainer.classList.toggle('active');
+            if (searchBoxContainer.classList.contains('active')) { 
+                searchInput.focus(); 
+            } else { 
+                searchInput.value = ''; 
+            }
+        });
+    </script>
+
+    <!-- Memanggil file JavaScript Animasi Tersendiri -->
+    <script src="{% static 'core/js/animation.js' %}"></script>
+</body>
+</html>
