@@ -33,6 +33,7 @@ ALLOWED_HOSTS = [
     'localhost',
     'endanger-resisting-rice.ngrok-free.dev',
     '.railway.com',
+    "kdb-production-fa64b759.up.railway.app",
 ]
 # Application definition
 INSTALLED_APPS = [
@@ -85,16 +86,16 @@ WSGI_APPLICATION = 'Ecomer_KDB.wsgi.application'
 # https://docs.djangoproject.com/en/6.1/ref/settings/#databases
 
 DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.mysql',
-        'NAME': 'db_kdb',  # Sesuaikan dengan nama database Anda
-        'USER': 'root',
-        'PASSWORD': '',
-        'HOST': 'localhost',
-        'PORT': '3306',
-        'OPTIONS': {
-            'init_command': "SET sql_mode='STRICT_TRANS_TABLES'",
-        }
+    "default": {
+        "ENGINE": "django.db.backends.mysql",
+        "NAME": os.environ.get("MYSQLDATABASE", "db_kdb"),
+        "USER": os.environ.get("MYSQLUSER", "root"),
+        "PASSWORD": os.environ.get("MYSQLPASSWORD", ""),
+        "HOST": os.environ.get("MYSQLHOST", "localhost"),
+        "PORT": os.environ.get("MYSQLPORT", "3306"),
+        "OPTIONS": {
+            "init_command": "SET sql_mode='STRICT_TRANS_TABLES'",
+        },
     }
 }
 # Password validation
@@ -189,4 +190,6 @@ STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
 
 CSRF_TRUSTED_ORIGINS = [
     'https://endanger-resisting-rice.ngrok-free.dev',
+    "https://kdb-production-fa64b759.up.railway.app",
+    "https://*.up.railway.app",
 ]
