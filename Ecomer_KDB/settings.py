@@ -29,10 +29,11 @@ DEBUG = True
 
 # Ubah menjadi seperti ini:ALLOWED_HOSTS = [
 ALLOWED_HOSTS = [
-    '127.0.0.1',
-    'localhost',
-    'endanger-resisting-rice.ngrok-free.dev',
-    '.railway.com',
+    "127.0.0.1",
+    "localhost",
+    "endanger-resisting-rice.ngrok-free.dev",
+    ".railway.com",
+    ".up.railway.app",
     "kdb-production-fa64b759.up.railway.app",
 ]
 # Application definition
@@ -189,7 +190,7 @@ X_FRAME_OPTIONS = 'DENY'
 STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
 
 CSRF_TRUSTED_ORIGINS = [
-    'https://endanger-resisting-rice.ngrok-free.dev',
+    "https://endanger-resisting-rice.ngrok-free.dev",
     "https://kdb-production-fa64b759.up.railway.app",
     "https://*.up.railway.app",
 ]
