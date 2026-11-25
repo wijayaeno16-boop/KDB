@@ -17,6 +17,7 @@ import os
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 
+
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
@@ -26,10 +27,13 @@ SECRET_KEY = 'django-insecure-yhgu-7+c0lvl$w+-6!2&*l4r@&7srv_)(_kugs4oi6q^*@40=q
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-# Ubah menjadi seperti ini:
-ALLOWED_HOSTS = ['127.0.0.1', 'localhost', 'endanger-resisting-rice.ngrok-free.dev']
-
-
+# Ubah menjadi seperti ini:ALLOWED_HOSTS = [
+ALLOWED_HOSTS = [
+    '127.0.0.1',
+    'localhost',
+    'endanger-resisting-rice.ngrok-free.dev',
+    '.onrender.com',
+]
 # Application definition
 INSTALLED_APPS = [
     'django.contrib.admin',
@@ -139,6 +143,7 @@ LOCALE_PATHS = [
 # https://docs.djangoproject.com/en/6.1/howto/static-files/
 
 STATIC_URL = 'static/'
+STATIC_ROOT = BASE_DIR / 'staticfiles'
 
 
 # Email
