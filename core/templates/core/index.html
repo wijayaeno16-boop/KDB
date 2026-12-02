@@ -415,7 +415,7 @@
             {% if user.is_authenticated %}
                 <a href="{% url 'profil' %}">PROFIL</a>
                 {% if user.is_staff %}
-                    <a href="{% url 'dashboard_penjual' %}" style="color: var(--accent-orange);">TokoKDB</a>
+                    <a href="{% url 'dashboard_penjual' %}" style="color: var(--accent-orange);">PanelPenjualan</a>
                 {% endif %}
             {% endif %}
             <a id="search-trigger" title="Cari Beranda" style="cursor: pointer;">🔍</a>
