@@ -1,4 +1,4 @@
-{% load static %}
+{% load static video_filters %}
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -242,6 +242,19 @@
             position: relative;
             border: 1px solid rgba(255, 255, 255, 0.1);
         }
+
+        .gallery-placeholder.video-box {
+            height: 360px;
+            background-color: #000;
+            padding: 0;
+        }
+
+        .gallery-placeholder.video-box iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: block;
+        }
         
         .gallery-placeholder img {
             width: 100%;
@@ -262,7 +275,6 @@
         }
         .gallery-card:hover h3 { color: var(--accent-orange); }
 
-        /* Footer Styling */
         .footer-kdb {
             background: rgba(11, 11, 11, 0.98);
             border-top: 1px solid var(--border-color);
@@ -427,26 +439,37 @@
                 <h2 class="section-title">Galeri Video Kegiatan & Review</h2>
                 <div class="gallery-grid" id="videoGrid">
                     {% for video in video_list %}
-                    <a href="{{ video.media_url }}" target="_blank" style="text-decoration: none; color: inherit; display: block;" title="Tonton video di YouTube">
+                        {% with info=video.media_url|get_video_info %}
                         <div class="gallery-card" data-name="{{ video.judul|lower }}">
-                            <div class="gallery-placeholder" style="position: relative; background-color: #000; padding: 0; height: 200px;">
-                                {% if video.gambar_atau_media %}
-                                    <img src="{{ video.gambar_atau_media.url }}" alt="{{ video.judul }}" style="width:100%; height:100%; object-fit:cover;">
+                            <div class="gallery-placeholder video-box">
+                                {% if video.gambar_atau_media and info.platform != 'instagram' and info.platform != 'youtube' %}
+                                    <img src="{{ video.gambar_atau_media.url }}" alt="{{ video.judul }}" onclick="openModal('{{ video.gambar_atau_media.url }}')">
+                                {% elif info.platform == 'instagram' %}
+                                    <iframe 
+                                        src="{{ info.embed_url }}" 
+                                        allowtransparency="true" 
+                                        allowfullscreen="true" 
+                                        scrolling="no">
+                                    </iframe>
+                                {% elif info.platform == 'youtube' %}
+                                    <iframe 
+                                        src="{{ info.embed_url }}" 
+                                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                        allowfullscreen>
+                                    </iframe>
                                 {% else %}
-                                    <!-- Thumbnail otomatis aman dari ID YouTube -->
-                                    <img src="https://img.youtube.com/vi/{{ video.media_url|slice:'-11:' }}/hqdefault.jpg" alt="{{ video.judul }}" style="width:100%; height:100%; object-fit:cover;" onerror="this.src='https://img.youtube.com/vi/default/hqdefault.jpg'">
+                                    <span>Preview video tidak tersedia</span>
                                 {% endif %}
-                                
-                                <!-- Tombol Play Overlay di Tengah Thumbnail -->
-                                <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: rgba(6, 182, 212, 0.9); color: #000; width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: bold; box-shadow: 0 4px 15px rgba(0,0,0,0.6);">
-                                    ▶
-                                </div>
                             </div>
                             <h3>{{ video.judul }}</h3>
                             <p style="color: #ccc; font-size: 14px; margin: 0; line-height: 1.4;">{{ video.deskripsi|default:"-" }}</p>
-                            <span style="display: inline-block; margin-top: 12px; color: var(--accent-orange); font-size: 13px; font-weight: bold;">Tonton di YouTube ↗</span>
+                            {% if video.media_url %}
+                                <a href="{{ video.media_url }}" target="_blank" rel="noopener noreferrer" style="display: inline-block; margin-top: 12px; color: var(--accent-orange); font-size: 13px; font-weight: bold; text-decoration: none;">
+                                    {{ info.label }} ↗
+                                </a>
+                            {% endif %}
                         </div>
-                    </a>
+                        {% endwith %}
                     {% empty %}
                     <p style="color: #ccc; grid-column: 1/-1; text-align: center; padding: 20px;">Belum ada video galeri yang di-upload.</p>
                     {% endfor %}
@@ -456,10 +479,8 @@
         </main>
     </div>
 
-  <!-- Footer / Bagian Bawah Sosial Media Profesional -->
     <footer class="footer-kdb">
         <div class="footer-content">
-            <!-- Informasi Alamat Sekretariat KDB dengan Link Google Maps Resmi -->
             <div class="footer-address" style="margin-bottom: 15px; text-align: center;">
                 <a href="https://www.google.com/maps/search/?api=1&query=Komunitas+Diecast+Bogor+Jl.+Artzimar+II+No.6+Bogor" target="_blank" style="text-decoration: none; display: inline-block; transition: opacity 0.2s;" onmouseover="this.style.opacity='0.8'" onmouseout="this.style.opacity='1'">
                     <p style="font-weight: 600; color: #06b6d4; margin-bottom: 4px;">Sekretariat Komunitas Diecast Bogor (KDB)</p>
@@ -479,7 +500,7 @@
     </footer>
 
     <div id="imgModal" class="image-modal" onclick="closeModal()">
-        <span class="modal-close">&times;</span>
+        <span class="modal-close">×</span>
         <img id="modalImage" src="" alt="Preview Full">
     </div>
 
