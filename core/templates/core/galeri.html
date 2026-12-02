@@ -244,26 +244,26 @@
         }
 
         .gallery-placeholder.video-box {
-            height: auto;
-            min-height: 540px;
+            height: 680px;
+            min-height: unset;
             background-color: #000;
             padding: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            overflow: hidden;
+            position: relative;
+            display: block;
         }
 
         .gallery-placeholder.video-box iframe.ig-embed {
             width: 100%;
-            height: 580px;
+            height: 680px;
+            margin-top: 0;
             border: none;
             display: block;
         }
 
         .gallery-placeholder.video-box iframe.yt-embed {
             width: 100%;
-            aspect-ratio: 16 / 9;
-            height: auto;
+            height: 100%;
             border: none;
             display: block;
         }
@@ -287,7 +287,6 @@
         }
         .gallery-card:hover h3 { color: var(--accent-orange); }
 
-        /* Footer Styling */
         .footer-kdb {
             background: rgba(11, 11, 11, 0.98);
             border-top: 1px solid var(--border-color);
@@ -494,10 +493,8 @@
         </main>
     </div>
 
-    <!-- Footer / Bagian Bawah Sosial Media Profesional -->
     <footer class="footer-kdb">
         <div class="footer-content">
-            <!-- Informasi Alamat Sekretariat KDB dengan Link Google Maps Resmi -->
             <div class="footer-address" style="margin-bottom: 15px; text-align: center;">
                 <a href="https://www.google.com/maps/search/?api=1&query=Komunitas+Diecast+Bogor+Jl.+Artzimar+II+No.6+Bogor" target="_blank" style="text-decoration: none; display: inline-block; transition: opacity 0.2s;" onmouseover="this.style.opacity='0.8'" onmouseout="this.style.opacity='1'">
                     <p style="font-weight: 600; color: #06b6d4; margin-bottom: 4px;">Sekretariat Komunitas Diecast Bogor (KDB)</p>
@@ -517,7 +514,7 @@
     </footer>
 
     <div id="imgModal" class="image-modal" onclick="closeModal()">
-        <span class="modal-close">×</span>
+        <span class="modal-close">&times;</span>
         <img id="modalImage" src="" alt="Preview Full">
     </div>
 
