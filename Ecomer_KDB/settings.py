@@ -35,6 +35,7 @@ ALLOWED_HOSTS = [
     ".railway.com",
     ".up.railway.app",
     "kdb-production-8f765d08.up.railway.app",
+    
 ]
 # Application definition
 INSTALLED_APPS = [
@@ -88,15 +89,8 @@ WSGI_APPLICATION = 'Ecomer_KDB.wsgi.application'
 
 DATABASES = {
     "default": {
-        "ENGINE": "django.db.backends.mysql",
-        "NAME": os.environ.get("MYSQLDATABASE", "db_kdb"),
-        "USER": os.environ.get("MYSQLUSER", "root"),
-        "PASSWORD": os.environ.get("MYSQLPASSWORD", ""),
-        "HOST": os.environ.get("MYSQLHOST", "localhost"),
-        "PORT": os.environ.get("MYSQLPORT", "3306"),
-        "OPTIONS": {
-            "init_command": "SET sql_mode='STRICT_TRANS_TABLES'",
-        },
+        "ENGINE": "django.db.backends.sqlite3",
+        "NAME": BASE_DIR / "db.sqlite3",
     }
 }
 # Password validation
