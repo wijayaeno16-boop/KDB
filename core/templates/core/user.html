@@ -225,7 +225,7 @@
         <div class="nav-links">
             <a href="{% url 'index' %}">BERANDA</a>
             <a href="{% url 'galeri' %}">GALERI</a>
-            <a href="{% url 'jualan' %}">JUALAN</a>
+            <a href="{% url 'jualan' %}">TokoKBD</a>
             
             {% if request.user.is_superuser or request.user.is_staff %}
                 <a href="{% url 'dashboard_penjual' %}" style="color: var(--accent-orange); font-weight: bold;">PANEL PENJUAL</a>
