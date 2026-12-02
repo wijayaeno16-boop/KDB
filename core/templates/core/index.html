@@ -1,4 +1,4 @@
-{% load static %}
+{% load static video_filters %}
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -308,7 +308,7 @@
 
         .gallery-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
             gap: 25px;
         }
 
@@ -340,6 +340,35 @@
             margin-bottom: 15px;
             overflow: hidden;
             position: relative;
+        }
+
+        .gallery-placeholder.video-box {
+            width: 100%;
+            max-width: 420px;
+            height: 540px;
+            min-height: 540px;
+            margin: 0 auto 15px auto;
+            background-color: #000;
+            padding: 0;
+            overflow: hidden;
+            position: relative;
+            display: block;
+            border-radius: 10px;
+        }
+
+        .gallery-placeholder.video-box iframe.ig-embed {
+            width: 100%;
+            height: 780px;
+            margin-top: -58px;
+            border: none;
+            display: block;
+        }
+
+        .gallery-placeholder.video-box iframe.yt-embed {
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: block;
         }
 
         .gallery-placeholder img {
@@ -458,25 +487,39 @@
                 <h2 class="section-title">Galeri Video Kegiatan & Review</h2>
                 <div class="gallery-grid">
                     {% for video in video_list %}
-                    <a href="{% url 'galeri' %}" style="text-decoration: none; color: inherit; display: block;">
+                        {% with info=video.media_url|get_video_info %}
                         <div class="gallery-card">
-                            <div class="gallery-placeholder" style="position: relative; background-color: #000; padding: 0; height: 190px;">
-                                {% if video.gambar_atau_media %}
-                                    <img src="{{ video.gambar_atau_media.url }}" alt="{{ video.judul }}" style="width:100%; height:100%; object-fit:cover;">
+                            <div class="gallery-placeholder video-box">
+                                {% if video.gambar_atau_media and info.platform != 'instagram' and info.platform != 'youtube' %}
+                                    <img src="{{ video.gambar_atau_media.url }}" alt="{{ video.judul }}">
+                                {% elif info.platform == 'instagram' %}
+                                    <iframe 
+                                        class="ig-embed"
+                                        src="{{ info.embed_url }}" 
+                                        allowtransparency="true" 
+                                        allowfullscreen="true" 
+                                        scrolling="no">
+                                    </iframe>
+                                {% elif info.platform == 'youtube' %}
+                                    <iframe 
+                                        class="yt-embed"
+                                        src="{{ info.embed_url }}" 
+                                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                        allowfullscreen>
+                                    </iframe>
                                 {% else %}
-                                    <!-- Menampilkan thumbnail YouTube otomatis agar tidak hitam polos -->
-                                    <img src="https://img.youtube.com/vi/{{ video.media_url|slice:'-11:' }}/hqdefault.jpg" alt="{{ video.judul }}" style="width:100%; height:100%; object-fit:cover;" onerror="this.src='https://img.youtube.com/vi/default/hqdefault.jpg'">
+                                    <span>Preview video tidak tersedia</span>
                                 {% endif %}
-                                
-                                <!-- Tombol Play Overlay di Tengah -->
-                                <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: rgba(6, 182, 212, 0.85); color: #000; width: 45px; height: 45px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: bold; box-shadow: 0 4px 15px rgba(0,0,0,0.5);">
-                                    ▶
-                                </div>
                             </div>
                             <h3>{{ video.judul }}</h3>
                             <p style="color: #aaa; font-size: 13px; margin: 0; line-height: 1.4;">{{ video.deskripsi|default:"-" }}</p>
+                            {% if video.media_url %}
+                                <a href="{{ video.media_url }}" target="_blank" rel="noopener noreferrer" style="display: inline-block; margin-top: 12px; color: var(--accent-orange); font-size: 13px; font-weight: bold; text-decoration: none;">
+                                    {{ info.label }} ↗
+                                </a>
+                            {% endif %}
                         </div>
-                    </a>
+                        {% endwith %}
                     {% empty %}
                     <a href="{% url 'galeri' %}" style="text-decoration: none; color: inherit; display: block;">
                         <div class="gallery-card">
