@@ -328,7 +328,7 @@
         <div class="nav-links">
             <a href="{% url 'index' %}">BERANDA</a>
             <a href="{% url 'galeri' %}">GALERI</a>
-            <a href="{% url 'jualan' %}">JUALAN</a>
+            <a href="{% url 'jualan' %}">TokoKBD</a>
             <a href="{% url 'riwayat' %}">RIWAYAT TRANSAKSI</a>
             <a href="{% url 'profil' %}" class="active">PROFIL AKUN</a>
             
@@ -359,7 +359,7 @@
                 <div class="badge-member" style="color: var(--accent-orange); font-weight: bold; margin-bottom: 20px;">Anggota Komunitas KDB</div>
 
                 <!-- Tombol Navigasi Pintasan -->
-                <a href="{% url 'jualan' %}" class="btn-nav-custom">Kembali ke Jualan</a>
+                <a href="{% url 'jualan' %}" class="btn-nav-custom">Kembali ke TokoKBD</a>
                 {% if user.is_authenticated and user.is_staff %}
                     <a href="{% url 'dashboard_penjual' %}" class="btn-nav-custom" style="background-color: var(--accent-orange); color: #000; border-color: var(--accent-orange);">Buka Panel Penjual</a>
                 {% endif %}
