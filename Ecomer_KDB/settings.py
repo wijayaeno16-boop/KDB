@@ -35,6 +35,8 @@ ALLOWED_HOSTS = [
     ".railway.com",
     ".up.railway.app",
     "kdb-production-8f765d08.up.railway.app",
+        "kdbogor.pythonanywhere.com",
+    ".pythonanywhere.com",
     
 ]
 # Application definition
