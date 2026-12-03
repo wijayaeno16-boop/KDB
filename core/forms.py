@@ -29,4 +29,4 @@ class MemberKDBForm(forms.ModelForm):
 class MetodePembayaranForm(forms.ModelForm):
     class Meta:
         model = MetodePembayaran
-        fields = ['nama_metode', 'nomor_tujuan', 'pemilik', 'is_aktif']
+        fields = ['nama_metode', 'tipe', 'nomor_tujuan', 'gambar_qris', 'pemilik', 'is_aktif']

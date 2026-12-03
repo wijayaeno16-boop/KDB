@@ -100,11 +100,27 @@ class PesanChat(models.Model):
 
 
 class MetodePembayaran(models.Model):
-    id = models.BigAutoField(primary_key=True)
-    nama_metode = models.CharField(max_length=100)
-    nomor_tujuan = models.CharField(max_length=100)
-    pemilik = models.CharField(max_length=100, blank=True, null=True)
+    TIPE_CHOICES = [
+        ('BANK', 'Transfer Bank / E-Wallet'),
+        ('QRIS', 'QRIS'),
+    ]
+
+    nama_metode = models.CharField(max_length=100, help_text="Contoh: BCA, Mandiri, DANA, atau QRIS")
+    tipe = models.CharField(max_length=10, choices=TIPE_CHOICES, default='BANK')
+    nomor_tujuan = models.CharField(
+        max_length=50, 
+        blank=True, 
+        null=True, 
+        help_text="Isi nomor rekening / nomor HP (kosongkan jika menggunakan QRIS)"
+    )
+    gambar_qris = models.ImageField(
+        upload_to='qris/', 
+        blank=True, 
+        null=True, 
+        help_text="Upload gambar barcode QRIS (jika metode adalah QRIS)"
+    )
+    pemilik = models.CharField(max_length=100, default='Admin', help_text="Nama pemilik rekening / merchant QRIS")
     is_aktif = models.BooleanField(default=True)
 
     def __str__(self):
-        return f"{self.nama_metode} - {self.nomor_tujuan}"
+        return f"{self.nama_metode} - {self.pemilik}"
