@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tambah Produk & Metode Pembayaran - KDB Admin</title>
+    <title>Tambah Produk - KDB Admin</title>
     <style>
         :root {
             --bg-deep: #080808;
@@ -156,19 +156,14 @@
 <body>
 
     <div class="form-container">
-        <h2>Tambah Produk & Metode Pembayaran</h2>
+        <h2>Tambah Produk - KDB Admin</h2>
         <form method="POST" enctype="multipart/form-data">
             {% csrf_token %}
 
             <h3 style="color: var(--accent-orange);">Informasi Produk</h3>
             {{ form_produk.as_p }}
 
-            <hr>
-
-            <h3 style="color: var(--accent-orange);">Metode Pembayaran Baru</h3>
-            {{ form_metode.as_p }}
-
-            <button type="submit" class="btn-submit">Simpan Produk & Metode</button>
+            <button type="submit" class="btn-submit">Simpan Produk</button>
         </form>
         <a href="{% url 'dashboard_penjual' %}" class="btn-kembali">&larr; Kembali ke Dashboard</a>
     </div>

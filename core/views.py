@@ -346,19 +346,15 @@ def tambah_produk(request):
 
   if request.method == 'POST':
     form_produk = ProdukForm(request.POST, request.FILES)
-    form_metode = MetodePembayaranForm(request.POST)
-    if form_produk.is_valid() and form_metode.is_valid():
+    if form_produk.is_valid():
       form_produk.save()
-      form_metode.save()
-      messages.success(request, 'Produk dan Metode Pembayaran berhasil ditambahkan!')
+      messages.success(request, 'Produk berhasil ditambahkan!')
       return redirect('dashboard_penjual')
   else:
     form_produk = ProdukForm()
-    form_metode = MetodePembayaranForm()
 
   context = {
       'form_produk': form_produk,
-      'form_metode': form_metode,
   }
   return render(request, 'penjual/tambah_produk.html', context)
 
