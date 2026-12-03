@@ -1,12 +1,10 @@
-import MySQLdb
 import random
 from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.decorators import login_required, user_passes_test
-from django.contrib.auth.forms import AuthenticationForm;
+from django.contrib.auth.forms import AuthenticationForm
 from django.contrib.auth.forms import UserCreationForm
-from django.contrib.auth.hashers import make_password
 from django.contrib.auth.models import User
 from django.shortcuts import get_object_or_404, redirect, render
 from django.core.mail import send_mail
@@ -14,6 +12,7 @@ from django.core.cache import cache
 from .forms import MemberKDBForm, ProdukForm, MetodePembayaranForm
 from .models import GaleriItem, MemberKDB, PesanChat, Produk, Transaksi, MetodePembayaran
 from .models import PasswordResetOTP
+
 
 def index(request):
   foto_list = GaleriItem.objects.filter(kategori='foto').order_by('-id')
@@ -37,16 +36,18 @@ def index_view(request):
   }
   return render(request, 'index.html', context)
 
+
 def galeri(request):
-    # Mengambil data berdasarkan kategori
-    foto_list = GaleriItem.objects.filter(kategori='foto').order_by('-tanggal_upload')
-    video_list = GaleriItem.objects.filter(kategori='video').order_by('-tanggal_upload')
-    
-    context = {
-        'foto_list': foto_list,
-        'video_list': video_list,
-    }
-    return render(request, 'core/galeri.html', context)
+  # Mengambil data berdasarkan kategori
+  foto_list = GaleriItem.objects.filter(kategori='foto').order_by('-tanggal_upload')
+  video_list = GaleriItem.objects.filter(kategori='video').order_by('-tanggal_upload')
+
+  context = {
+      'foto_list': foto_list,
+      'video_list': video_list,
+  }
+  return render(request, 'core/galeri.html', context)
+
 
 @login_required(login_url='/login/')
 def jualan(request):
@@ -58,95 +59,69 @@ def halaman_jualan(request):
   semua_produk = Produk.objects.all().order_by('-id')
   return render(request, 'jualan.html', {'semua_produk': semua_produk})
 
+
 def login_view(request):
-    # Cek apakah sesi saat ini sudah dikunci karena salah 3 kali
-    if request.session.get('is_locked_out'):
-        messages.error(request, 'Akun Anda dikunci karena salah memasukkan sandi 3 kali. Silakan reset sandi.')
-        return redirect('password_reset')
+  # Cek apakah sesi saat ini sudah dikunci karena salah 3 kali
+  if request.session.get('is_locked_out'):
+    messages.error(request, 'Akun Anda dikunci karena salah memasukkan sandi 3 kali. Silakan reset sandi.')
+    return redirect('password_reset')
 
-    if request.method == 'POST':
-        form = AuthenticationForm(request, data=request.POST)
-        
-        # Ambil jumlah kegagalan yang sudah tersimpan di session
-        fails = request.session.get('login_fails', 0)
+  if request.method == 'POST':
+    form = AuthenticationForm(request, data=request.POST)
 
-        if form.is_valid():
-            # Jika login berhasil, reset hitungan gagal
-            request.session['login_fails'] = 0
-            request.session.pop('is_locked_out', None)
-            request.session.modified = True
+    # Ambil jumlah kegagalan yang sudah tersimpan di session
+    fails = request.session.get('login_fails', 0)
 
-            user = form.get_user()
-            login(request, user)
-            
-            if user.is_superuser or user.is_staff:
-                messages.success(request, f'Selamat datang kembali, Admin {user.username}!')
-                return redirect('dashboard_penjual')
-            else:
-                messages.success(request, f'Selamat datang, {user.username}!')
-                return redirect('profil')
-        else:
-            # Jika login gagal, tambahkan hitungan gagal di session
-            fails += 1
-            request.session['login_fails'] = fails
-            request.session.modified = True
+    if form.is_valid():
+      # Jika login berhasil, reset hitungan gagal
+      request.session['login_fails'] = 0
+      request.session.pop('is_locked_out', None)
+      request.session.modified = True
 
-            sisa_kesempatan = 3 - fails
-            if fails >= 3:
-                # Kunci akun dan langsung arahkan ke halaman reset sandi
-                request.session['is_locked_out'] = True
-                request.session.modified = True
-                messages.error(request, 'Anda telah salah memasukkan sandi sebanyak 3 kali. Akun dikunci, silakan reset sandi.')
-                return redirect('password_reset')
-            else:
-                messages.error(request, f'Username atau sandi salah. Sisa kesempatan: {sisa_kesempatan} kali.')
+      user = form.get_user()
+      login(request, user)
+
+      if user.is_superuser or user.is_staff:
+        messages.success(request, f'Selamat datang kembali, Admin {user.username}!')
+        return redirect('dashboard_penjual')
+      else:
+        messages.success(request, f'Selamat datang, {user.username}!')
+        return redirect('profil')
     else:
-        form = AuthenticationForm(request)
+      # Jika login gagal, tambahkan hitungan gagal di session
+      fails += 1
+      request.session['login_fails'] = fails
+      request.session.modified = True
 
-    return render(request, 'core/login.html', {'form': form})
+      sisa_kesempatan = 3 - fails
+      if fails >= 3:
+        # Kunci akun dan langsung arahkan ke halaman reset sandi
+        request.session['is_locked_out'] = True
+        request.session.modified = True
+        messages.error(request, 'Anda telah salah memasukkan sandi sebanyak 3 kali. Akun dikunci, silakan reset sandi.')
+        return redirect('password_reset')
+      else:
+        messages.error(request, f'Username atau sandi salah. Sisa kesempatan: {sisa_kesempatan} kali.')
+  else:
+    form = AuthenticationForm(request)
+
+  return render(request, 'core/login.html', {'form': form})
 
 
 def register_view(request):
   if request.method == 'POST':
     form = UserCreationForm(request.POST)
     if form.is_valid():
-      username = form.cleaned_data.get('username')
-      email = request.POST.get('email', '')
-      raw_password = request.POST.get('password1')
-      hashed_password = make_password(raw_password)
+      email = request.POST.get('email', '').strip()
+      user = form.save(commit=False)
+      if email:
+        user.email = email
+      user.save()
 
-      try:
-        db_config = settings.DATABASES['default']
-        raw_port = db_config.get('PORT')
-        port = int(raw_port) if str(raw_port or '').strip() else 3306
-
-        conn = MySQLdb.connect(
-            host=db_config.get('HOST') or 'localhost',
-            user=db_config.get('USER') or 'root',
-            passwd=db_config.get('PASSWORD') or '',
-            db=db_config.get('NAME'),
-            port=port,
-        )
-        cursor = conn.cursor()
-
-        cursor.execute(
-            """
-                    INSERT INTO auth_user (password, is_superuser, username, first_name, last_name, email, is_staff, is_active, date_joined)
-                    VALUES (%s, 0, %s, '', '', %s, 0, 1, NOW())
-                    """,
-            (hashed_password, username, email),
-        )
-        conn.commit()
-        cursor.close()
-        conn.close()
-
-        messages.success(
-            request, f'Akun untuk {username} berhasil dibuat! Silakan login.'
-        )
-        return redirect('login')
-
-      except Exception as e:
-        messages.error(request, f'Terjadi kesalahan saat mendaftar: {e}')
+      messages.success(
+          request, f'Akun untuk {user.username} berhasil dibuat! Silakan login.'
+      )
+      return redirect('login')
   else:
     form = UserCreationForm()
 
@@ -209,7 +184,7 @@ def checkout_view(request, pk):
   metode_pembayaran_list = MetodePembayaran.objects.filter(is_aktif=True)
 
   user_transaksis = Transaksi.objects.filter(user=request.user)
-  
+
   total_poin_didapat = sum(int(t.harga / 10000) for t in user_transaksis if not getattr(t, 'pakai_poin', False))
   poin_terpakai_session = request.session.get('poin_terpakai_session', 0)
   total_poin_user = max(0, total_poin_didapat - poin_terpakai_session)
@@ -232,7 +207,7 @@ def checkout_view(request, pk):
       is_pakai_poin = True
       potongan_diterapkan = nilai_maks_potongan
       harga_final = max(0, produk.harga - potongan_diterapkan)
-      
+
       request.session['poin_terpakai_session'] = (
           poin_terpakai_session + total_poin_user
       )
@@ -416,51 +391,51 @@ def hapus_transaksi(request, pk):
 
 @login_required(login_url='/login/')
 def tambah_galeri_view(request):
-    if not (request.user.is_superuser or request.user.is_staff):
-        return redirect('profil')
+  if not (request.user.is_superuser or request.user.is_staff):
+    return redirect('profil')
 
-    if request.method == 'POST':
-        judul = request.POST.get('judul')
-        kategori = request.POST.get('kategori')
-        deskripsi = request.POST.get('deskripsi')
-        media_file = request.FILES.get('gambar_atau_media')
-        media_url = request.POST.get('media_url')
+  if request.method == 'POST':
+    judul = request.POST.get('judul')
+    kategori = request.POST.get('kategori')
+    deskripsi = request.POST.get('deskripsi')
+    media_file = request.FILES.get('gambar_atau_media')
+    media_url = request.POST.get('media_url')
 
-        GaleriItem.objects.create(
-            judul=judul,
-            kategori=kategori,
-            deskripsi=deskripsi,
-            gambar_atau_media=media_file,
-            media_url=media_url
-        )
-        messages.success(request, 'Galeri berhasil ditambahkan.')
-        return redirect('dashboard_penjual')
+    GaleriItem.objects.create(
+        judul=judul,
+        kategori=kategori,
+        deskripsi=deskripsi,
+        gambar_atau_media=media_file,
+        media_url=media_url
+    )
+    messages.success(request, 'Galeri berhasil ditambahkan.')
+    return redirect('dashboard_penjual')
 
-    return render(request, 'penjual/tambah_galeri.html')
+  return render(request, 'penjual/tambah_galeri.html')
 
 
 @login_required(login_url='/login/')
 def edit_galeri_view(request, pk):
-    if not (request.user.is_superuser or request.user.is_staff):
-        return redirect('profil')
+  if not (request.user.is_superuser or request.user.is_staff):
+    return redirect('profil')
 
-    item = get_object_or_404(GaleriItem, pk=pk)
-    if request.method == 'POST':
-        item.judul = request.POST.get('judul')
-        item.kategori = request.POST.get('kategori')
-        item.deskripsi = request.POST.get('deskripsi')
-        if request.FILES.get('gambar_atau_media'):
-            item.gambar_atau_media = request.FILES.get('gambar_atau_media')
-        
-        media_url = request.POST.get('media_url')
-        if media_url:
-            item.media_url = media_url
+  item = get_object_or_404(GaleriItem, pk=pk)
+  if request.method == 'POST':
+    item.judul = request.POST.get('judul')
+    item.kategori = request.POST.get('kategori')
+    item.deskripsi = request.POST.get('deskripsi')
+    if request.FILES.get('gambar_atau_media'):
+      item.gambar_atau_media = request.FILES.get('gambar_atau_media')
 
-        item.save()
-        messages.success(request, 'Konten galeri berhasil diperbarui.')
-        return redirect('dashboard_penjual')
+    media_url = request.POST.get('media_url')
+    if media_url:
+      item.media_url = media_url
 
-    return render(request, 'penjual/edit_galeri.html', {'item': item})
+    item.save()
+    messages.success(request, 'Konten galeri berhasil diperbarui.')
+    return redirect('dashboard_penjual')
+
+  return render(request, 'penjual/edit_galeri.html', {'item': item})
 
 
 @login_required(login_url='/login/')
@@ -478,7 +453,7 @@ def hapus_galeri_view(request, pk):
 def tambah_metode_pembayaran(request):
   if not (request.user.is_superuser or request.user.is_staff):
     return redirect('profil')
-  
+
   if request.method == 'POST':
     form = MetodePembayaranForm(request.POST)
     if form.is_valid():
@@ -492,26 +467,26 @@ def tambah_metode_pembayaran(request):
 
 @login_required(login_url='/login/')
 def edit_metode_pembayaran(request, pk):
-    if not (request.user.is_superuser or request.user.is_staff):
-        return redirect('profil')
+  if not (request.user.is_superuser or request.user.is_staff):
+    return redirect('profil')
 
-    metode = get_object_or_404(MetodePembayaran, pk=pk)
-    if request.method == 'POST':
-        form = MetodePembayaranForm(request.POST, request.FILES, instance=metode)
-        if form.is_valid():
-            form.save()
-            messages.success(request, 'Metode pembayaran berhasil diperbarui.')
-            return redirect('dashboard_penjual')
-    else:
-        form = MetodePembayaranForm(instance=metode)
-    return render(request, 'penjual/edit_metode.html', {'form': form})
+  metode = get_object_or_404(MetodePembayaran, pk=pk)
+  if request.method == 'POST':
+    form = MetodePembayaranForm(request.POST, request.FILES, instance=metode)
+    if form.is_valid():
+      form.save()
+      messages.success(request, 'Metode pembayaran berhasil diperbarui.')
+      return redirect('dashboard_penjual')
+  else:
+    form = MetodePembayaranForm(instance=metode)
+  return render(request, 'penjual/edit_metode.html', {'form': form})
 
 
 @login_required(login_url='/login/')
 def hapus_metode_pembayaran(request, pk):
   if not (request.user.is_superuser or request.user.is_staff):
     return redirect('profil')
-  
+
   metode = get_object_or_404(MetodePembayaran, pk=pk)
   metode.delete()
   messages.success(request, 'Metode pembayaran berhasil dihapus.')
@@ -520,18 +495,18 @@ def hapus_metode_pembayaran(request, pk):
 
 @login_required
 def tambah_member(request):
-    if request.method == 'POST':
-        form = MemberKDBForm(request.POST, request.FILES)
-        if form.is_valid():
-            member = form.save(commit=False)
-            member.user = request.user
-            member.save()
-            messages.success(request, 'Member berhasil ditambahkan.')
-            return redirect('dashboard_penjual')
-    else:
-        form = MemberKDBForm()
-    
-    return render(request, 'core/tambah_member.html', {'form': form})
+  if request.method == 'POST':
+    form = MemberKDBForm(request.POST, request.FILES)
+    if form.is_valid():
+      member = form.save(commit=False)
+      member.user = request.user
+      member.save()
+      messages.success(request, 'Member berhasil ditambahkan.')
+      return redirect('dashboard_penjual')
+  else:
+    form = MemberKDBForm()
+
+  return render(request, 'core/tambah_member.html', {'form': form})
 
 
 @login_required(login_url='/login/')
@@ -602,79 +577,79 @@ def daftar_chat_admin(request):
 
 # 1. View untuk meminta pengiriman OTP ke email
 def custom_password_reset_view(request):
-    if request.method == 'POST':
-        email = request.POST.get('email')
-        try:
-            user = User.objects.get(email=email)
-            otp = f"{random.randint(0, 999999):06d}"
-            
-            PasswordResetOTP.objects.create(user=user, otp_code=otp)
-            
-            send_mail(
-                subject='Kode OTP Reset Sandi KDB',
-                message=f'Halo {user.username},\n\nKode OTP 6 digit untuk reset sandi Anda adalah: {otp}\n\nKode ini berlaku selama 10 menit.',
-                from_email=settings.DEFAULT_FROM_EMAIL,
-                recipient_list=[email],
-                fail_silently=False,
-            )
-            
-            request.session['reset_email'] = email
-            messages.success(request, 'Kode OTP telah dikirim ke email Anda.')
-            return redirect('verify_otp')  # Pastikan URL name 'verify_otp' sudah ada di urls.py
-            
-        except User.DoesNotExist:
-            messages.error(request, 'Email tidak terdaftar di sistem kami.')
-            
-    return render(request, 'core/password_reset.html')
+  if request.method == 'POST':
+    email = request.POST.get('email')
+    try:
+      user = User.objects.get(email=email)
+      otp = f"{random.randint(0, 999999):06d}"
+
+      PasswordResetOTP.objects.create(user=user, otp_code=otp)
+
+      send_mail(
+          subject='Kode OTP Reset Sandi KDB',
+          message=f'Halo {user.username},\n\nKode OTP 6 digit untuk reset sandi Anda adalah: {otp}\n\nKode ini berlaku selama 10 menit.',
+          from_email=settings.DEFAULT_FROM_EMAIL,
+          recipient_list=[email],
+          fail_silently=False,
+      )
+
+      request.session['reset_email'] = email
+      messages.success(request, 'Kode OTP telah dikirim ke email Anda.')
+      return redirect('verify_otp')  # Pastikan URL name 'verify_otp' sudah ada di urls.py
+
+    except User.DoesNotExist:
+      messages.error(request, 'Email tidak terdaftar di sistem kami.')
+
+  return render(request, 'core/password_reset.html')
 
 
 # 2. View untuk memverifikasi kode OTP yang diinput user
 def verify_otp_view(request):
-    email = request.session.get('reset_email')
-    if not email:
-        return redirect('password_reset')
+  email = request.session.get('reset_email')
+  if not email:
+    return redirect('password_reset')
 
-    if request.method == 'POST':
-        input_otp = request.POST.get('otp_code')
-        user = User.objects.get(email=email)
-        
-        valid_otp = PasswordResetOTP.objects.filter(user=user, otp_code=input_otp, is_used=False).order_by('-created_at').first()
-        
-        if valid_otp and not valid_otp.is_expired():
-            valid_otp.is_used = True
-            valid_otp.save()
-            request.session['verified_user_id'] = user.id
-            return redirect('password_reset_confirm')
-        else:
-            messages.error(request, 'Kode OTP salah atau sudah kedaluwarsa.')
+  if request.method == 'POST':
+    input_otp = request.POST.get('otp_code')
+    user = User.objects.get(email=email)
 
-    return render(request, 'core/verify_otp.html')
+    valid_otp = PasswordResetOTP.objects.filter(user=user, otp_code=input_otp, is_used=False).order_by('-created_at').first()
+
+    if valid_otp and not valid_otp.is_expired():
+      valid_otp.is_used = True
+      valid_otp.save()
+      request.session['verified_user_id'] = user.id
+      return redirect('password_reset_confirm')
+    else:
+      messages.error(request, 'Kode OTP salah atau sudah kedaluwarsa.')
+
+  return render(request, 'core/verify_otp.html')
 
 
 # 3. View untuk memasukkan sandi baru
 def set_new_password_view(request):
-    user_id = request.session.get('verified_user_id')
-    if not user_id:
-        return redirect('password_reset')
+  user_id = request.session.get('verified_user_id')
+  if not user_id:
+    return redirect('password_reset')
 
-    user = User.objects.get(id=user_id)
+  user = User.objects.get(id=user_id)
 
-    if request.method == 'POST':
-        password = request.POST.get('password') or request.POST.get('new_password1')
-        confirm_password = request.POST.get('confirm_password') or request.POST.get('new_password2')
+  if request.method == 'POST':
+    password = request.POST.get('password') or request.POST.get('new_password1')
+    confirm_password = request.POST.get('confirm_password') or request.POST.get('new_password2')
 
-        if password and confirm_password and password == confirm_password and len(password) >= 8:
-            user.set_password(password)
-            user.save()
-            
-            if 'reset_email' in request.session:
-                del request.session['reset_email']
-            if 'verified_user_id' in request.session:
-                del request.session['verified_user_id']
-            
-            messages.success(request, 'Kata sandi berhasil diubah!')
-            return redirect('password_reset_complete')
-        else:
-            messages.error(request, 'Password tidak cocok, kosong, atau kurang dari 8 karakter.')
+    if password and confirm_password and password == confirm_password and len(password) >= 8:
+      user.set_password(password)
+      user.save()
 
-    return render(request, 'core/password_reset_confirm.html')
+      if 'reset_email' in request.session:
+        del request.session['reset_email']
+      if 'verified_user_id' in request.session:
+        del request.session['verified_user_id']
+
+      messages.success(request, 'Kata sandi berhasil diubah!')
+      return redirect('password_reset_complete')
+    else:
+      messages.error(request, 'Password tidak cocok, kosong, atau kurang dari 8 karakter.')
+
+  return render(request, 'core/password_reset_confirm.html')
