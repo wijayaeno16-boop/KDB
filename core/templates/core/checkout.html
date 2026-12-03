@@ -117,7 +117,7 @@
 
         <form method="POST" enctype="multipart/form-data">
             {% csrf_token %}
-            
+
             <div style="margin-bottom: 15px;">
                 <label style="display: block; margin-bottom: 6px; font-size: 13px; color: #aaa;">Nama Lengkap:</label>
                 <input type="text" name="nama_lengkap" placeholder="Masukkan nama lengkap penerima..." required class="form-control-custom">
@@ -168,19 +168,32 @@
                 </div>
             </div>
 
-            <!-- Bagian Metode Pembayaran dengan jarak margin bawah yang lebih aman -->
-            <div style="margin-bottom: 30px;">
+            <!-- Bagian Metode Pembayaran -->
+            <div style="margin-bottom: 20px;">
                 <label style="display: block; margin-bottom: 6px; font-size: 13px; color: #aaa;">Metode Pembayaran:</label>
-                <select name="metode_pembayaran" required class="form-control-custom">
-                    <option value="">-- Pilih Metode Pembayaran (Transfer Bank / WhatsApp) --</option>
+                <select id="metodePembayaranSelect" name="metode_pembayaran" required class="form-control-custom" onchange="tampilkanQris()">
+                    <option value="" data-tipe="" data-qris="" data-pemilik="">-- Pilih Metode Pembayaran (Transfer Bank / QRIS / E-Wallet) --</option>
                     {% for metode in metode_pembayaran_list %}
-                        <option value="{{ metode.nama_metode }} - {{ metode.nomor_tujuan }}">
-                            {{ metode.nama_metode }} ({{ metode.nomor_tujuan }}) {% if metode.pemilik %} - a.n {{ metode.pemilik }}{% endif %}
+                        <option
+                            value="{{ metode.nama_metode }}{% if metode.nomor_tujuan %} - {{ metode.nomor_tujuan }}{% endif %}"
+                            data-tipe="{{ metode.tipe }}"
+                            data-qris="{{ metode.get_qris_src }}"
+                            data-pemilik="{{ metode.pemilik|default:'' }}"
+                        >
+                            {{ metode.nama_metode }}{% if metode.nomor_tujuan %} ({{ metode.nomor_tujuan }}){% else %} (QRIS){% endif %}{% if metode.pemilik %} - a.n {{ metode.pemilik }}{% endif %}
                         </option>
                     {% empty %}
                         <option value="" disabled>Belum ada metode pembayaran yang ditambahkan admin.</option>
                     {% endfor %}
                 </select>
+            </div>
+
+            <!-- Box Tampilan QRIS (muncul otomatis saat metode QRIS dipilih) -->
+            <div id="qrisPreviewBox" style="display: none; background: var(--bg-input); border: 1px solid rgba(6, 182, 212, 0.5); padding: 18px; border-radius: 12px; margin-bottom: 25px; text-align: center;">
+                <p style="margin: 0 0 10px 0; font-weight: bold; color: var(--accent-orange); font-size: 15px;">Scan Kode QRIS untuk Pembayaran</p>
+                <p id="qrisMerchantText" style="margin: 0 0 12px 0; font-size: 13px; color: #bbb;"></p>
+                <img id="qrisImagePreview" src="" alt="Barcode QRIS" style="max-width: 240px; width: 100%; height: auto; border-radius: 10px; background: #fff; padding: 8px; display: none; margin: 0 auto;">
+                <p id="qrisKosongText" style="display: none; color: #f87171; font-size: 13px; margin: 8px 0 0 0;">Gambar QRIS belum tersedia untuk metode ini. Silakan hubungi admin atau upload bukti pembayaran.</p>
             </div>
 
             <!-- Bagian Upload Bukti Pembayaran -->
@@ -197,7 +210,7 @@
         </form>
     </div>
 
-    <!-- Script JavaScript untuk kalkulasi total pembayaran dengan poin -->
+    <!-- Script JavaScript untuk kalkulasi total pembayaran dengan poin & preview QRIS -->
     <script>
         function hitungTotal() {
             const container = document.getElementById('checkoutData');
@@ -214,6 +227,45 @@
                 totalText.innerText = hargaAwal.toLocaleString('id-ID');
             }
         }
+
+        function tampilkanQris() {
+            const selectEl = document.getElementById('metodePembayaranSelect');
+            const selectedOption = selectEl.options[selectEl.selectedIndex];
+            const qrisBox = document.getElementById('qrisPreviewBox');
+            const qrisImg = document.getElementById('qrisImagePreview');
+            const qrisKosong = document.getElementById('qrisKosongText');
+            const qrisMerchant = document.getElementById('qrisMerchantText');
+
+            if (!selectedOption || !selectedOption.value) {
+                qrisBox.style.display = 'none';
+                qrisImg.src = '';
+                return;
+            }
+
+            const tipe = (selectedOption.getAttribute('data-tipe') || '').toUpperCase();
+            const qrisUrl = selectedOption.getAttribute('data-qris') || '';
+            const pemilik = selectedOption.getAttribute('data-pemilik') || '';
+
+            if (tipe === 'QRIS' || qrisUrl) {
+                qrisBox.style.display = 'block';
+                qrisMerchant.innerText = pemilik ? 'Merchant / A.N: ' + pemilik : '';
+
+                if (qrisUrl) {
+                    qrisImg.src = qrisUrl;
+                    qrisImg.style.display = 'block';
+                    qrisKosong.style.display = 'none';
+                } else {
+                    qrisImg.src = '';
+                    qrisImg.style.display = 'none';
+                    qrisKosong.style.display = 'block';
+                }
+            } else {
+                qrisBox.style.display = 'none';
+                qrisImg.src = '';
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', tampilkanQris);
     </script>
 
 </body>
