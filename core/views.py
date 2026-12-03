@@ -117,12 +117,15 @@ def register_view(request):
 
       try:
         db_config = settings.DATABASES['default']
+        raw_port = db_config.get('PORT')
+        port = int(raw_port) if str(raw_port or '').strip() else 3306
+
         conn = MySQLdb.connect(
-            host=db_config.get('HOST', 'localhost'),
-            user=db_config.get('USER', 'root'),
-            passwd=db_config.get('PASSWORD', ''),
+            host=db_config.get('HOST') or 'localhost',
+            user=db_config.get('USER') or 'root',
+            passwd=db_config.get('PASSWORD') or '',
             db=db_config.get('NAME'),
-            port=int(db_config.get('PORT', 3306)),
+            port=port,
         )
         cursor = conn.cursor()
 
@@ -675,3 +678,6 @@ def set_new_password_view(request):
             messages.error(request, 'Password tidak cocok, kosong, atau kurang dari 8 karakter.')
 
     return render(request, 'core/password_reset_confirm.html')
+```[cite: 10]
+
+Silakan simpan, *push* ke GitHub, lalu `git pull` dan **Reload** di PythonAnywhere. Setelah itu coba daftar akun baru lagi dan kabari jika masih ada kendala!
