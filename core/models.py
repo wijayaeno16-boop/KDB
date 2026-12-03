@@ -1,8 +1,21 @@
 import random
 import datetime
+import re
 from django.contrib.auth.models import User
 from django.db import models
 from django.utils import timezone
+
+
+def ubah_ke_direct_link(url: str) -> str:
+    if not url:
+        return url
+    url = url.strip()
+    match = re.search(r'drive\.google\.com/file/d/([a-zA-Z0-9_-]+)', url)
+    if match:
+        file_id = match.group(1)
+        return f"https://drive.google.com/uc?export=view&id={file_id}"
+    return url
+
 
 class PasswordResetOTP(models.Model):
     id = models.BigAutoField(primary_key=True)
@@ -14,6 +27,7 @@ class PasswordResetOTP(models.Model):
     def is_expired(self):
         # OTP berlaku selama 10 menit
         return timezone.now() > self.created_at + datetime.timedelta(minutes=10)
+
 
 class Produk(models.Model):
     id = models.BigAutoField(primary_key=True)
@@ -29,14 +43,14 @@ class Produk(models.Model):
 
 class Transaksi(models.Model):
     id = models.BigAutoField(primary_key=True)
-    user = models.ForeignKey(User, on_delete=models.CASCADE) 
-    produk_nama = models.CharField(max_length=200)  
-    harga = models.DecimalField(max_digits=10, decimal_places=2)  
-    nama_lengkap = models.CharField(max_length=150)  
-    wilayah = models.CharField(max_length=100) 
-    alamat = models.TextField()  
-    metode_pembayaran = models.CharField(max_length=50)  
-    bukti_pembayaran = models.ImageField(upload_to='bukti_transfer/')  
+    user = models.ForeignKey(User, on_delete=models.CASCADE)
+    produk_nama = models.CharField(max_length=200)
+    harga = models.DecimalField(max_digits=10, decimal_places=2)
+    nama_lengkap = models.CharField(max_length=150)
+    wilayah = models.CharField(max_length=100)
+    alamat = models.TextField()
+    metode_pembayaran = models.CharField(max_length=50)
+    bukti_pembayaran = models.ImageField(upload_to='bukti_transfer/')
 
     kurir = models.CharField(max_length=50, blank=True, null=True)
     no_resi = models.CharField(max_length=100, blank=True, null=True)
@@ -50,7 +64,7 @@ class Transaksi(models.Model):
         max_length=30, choices=STATUS_PILIHAN, default='Sedang Dikirim'
     )
 
-    tanggal_pesan = models.DateTimeField(auto_now_add=True) 
+    tanggal_pesan = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
         return f'{self.user.username} - {self.produk_nama}'
@@ -62,19 +76,18 @@ class GaleriItem(models.Model):
         ('foto', 'Galeri Foto'),
         ('video', 'Galeri Video'),
     )
-    
+
     judul = models.CharField(max_length=200)
     deskripsi = models.TextField(blank=True, null=True)
     kategori = models.CharField(max_length=10, choices=KATEGORI_CHOICES, default='foto')
     gambar_atau_media = models.ImageField(upload_to='galeri/', blank=True, null=True)
-    media_url = models.URLField(blank=True, null=True)  # URL untuk YouTube
+    media_url = models.URLField(blank=True, null=True)  # URL untuk YouTube / link eksternal
     tanggal_upload = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
         return f"{self.judul} ({self.kategori})"
 
 
-# Disesuaikan agar mencakup field yang dipanggil di MemberKDBForm
 class MemberKDB(models.Model):
     id = models.BigAutoField(primary_key=True)
     user = models.ForeignKey(User, on_delete=models.CASCADE)
@@ -87,6 +100,7 @@ class MemberKDB(models.Model):
 
     def __str__(self):
         return self.user.username
+
 
 class PesanChat(models.Model):
     id = models.BigAutoField(primary_key=True)
@@ -108,19 +122,32 @@ class MetodePembayaran(models.Model):
     nama_metode = models.CharField(max_length=100, help_text="Contoh: BCA, Mandiri, DANA, atau QRIS")
     tipe = models.CharField(max_length=10, choices=TIPE_CHOICES, default='BANK')
     nomor_tujuan = models.CharField(
-        max_length=50, 
-        blank=True, 
-        null=True, 
+        max_length=50,
+        blank=True,
+        null=True,
         help_text="Isi nomor rekening / nomor HP (kosongkan jika menggunakan QRIS)"
     )
     gambar_qris = models.ImageField(
-        upload_to='qris/', 
-        blank=True, 
-        null=True, 
+        upload_to='qris/',
+        blank=True,
+        null=True,
         help_text="Upload gambar barcode QRIS (jika metode adalah QRIS)"
+    )
+    gambar_qris_url = models.URLField(
+        max_length=500,
+        blank=True,
+        null=True,
+        help_text="Opsional: masukkan link langsung gambar QRIS atau link Google Drive"
     )
     pemilik = models.CharField(max_length=100, default='Admin', help_text="Nama pemilik rekening / merchant QRIS")
     is_aktif = models.BooleanField(default=True)
 
     def __str__(self):
         return f"{self.nama_metode} - {self.pemilik}"
+
+    def get_qris_src(self):
+        if self.gambar_qris_url:
+            return ubah_ke_direct_link(self.gambar_qris_url.strip())
+        if self.gambar_qris:
+            return self.gambar_qris.url
+        return ""

@@ -29,11 +29,25 @@
         }
         h2 { color: #fff; margin-top: 0; margin-bottom: 25px; font-size: 1.6rem; border-left: 4px solid var(--accent-orange); padding-left: 12px; }
         label { display: block; margin-bottom: 8px; font-weight: 600; font-size: 14px; color: #ddd; }
-        input[type="text"], select {
+        input[type="text"],
+        input[type="url"],
+        select {
             width: 100%; padding: 12px 15px; background-color: #1a1a1a;
-            border: 1px solid #333; border-radius: 10px; color: #fff; font-size: 14px; margin-bottom: 22px; outline: none;
+            border: 1px solid #333; border-radius: 10px; color: #fff; font-size: 14px; margin-bottom: 18px; outline: none;
         }
-        input[type="text"]:focus, select:focus { border-color: var(--accent-orange); background-color: #202020; }
+        input[type="text"]:focus,
+        input[type="url"]:focus,
+        select:focus { border-color: var(--accent-orange); background-color: #202020; }
+        input[type="file"] {
+            width: 100%; padding: 10px 12px; background-color: #1a1a1a;
+            border: 1px solid #333; border-radius: 10px; color: #ccc; font-size: 13px; margin-bottom: 18px;
+        }
+        input[type="checkbox"] {
+            width: 16px; height: 16px; accent-color: var(--accent-orange); cursor: pointer;
+        }
+        .helptext, .form-container p small {
+            display: block; color: #9ca3af; font-size: 12px; margin-top: -10px; margin-bottom: 16px;
+        }
         .btn-submit {
             background: linear-gradient(135deg, #06b6d4, #1d4ed8); color: #fff;
             padding: 13px 20px; border: none; border-radius: 10px; font-weight: bold;
@@ -46,7 +60,7 @@
 <body>
     <div class="form-container">
         <h2>Tambah Metode Pembayaran / No. WhatsApp</h2>
-        <form method="POST">
+        <form method="POST" enctype="multipart/form-data">
             {% csrf_token %}
             {{ form.as_p }}
             <button type="submit" class="btn-submit">Simpan Metode Pembayaran</button>

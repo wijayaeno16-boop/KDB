@@ -493,19 +493,19 @@ def tambah_metode_pembayaran(request):
 
 @login_required(login_url='/login/')
 def edit_metode_pembayaran(request, pk):
-  if not (request.user.is_superuser or request.user.is_staff):
-    return redirect('profil')
-  
-  metode = get_object_or_404(MetodePembayaran, pk=pk)
-  if request.method == 'POST':
-    form = MetodePembayaranForm(request.POST, instance=metode)
-    if form.is_valid():
-      form.save()
-      messages.success(request, 'Metode pembayaran berhasil diperbarui.')
-      return redirect('dashboard_penjual')
-  else:
-    form = MetodePembayaranForm(instance=metode)
-  return render(request, 'penjual/edit_metode.html', {'form': form})
+    if not (request.user.is_superuser or request.user.is_staff):
+        return redirect('profil')
+
+    metode = get_object_or_404(MetodePembayaran, pk=pk)
+    if request.method == 'POST':
+        form = MetodePembayaranForm(request.POST, request.FILES, instance=metode)
+        if form.is_valid():
+            form.save()
+            messages.success(request, 'Metode pembayaran berhasil diperbarui.')
+            return redirect('dashboard_penjual')
+    else:
+        form = MetodePembayaranForm(instance=metode)
+    return render(request, 'penjual/edit_metode.html', {'form': form})
 
 
 @login_required(login_url='/login/')
