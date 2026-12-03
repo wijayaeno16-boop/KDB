@@ -36,9 +36,22 @@ class Produk(models.Model):
     deskripsi = models.TextField(blank=True, null=True)
     stok = models.PositiveIntegerField(default=0)
     gambar = models.ImageField(upload_to='produk_img/', blank=True, null=True)
+    gambar_url = models.URLField(
+        max_length=500,
+        blank=True,
+        null=True,
+        help_text="Opsional: masukkan link langsung gambar atau link Google Drive (pastikan aksesnya 'Anyone with the link')"
+    )
 
     def __str__(self):
         return self.nama_produk
+
+    def get_gambar_src(self):
+        if self.gambar_url:
+            return ubah_ke_direct_link(self.gambar_url)
+        if self.gambar:
+            return self.gambar.url
+        return ""
 
 
 class Transaksi(models.Model):
@@ -137,7 +150,7 @@ class MetodePembayaran(models.Model):
         max_length=500,
         blank=True,
         null=True,
-        help_text="Opsional: masukkan link langsung gambar QRIS atau link Google Drive"
+        help_text="Opsional: masukkan link langsung gambar QRIS atau link Google Drive (pastikan aksesnya 'Anyone with the link')"
     )
     pemilik = models.CharField(max_length=100, default='Admin', help_text="Nama pemilik rekening / merchant QRIS")
     is_aktif = models.BooleanField(default=True)
@@ -147,7 +160,7 @@ class MetodePembayaran(models.Model):
 
     def get_qris_src(self):
         if self.gambar_qris_url:
-            return ubah_ke_direct_link(self.gambar_qris_url.strip())
+            return ubah_ke_direct_link(self.gambar_qris_url)
         if self.gambar_qris:
             return self.gambar_qris.url
         return ""

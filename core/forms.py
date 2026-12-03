@@ -5,7 +5,7 @@ from .models import Produk, Transaksi, MemberKDB, MetodePembayaran
 class ProdukForm(forms.ModelForm):
     class Meta:
         model = Produk
-        fields = ['nama_produk', 'harga', 'stok', 'deskripsi', 'gambar']
+        fields = ['nama_produk', 'harga', 'stok', 'deskripsi', 'gambar', 'gambar_url']
 
 
 class TransaksiForm(forms.ModelForm):

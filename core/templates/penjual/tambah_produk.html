@@ -18,7 +18,7 @@
             background-color: var(--bg-deep);
             color: #ffffff;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            margin: 0; 
+            margin: 0;
             padding: 40px 20px;
             display: flex;
             justify-content: center;
@@ -48,26 +48,31 @@
             box-shadow: 0 20px 50px var(--accent-orange-glow);
         }
 
-        h2, h3 { 
-            color: #fff; 
-            margin-top: 0; 
-            margin-bottom: 20px; 
+        h2, h3 {
+            color: #fff;
+            margin-top: 0;
+            margin-bottom: 20px;
             border-left: 4px solid var(--accent-orange);
             padding-left: 12px;
         }
-        
+
         h2 { font-size: 1.6rem; }
         h3 { font-size: 1.2rem; margin-top: 25px; }
 
-        label { 
-            display: block; 
-            margin-bottom: 8px; 
-            font-weight: 600; 
-            font-size: 14px; 
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 14px;
             color: #ddd;
         }
 
-        input[type="text"], input[type="number"], select, textarea, input[type="file"] {
+        input[type="text"],
+        input[type="number"],
+        input[type="url"],
+        select,
+        textarea,
+        input[type="file"] {
             width: 100%;
             padding: 12px 15px;
             background-color: #1a1a1a;
@@ -75,12 +80,16 @@
             border-radius: 10px;
             color: #fff;
             font-size: 14px;
-            margin-bottom: 22px;
+            margin-bottom: 18px;
             outline: none;
             transition: all 0.3s ease;
         }
 
-        input[type="text"]:focus, input[type="number"]:focus, select:focus, textarea:focus {
+        input[type="text"]:focus,
+        input[type="number"]:focus,
+        input[type="url"]:focus,
+        select:focus,
+        textarea:focus {
             border-color: var(--accent-orange);
             background-color: #202020;
             box-shadow: 0 0 0 3px var(--accent-orange-glow);
@@ -88,7 +97,22 @@
 
         input[type="file"] {
             color: #aaa;
-            padding: 10px 0;
+            padding: 10px 12px;
+        }
+
+        input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            accent-color: var(--accent-orange);
+            cursor: pointer;
+        }
+
+        .helptext, .form-container p small {
+            display: block;
+            color: #9ca3af;
+            font-size: 12px;
+            margin-top: -10px;
+            margin-bottom: 16px;
         }
 
         .btn-submit {
@@ -121,7 +145,7 @@
             transition: color 0.2s;
         }
         .btn-kembali:hover { color: var(--accent-orange); }
-        
+
         hr {
             border: 0;
             border-top: 1px solid #222;
@@ -135,7 +159,7 @@
         <h2>Tambah Produk & Metode Pembayaran</h2>
         <form method="POST" enctype="multipart/form-data">
             {% csrf_token %}
-            
+
             <h3 style="color: var(--accent-orange);">Informasi Produk</h3>
             {{ form_produk.as_p }}
 
