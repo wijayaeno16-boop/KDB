@@ -371,8 +371,9 @@
                     <div class="market-card" data-name="{{ produk.nama_produk|lower }}">
                         <div>
                             <div class="product-img">
-                                {% if produk.gambar %}
-                                    <img src="{{ produk.gambar.url }}" alt="{{ produk.nama_produk }}">
+                                {% if produk.get_gambar_src %}
+                                    <img src="{{ produk.get_gambar_src }}" alt="{{ produk.nama_produk }}" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';">
+                                    <span style="display: none; color: #777; font-weight: bold; font-size: 13px;">Foto Diecast</span>
                                 {% else %}
                                     <span style="color: #777; font-weight: bold; font-size: 13px;">Foto Diecast</span>
                                 {% endif %}

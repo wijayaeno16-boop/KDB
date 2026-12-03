@@ -8,12 +8,19 @@ from django.utils import timezone
 
 def ubah_ke_direct_link(url: str) -> str:
     if not url:
-        return url
+        return ""
     url = url.strip()
-    match = re.search(r'drive\.google\.com/file/d/([a-zA-Z0-9_-]+)', url)
-    if match:
-        file_id = match.group(1)
-        return f"https://drive.google.com/uc?export=view&id={file_id}"
+
+    match_file = re.search(r'drive\.google\.com/file/d/([a-zA-Z0-9_-]+)', url)
+    if match_file:
+        file_id = match_file.group(1)
+        return f"https://lh3.googleusercontent.com/d/{file_id}"
+
+    match_id = re.search(r'drive\.google\.com/.*[?&]id=([a-zA-Z0-9_-]+)', url)
+    if match_id:
+        file_id = match_id.group(1)
+        return f"https://lh3.googleusercontent.com/d/{file_id}"
+
     return url
 
 
@@ -47,7 +54,7 @@ class Produk(models.Model):
         return self.nama_produk
 
     def get_gambar_src(self):
-        if self.gambar_url:
+        if self.gambar_url and self.gambar_url.strip():
             return ubah_ke_direct_link(self.gambar_url)
         if self.gambar:
             return self.gambar.url
@@ -159,7 +166,7 @@ class MetodePembayaran(models.Model):
         return f"{self.nama_metode} - {self.pemilik}"
 
     def get_qris_src(self):
-        if self.gambar_qris_url:
+        if self.gambar_qris_url and self.gambar_qris_url.strip():
             return ubah_ke_direct_link(self.gambar_qris_url)
         if self.gambar_qris:
             return self.gambar_qris.url
