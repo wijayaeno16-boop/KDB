@@ -40,6 +40,15 @@
             font-size: 14px;
             box-sizing: border-box;
         }
+        .error-box {
+            background: rgba(220, 53, 69, 0.15);
+            border: 1px solid #dc3545;
+            color: #fca5a5;
+            padding: 12px 14px;
+            border-radius: 8px;
+            margin-bottom: 18px;
+            font-size: 13px;
+        }
         .btn-row {
             display: flex;
             gap: 12px;
@@ -72,6 +81,18 @@
     <div class="form-card">
         <h2 style="margin-top: 0; color: #06b6d4;">Edit Metode Pembayaran</h2>
 
+        {% if form.errors or form.non_field_errors %}
+            <div class="error-box">
+                <strong>Perubahan belum tersimpan:</strong>
+                {{ form.non_field_errors }}
+                {% for field in form %}
+                    {% for error in field.errors %}
+                        <div style="margin-top: 4px;">• <strong>{{ field.label }}:</strong> {{ error }}</div>
+                    {% endfor %}
+                {% endfor %}
+            </div>
+        {% endif %}
+
         <form method="POST" enctype="multipart/form-data">
             {% csrf_token %}
 
@@ -84,9 +105,7 @@
                 <label>Tipe:</label>
                 <select name="tipe" class="form-control">
                     <option value="QRIS" {% if metode.tipe == "QRIS" %}selected{% endif %}>QRIS</option>
-                    <option value="BANK" {% if metode.tipe == "BANK" %}selected{% endif %}>BANK</option>
-                    <option value="EWALLET" {% if metode.tipe == "EWALLET" %}selected{% endif %}>EWALLET</option>
-                    <option value="WA" {% if metode.tipe == "WA" %}selected{% endif %}>WA</option>
+                    <option value="BANK" {% if metode.tipe == "BANK" %}selected{% endif %}>Transfer Bank / E-Wallet</option>
                 </select>
             </div>
 
@@ -109,7 +128,7 @@
 
             <div class="form-group">
                 <label>Gambar QRIS URL (opsional):</label>
-                <input type="text" name="gambar_qris_url" value="{{ metode.gambar_qris_url|default:'' }}" placeholder="https://..." class="form-control">
+                <input type="text" name="gambar_qris_url" value="{{ metode.gambar_qris_url|default:'' }}" placeholder="https://... atau /static/core/images/qris.jpeg" class="form-control">
             </div>
 
             <div class="form-group">
@@ -119,13 +138,13 @@
 
             <div class="form-group">
                 <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
-                    <input type="checkbox" name="is_aktif" {% if metode.is_aktif %}checked{% endif %}>
+                    <input type="checkbox" name="is_aktif" value="True" {% if metode.is_aktif %}checked{% endif %}>
                     <span>Aktifkan metode pembayaran ini</span>
                 </label>
             </div>
 
             <div class="btn-row">
-                <a href="javascript:history.back()" class="btn-cancel">Batal</a>
+                <a href="{% url 'dashboard_penjual' %}" class="btn-cancel">Batal</a>
                 <button type="submit" class="btn-save">Simpan Perubahan</button>
             </div>
         </form>

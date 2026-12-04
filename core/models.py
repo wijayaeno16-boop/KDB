@@ -153,11 +153,11 @@ class MetodePembayaran(models.Model):
         null=True,
         help_text="Upload gambar barcode QRIS (jika metode adalah QRIS)"
     )
-    gambar_qris_url = models.URLField(
+    gambar_qris_url = models.CharField(
         max_length=500,
         blank=True,
         null=True,
-        help_text="Opsional: masukkan link langsung gambar QRIS atau link Google Drive (pastikan aksesnya 'Anyone with the link')"
+        help_text="Opsional: masukkan link langsung gambar QRIS, path /static/..., atau link Google Drive"
     )
     pemilik = models.CharField(max_length=100, default='Admin', help_text="Nama pemilik rekening / merchant QRIS")
     is_aktif = models.BooleanField(default=True)
