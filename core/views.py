@@ -653,3 +653,39 @@ def set_new_password_view(request):
       messages.error(request, 'Password tidak cocok, kosong, atau kurang dari 8 karakter.')
 
   return render(request, 'core/password_reset_confirm.html')
+
+  @login_required
+def edit_metode_pembayaran(request, pk):
+  metode = get_object_or_404(MetodePembayaran, pk=pk)
+
+  if request.method == "POST":
+    nama_metode = request.POST.get("nama_metode", "").strip()
+    tipe = request.POST.get("tipe", "").strip()
+    nomor_tujuan = request.POST.get("nomor_tujuan", "").strip()
+    gambar_qris_url = request.POST.get("gambar_qris_url", "").strip()
+    pemilik = request.POST.get("pemilik", "").strip()
+    is_aktif = request.POST.get("is_aktif") == "on"
+
+    if nama_metode:
+      metode.nama_metode = nama_metode
+    if tipe:
+      metode.tipe = tipe
+    metode.nomor_tujuan = nomor_tujuan if nomor_tujuan else None
+    metode.gambar_qris_url = gambar_qris_url if gambar_qris_url else None
+    metode.pemilik = pemilik if pemilik else None
+    metode.is_aktif = is_aktif
+
+    if "gambar_qris" in request.FILES and request.FILES["gambar_qris"]:
+      metode.gambar_qris = request.FILES["gambar_qris"]
+
+    metode.save()
+    messages.success(
+        request, f"Metode pembayaran '{metode.nama_metode}' berhasil diperbarui."
+    )
+    # Ganti 'dashboard_penjual' sesuai nama url halaman kelola metode kamu
+    return redirect("dashboard_penjual")
+
+  context = {
+      "metode": metode,
+  }
+  return render(request, "core/edit_metode.html", context)

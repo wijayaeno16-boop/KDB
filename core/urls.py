@@ -54,6 +54,12 @@ urlpatterns = [
     path('penjual/metode/tambah/', views.tambah_metode_pembayaran, name='tambah_metode_pembayaran'),
     path('penjual/metode/edit/<int:pk>/', views.edit_metode_pembayaran, name='edit_metode_pembayaran'),
     path('penjual/metode/hapus/<int:pk>/', views.hapus_metode_pembayaran, name='hapus_metode_pembayaran'),
+
+    path(
+        "kelola-metode/edit/<int:pk>/",
+        views.edit_metode_pembayaran,
+        name="edit_metode_pembayaran",
+    ),
     
     # Fitur Chat
     path('chat/kirim/', views.kirim_chat, name='kirim_chat'),

@@ -1,0 +1,134 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Metode Pembayaran - Bogor Diecasters</title>
+    <style>
+        body {
+            background-color: #0f0f0f;
+            color: #fff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 30px 15px;
+        }
+        .form-card {
+            max-width: 580px;
+            margin: 0 auto;
+            background: #161616;
+            border: 1px solid #262626;
+            border-radius: 14px;
+            padding: 28px;
+        }
+        .form-group {
+            margin-bottom: 16px;
+        }
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 13px;
+            color: #bbb;
+        }
+        .form-control {
+            width: 100%;
+            padding: 11px 14px;
+            background: #1c1c1c;
+            border: 1px solid #333;
+            border-radius: 8px;
+            color: #fff;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+        .btn-row {
+            display: flex;
+            gap: 12px;
+            margin-top: 22px;
+        }
+        .btn-cancel {
+            flex: 1;
+            text-align: center;
+            text-decoration: none;
+            padding: 12px;
+            background: #2a2a2a;
+            color: #fff;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+        .btn-save {
+            flex: 2;
+            border: none;
+            cursor: pointer;
+            padding: 12px;
+            background: #06b6d4;
+            color: #000;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="form-card">
+        <h2 style="margin-top: 0; color: #06b6d4;">Edit Metode Pembayaran</h2>
+
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label>Nama Metode:</label>
+                <input type="text" name="nama_metode" value="{{ metode.nama_metode }}" required class="form-control">
+            </div>
+
+            <div class="form-group">
+                <label>Tipe:</label>
+                <select name="tipe" class="form-control">
+                    <option value="QRIS" {% if metode.tipe == "QRIS" %}selected{% endif %}>QRIS</option>
+                    <option value="BANK" {% if metode.tipe == "BANK" %}selected{% endif %}>BANK</option>
+                    <option value="EWALLET" {% if metode.tipe == "EWALLET" %}selected{% endif %}>EWALLET</option>
+                    <option value="WA" {% if metode.tipe == "WA" %}selected{% endif %}>WA</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Nomor Tujuan (opsional untuk QRIS):</label>
+                <input type="text" name="nomor_tujuan" value="{{ metode.nomor_tujuan|default:'' }}" class="form-control">
+            </div>
+
+            {% if metode.get_qris_src %}
+            <div class="form-group">
+                <label>Preview QRIS Saat Ini:</label>
+                <img src="{{ metode.get_qris_src }}" alt="QRIS Saat Ini" style="max-width: 180px; background: #fff; padding: 6px; border-radius: 8px;">
+            </div>
+            {% endif %}
+
+            <div class="form-group">
+                <label>Upload Gambar QRIS Baru (opsional):</label>
+                <input type="file" name="gambar_qris" accept="image/*" style="color: #ccc;">
+            </div>
+
+            <div class="form-group">
+                <label>Gambar QRIS URL (opsional):</label>
+                <input type="text" name="gambar_qris_url" value="{{ metode.gambar_qris_url|default:'' }}" placeholder="https://..." class="form-control">
+            </div>
+
+            <div class="form-group">
+                <label>Pemilik / Atas Nama:</label>
+                <input type="text" name="pemilik" value="{{ metode.pemilik|default:'' }}" class="form-control">
+            </div>
+
+            <div class="form-group">
+                <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                    <input type="checkbox" name="is_aktif" {% if metode.is_aktif %}checked{% endif %}>
+                    <span>Aktifkan metode pembayaran ini</span>
+                </label>
+            </div>
+
+            <div class="btn-row">
+                <a href="javascript:history.back()" class="btn-cancel">Batal</a>
+                <button type="submit" class="btn-save">Simpan Perubahan</button>
+            </div>
+        </form>
+    </div>
+</body>
+</html>
