@@ -172,15 +172,16 @@
             <div style="margin-bottom: 20px;">
                 <label style="display: block; margin-bottom: 6px; font-size: 13px; color: #aaa;">Metode Pembayaran:</label>
                 <select id="metodePembayaranSelect" name="metode_pembayaran" required class="form-control-custom" onchange="tampilkanQris()">
-                    <option value="" data-tipe="" data-qris="" data-pemilik="">-- Pilih Metode Pembayaran (Transfer Bank / QRIS / E-Wallet) --</option>
+                    <option value="" data-tipe="" data-qris="" data-pemilik="" data-nama="">-- Pilih Metode Pembayaran (Transfer Bank / QRIS / E-Wallet) --</option>
                     {% for metode in metode_pembayaran_list %}
                         <option
                             value="{{ metode.nama_metode }}{% if metode.nomor_tujuan %} - {{ metode.nomor_tujuan }}{% endif %}"
                             data-tipe="{{ metode.tipe }}"
                             data-qris="{{ metode.get_qris_src }}"
                             data-pemilik="{{ metode.pemilik|default:'' }}"
+                            data-nama="{{ metode.nama_metode }}"
                         >
-                            {{ metode.nama_metode }}{% if metode.nomor_tujuan %} ({{ metode.nomor_tujuan }}){% else %} (QRIS){% endif %}{% if metode.pemilik %} - a.n {{ metode.pemilik }}{% endif %}
+                            {{ metode.nama_metode }}{% if metode.nomor_tujuan %} ({{ metode.nomor_tujuan }}){% elif metode.tipe == 'QRIS' %} (QRIS){% endif %}{% if metode.pemilik %} - a.n {{ metode.pemilik }}{% endif %}
                         </option>
                     {% empty %}
                         <option value="" disabled>Belum ada metode pembayaran yang ditambahkan admin.</option>
@@ -190,7 +191,7 @@
 
             <!-- Box Tampilan QRIS (muncul otomatis saat metode QRIS dipilih) -->
             <div id="qrisPreviewBox" style="display: none; background: var(--bg-input); border: 1px solid rgba(6, 182, 212, 0.5); padding: 18px; border-radius: 12px; margin-bottom: 25px; text-align: center;">
-                <p style="margin: 0 0 10px 0; font-weight: bold; color: var(--accent-orange); font-size: 15px;">Scan Kode QRIS untuk Pembayaran</p>
+                <p id="qrisTitleText" style="margin: 0 0 8px 0; font-weight: bold; color: var(--accent-orange); font-size: 15px;">Scan Kode QRIS untuk Pembayaran</p>
                 <p id="qrisMerchantText" style="margin: 0 0 12px 0; font-size: 13px; color: #bbb;"></p>
                 <img id="qrisImagePreview" src="" alt="Barcode QRIS" style="max-width: 240px; width: 100%; height: auto; border-radius: 10px; background: #fff; padding: 8px; display: none; margin: 0 auto;">
                 <p id="qrisKosongText" style="display: none; color: #f87171; font-size: 13px; margin: 8px 0 0 0;">Gambar QRIS belum tersedia untuk metode ini. Silakan hubungi admin atau upload bukti pembayaran.</p>
@@ -235,6 +236,7 @@
             const qrisImg = document.getElementById('qrisImagePreview');
             const qrisKosong = document.getElementById('qrisKosongText');
             const qrisMerchant = document.getElementById('qrisMerchantText');
+            const qrisTitle = document.getElementById('qrisTitleText');
 
             if (!selectedOption || !selectedOption.value) {
                 qrisBox.style.display = 'none';
@@ -245,9 +247,11 @@
             const tipe = (selectedOption.getAttribute('data-tipe') || '').toUpperCase();
             const qrisUrl = selectedOption.getAttribute('data-qris') || '';
             const pemilik = selectedOption.getAttribute('data-pemilik') || '';
+            const namaMetode = selectedOption.getAttribute('data-nama') || '';
 
             if (tipe === 'QRIS' || qrisUrl) {
                 qrisBox.style.display = 'block';
+                qrisTitle.innerText = namaMetode ? 'Scan Kode QRIS - ' + namaMetode : 'Scan Kode QRIS untuk Pembayaran';
                 qrisMerchant.innerText = pemilik ? 'Merchant / A.N: ' + pemilik : '';
 
                 if (qrisUrl) {
