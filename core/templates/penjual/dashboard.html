@@ -5,14 +5,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard Penjual - Ecomer_KDB</title>
-    <!-- Memanggil CSS Eksternal -->
     <link rel="stylesheet" href="{% static 'core/css/style.css' %}">
     <style>
-        /* ================= UI/UX & ANIMASI MODERN KDB ================= */
         :root {
             --bg-deep: #080808;
             --bg-card: #121212;
             --bg-card-hover: #06b6d4;
+            --accent-orange: #06b6d4;
             --accent-orange-glow: rgba(255, 123, 0, 0.25);
             --border-color: #222;
             --text-main: #f0f0f0;
@@ -32,7 +31,6 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* Navbar Interaktif Glassmorphism */
         .navbar {
             background: rgba(12, 12, 12, 0.85) !important;
             backdrop-filter: blur(12px) !important;
@@ -44,11 +42,11 @@
         .nav-links a {
             position: relative;
             transition: color 0.3s ease;
-            color: #ffffff !important; /* Warna default teks putih sebelum diklik/hover */
+            color: #ffffff !important;
             text-decoration: none;
         }
         .nav-links a:hover {
-            color: #06b6d4 !important; /* Berubah jadi biru saat kursor mendekat */
+            color: #06b6d4 !important;
         }
         .nav-links a::after {
             content: '';
@@ -57,7 +55,7 @@
             height: 2px;
             bottom: -4px;
             left: 0;
-            background-color: #06b6d4; /* Garis bawah juga jadi biru */
+            background-color: #06b6d4;
             transition: width 0.3s ease;
         }
         .nav-links a:hover::after {
@@ -71,7 +69,6 @@
             box-sizing: border-box;
         }
 
-        /* Kotak Admin dengan Efek Interaktif & Transisi */
         .admin-box {
             background-color: var(--bg-card);
             border: 1px solid var(--border-color);
@@ -95,7 +92,6 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* Wrapper Tabel Responsif */
         .table-responsive-wrapper {
             width: 100%;
             overflow-x: auto;
@@ -114,7 +110,6 @@
             align-items: center;
         }
 
-        /* Desain Tabel Modern */
         .admin-table {
             width: 100%;
             border-collapse: separate;
@@ -144,7 +139,16 @@
             background-color: var(--bg-card-hover);
         }
 
-        /* Tombol & Aksi Interaktif dengan Animasi Klik */
+        .badge-kat-admin {
+            background: rgba(6, 182, 212, 0.15);
+            color: #06b6d4;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            border: 1px solid rgba(6, 182, 212, 0.3);
+        }
+
         .btn-action, .btn-edit, .btn-danger, .btn-update {
             padding: 8px 16px;
             border-radius: 8px;
@@ -175,7 +179,7 @@
             background: linear-gradient(135deg, #27ae60, #219653);
             color: #fff;
         }
-        
+
         .btn-action:hover, .btn-edit:hover, .btn-danger:hover, .btn-update:hover {
             transform: translateY(-2px);
             filter: brightness(1.15);
@@ -199,8 +203,7 @@
             justify-content: center;
             align-items: center;
         }
-        
-        /* Input Resi Modern */
+
         .input-resi {
             background: #1a1a1a;
             border: 1px solid #333;
@@ -218,7 +221,6 @@
             outline: none;
         }
 
-        /* Chat Styling Interaktif */
         .chat-bubble {
             display: inline-block;
             padding: 10px 16px;
@@ -252,7 +254,6 @@
             text-align: left;
         }
 
-        /* Detail Accordion Animasi Halus */
         details {
             background: #141414 !important;
             border: 1px solid var(--border-color) !important;
@@ -278,7 +279,6 @@
         }
         summary::-webkit-details-marker { display: none; }
 
-        /* Notifikasi Pesan Flash */
         .flash-msg {
             background: linear-gradient(135deg, #1c1c1c, #242424);
             border-left: 4px solid var(--accent-orange);
@@ -298,7 +298,6 @@
 </head>
 <body>
 
-    <!-- NAVBAR -->
     <header class="navbar">
         <div class="logo-section">
             <img src="{% static 'core/images/logo-kdb.png' %}" alt="Logo KDB" class="logo-img" onerror="this.style.display='none'" style="height: 60px;">
@@ -312,7 +311,6 @@
 
     <div class="container-extra">
 
-        <!-- PESAN NOTIFIKASI -->
         {% if messages %}
             <div style="margin-bottom: 25px;">
                 {% for message in messages %}
@@ -326,8 +324,8 @@
         <!-- ================= KELOLA PRODUK ================= -->
         <div class="admin-box">
             <div class="header-dash">
-                <h3>Kelola Produk Jualan</h3>
-                <a href="{% url 'tambah_produk' %}" class="btn-action">+ Tambah Produk </a>
+                <h3>Kelola Produk Jualan (Miniscale / Diecast, Figur & Aksesoris)</h3>
+                <a href="{% url 'tambah_produk' %}" class="btn-action">+ Tambah Produk</a>
             </div>
             <div class="table-responsive-wrapper">
                 <table class="admin-table">
@@ -335,6 +333,7 @@
                         <tr>
                             <th style="width: 5%;">No</th>
                             <th>Nama Produk</th>
+                            <th>Kategori</th>
                             <th>Harga</th>
                             <th style="width: 10%;">Stok</th>
                             <th style="text-align: center; width: 20%;">Aksi</th>
@@ -345,6 +344,9 @@
                         <tr>
                             <td>{{ forloop.counter }}</td>
                             <td style="color: #fff; font-weight: 500;">{{ produk.nama_produk }}</td>
+                            <td>
+                                <span class="badge-kat-admin">{{ produk.get_kategori_display }}</span>
+                            </td>
                             <td style="color: var(--accent-orange); font-weight: 600;">Rp {{ produk.harga }}</td>
                             <td>{{ produk.stok }}</td>
                             <td style="text-align: center;">
@@ -356,7 +358,7 @@
                         </tr>
                         {% empty %}
                         <tr>
-                            <td colspan="5" style="text-align: center; color: #777; padding: 25px;">Belum ada produk yang ditambahkan.</td>
+                            <td colspan="6" style="text-align: center; color: #777; padding: 25px;">Belum ada produk yang ditambahkan.</td>
                         </tr>
                         {% endfor %}
                     </tbody>
@@ -561,12 +563,12 @@
                             <span>👤 Chat dengan: <span style="color: var(--accent-orange);">{{ user_lawan.username }}</span></span>
                             <span style="background: #222; padding: 4px 10px; border-radius: 12px; font-size: 0.8rem; color: #aaa; border: 1px solid #333;">{{ daftar_pesan|length }} Pesan</span>
                         </summary>
-                        
+
                         <div style="margin-top: 15px; padding-top: 15px; border-top: 1px solid #222; max-height: 320px; overflow-y: auto; padding-right: 5px;">
                             {% for chat in daftar_pesan %}
                                 <div class="{% if chat.pengirim == request.user %}chat-row-admin{% else %}chat-row-user{% endif %}">
                                     <small style="color: #777; font-size: 0.75rem;">{{ chat.waktu_kirim|date:"d M Y H:i" }}</small><br>
-                                    
+
                                     <div class="chat-bubble {% if chat.pengirim == request.user %}admin{% else %}user{% endif %}">
                                         {{ chat.isi_pesan }}
                                     </div>
@@ -574,7 +576,7 @@
                                     <a href="{% url 'hapus_chat' chat.id %}" style="color: #e74c3c; font-size: 11px; margin-left: 6px; text-decoration: none; font-weight: bold;" onclick="return confirm('Hapus pesan ini?')">[Hapus]</a>
                                 </div>
                             {% endfor %}
-                            
+
                             <form action="{% url 'kirim_chat' %}" method="POST" style="margin-top: 20px; display: flex; gap: 8px;">
                                 {% csrf_token %}
                                 <input type="hidden" name="penerima_id" value="{{ user_lawan.id }}">
@@ -593,7 +595,6 @@
 
     </div>
 
-    <!-- Footer / Bagian Bawah Sosial Media Profesional -->
     <footer class="footer-kdb">
         <div class="footer-content">
             <p class="footer-text">&copy; 2026 Komunitas Diecast Bogor (KDB). Seluruh Hak Cipta Dilindungi.</p>
@@ -602,7 +603,6 @@
             </div>
         </div>
     </footer>
-
 
 </body>
 </html>

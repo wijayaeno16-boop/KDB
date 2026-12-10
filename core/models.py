@@ -37,8 +37,20 @@ class PasswordResetOTP(models.Model):
 
 
 class Produk(models.Model):
+    KATEGORI_PRODUK_CHOICES = [
+        ('diecast', 'Miniscale / Diecast'),
+        ('figur', 'Figur'),
+        ('aksesoris', 'Aksesoris'),
+    ]
+
     id = models.BigAutoField(primary_key=True)
     nama_produk = models.CharField(max_length=200)
+    kategori = models.CharField(
+        max_length=20,
+        choices=KATEGORI_PRODUK_CHOICES,
+        default='diecast',
+        help_text="Pilih jenis produk: Miniscale / Diecast, Figur, atau Aksesoris"
+    )
     harga = models.DecimalField(max_digits=10, decimal_places=2)
     deskripsi = models.TextField(blank=True, null=True)
     stok = models.PositiveIntegerField(default=0)
@@ -51,7 +63,7 @@ class Produk(models.Model):
     )
 
     def __str__(self):
-        return self.nama_produk
+        return f"{self.nama_produk} ({self.get_kategori_display()})"
 
     def get_gambar_src(self):
         if self.gambar_url and self.gambar_url.strip():
@@ -59,7 +71,6 @@ class Produk(models.Model):
         if self.gambar:
             return self.gambar.url
         return ""
-
 
 class Transaksi(models.Model):
     id = models.BigAutoField(primary_key=True)

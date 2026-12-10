@@ -7,14 +7,14 @@
     <title>KDB - Bursa Jual-Beli</title>
     <style>
         :root {
-            --bg-card: rgba(15, 15, 15, 0.85); 
-            --accent-orange:#06b6d4;
+            --bg-card: rgba(15, 15, 15, 0.85);
+            --accent-orange: #06b6d4;
             --accent-orange-glow: rgba(6, 182, 212, 0.3);
             --border-color: rgba(255, 255, 255, 0.2);
         }
 
         * { box-sizing: border-box; }
-        
+
         html, body {
             margin: 0;
             padding: 0;
@@ -47,7 +47,7 @@
 
         .logo-section { display: flex; align-items: center; }
         .logo-img { height: 40px; object-fit: contain; }
-        
+
         .nav-links {
             display: flex;
             align-items: center;
@@ -129,7 +129,7 @@
             padding: 10px 20px;
             box-sizing: border-box;
             z-index: 2;
-            margin-bottom: 30px;
+            margin-bottom: 20px;
         }
 
         .badge-hero {
@@ -162,6 +162,33 @@
             margin-left: auto;
             margin-right: auto;
             text-shadow: 0 2px 8px rgba(0,0,0,0.9);
+        }
+
+        .category-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .cat-btn {
+            background: rgba(18, 18, 18, 0.92);
+            color: #d1d5db;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            padding: 10px 20px;
+            border-radius: 999px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .cat-btn:hover, .cat-btn.active {
+            background: var(--accent-orange);
+            color: #000;
+            border-color: var(--accent-orange);
+            box-shadow: 0 4px 15px var(--accent-orange-glow);
         }
 
         .container-extra {
@@ -236,8 +263,20 @@
         }
         .market-card:hover .product-img img { transform: scale(1.05); }
 
+        .badge-kategori {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: bold;
+            background: rgba(6, 182, 212, 0.18);
+            color: var(--accent-orange);
+            border: 1px solid rgba(6, 182, 212, 0.35);
+        }
+
         .market-card h3 {
-            margin: 15px 0 8px 0;
+            margin: 10px 0 8px 0;
             font-size: 1.1rem;
             color: #fff;
             text-shadow: 0 1px 3px rgba(0,0,0,0.8);
@@ -269,7 +308,6 @@
             border: 1px solid var(--border-color);
         }
 
-        /* --- Footer Styling Profesional (Dipastikan Inline agar Langsung Aktif) --- */
         .footer-kdb {
             background: rgba(11, 11, 11, 0.98);
             border-top: 1px solid var(--border-color);
@@ -353,7 +391,7 @@
             {% endif %}
         </ul>
         <div class="search-container" id="searchBoxContainer">
-            <input type="text" id="searchInput" class="search-input" placeholder="Cari nama diecast..." autocomplete="off">
+            <input type="text" id="searchInput" class="search-input" placeholder="Cari miniscale / diecast, figur, atau aksesoris..." autocomplete="off">
         </div>
     </header>
 
@@ -361,29 +399,42 @@
         <div class="hero-section">
             <div class="badge-hero">DIECASTERS</div>
             <h1 class="hero-title">BURSA <span style="color: var(--accent-orange);">JUAL-BELI</span></h1>
-            <p class="hero-desc">Etalase resmi lapak diecast preloved maupun baru dari para member KDB.</p>
+            <p class="hero-desc">Etalase resmi miniscale / diecast, figur, dan aksesoris dari Komunitas Diecast Bogor (KDB).</p>
         </div>
 
         <main class="content-section" style="width: 100%;">
             <div class="container-extra">
+                <div class="category-tabs">
+                    <button type="button" class="cat-btn active" onclick="pilihKategori('semua', this)">Semua Produk</button>
+                    <button type="button" class="cat-btn" onclick="pilihKategori('diecast', this)">Miniscale / Diecast</button>
+                    <button type="button" class="cat-btn" onclick="pilihKategori('figur', this)">Figur</button>
+                    <button type="button" class="cat-btn" onclick="pilihKategori('aksesoris', this)">Aksesoris</button>
+                </div>
+
                 <div class="market-grid" id="productGrid">
                     {% for produk in semua_produk %}
-                    <div class="market-card" data-name="{{ produk.nama_produk|lower }}">
+                    <div class="market-card" data-name="{{ produk.nama_produk|lower }}" data-kategori="{{ produk.kategori }}">
                         <div>
                             <div class="product-img">
                                 {% if produk.get_gambar_src %}
-                                    <img src="{{ produk.get_gambar_src }}" alt="{{ produk.nama_produk }}" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';">
-                                    <span style="display: none; color: #777; font-weight: bold; font-size: 13px;">Foto Diecast</span>
+                                    <img src="{{ produk.get_gambar_src }}" alt="{{ produk.nama_produk }}" referrerpolicy="no-referrer" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';">
+                                    <span style="display: none; color: #777; font-weight: bold; font-size: 13px;">Foto Produk</span>
                                 {% else %}
-                                    <span style="color: #777; font-weight: bold; font-size: 13px;">Foto Diecast</span>
+                                    <span style="color: #777; font-weight: bold; font-size: 13px;">Foto Produk</span>
                                 {% endif %}
                             </div>
+                            <span class="badge-kategori">{{ produk.get_kategori_display }}</span>
                             <h3>{{ produk.nama_produk }}</h3>
                             <div class="price" style="color: var(--accent-orange); font-weight: bold; margin-bottom: 8px;">Rp {{ produk.harga }}</div>
                             <div class="meta-info" style="font-size: 13px; color: #aaa; margin-bottom: 15px; line-height: 1.4;">
-                                {{ produk.deskripsi }}<br>
-                                <strong>Pembayaran:</strong> {{ produk.metode_pembayaran }}<br>
-                                <small style="color: #888;">Penjual: {{ produk.penjual.username }}</small>
+                                {{ produk.deskripsi|default:"-" }}<br>
+                                <strong>Stok:</strong> {{ produk.stok }} pcs<br>
+                                <strong>Pembayaran:</strong>
+                                {% for m in metode_pembayaran_list %}
+                                    {{ m.nama_metode }}{% if not forloop.last %}, {% endif %}
+                                {% empty %}
+                                    Transfer / QRIS
+                                {% endfor %}
                             </div>
                         </div>
 
@@ -401,27 +452,25 @@
                     </div>
                     {% endfor %}
                 </div>
-                <div class="no-result" id="noResultText">Produk diecast yang Anda cari tidak ditemukan.</div>
+                <div class="no-result" id="noResultText">Produk pada kategori ini tidak ditemukan.</div>
             </div>
         </main>
     </div>
 
-   <!-- Footer / Bagian Bawah Sosial Media Profesional -->
     <footer class="footer-kdb">
         <div class="footer-content">
-            <!-- Informasi Alamat Sekretariat KDB dengan Link Google Maps Resmi -->
             <div class="footer-address" style="margin-bottom: 15px; text-align: center;">
                 <a href="https://www.google.com/maps/search/?api=1&query=Komunitas+Diecast+Bogor+Jl.+Artzimar+II+No.6+Bogor" target="_blank" style="text-decoration: none; display: inline-block; transition: opacity 0.2s;" onmouseover="this.style.opacity='0.8'" onmouseout="this.style.opacity='1'">
                     <p style="font-weight: 600; color: #06b6d4; margin-bottom: 4px;">Sekretariat Komunitas Diecast Bogor (KDB)</p>
                     <p style="font-size: 0.9rem; color: #94a3b8; max-width: 600px; margin: 0 auto; line-height: 1.5;">
-                        Jl. Artzimar II No.6, RT.02/RW.01, Tegal Gundil, Kec. Bogor Utara, Kota Bogor, Jawa Barat 16152 
+                        Jl. Artzimar II No.6, RT.02/RW.01, Tegal Gundil, Kec. Bogor Utara, Kota Bogor, Jawa Barat 16152
                         <span style="display: block; font-size: 0.8rem; color: #38bdf8; margin-top: 4px;">📍 Klik untuk buka di Google Maps</span>
                     </p>
                 </a>
             </div>
 
             <div class="social-icons" style="margin-bottom: 15px;">
-                <a href="https://www.instagram.com/komunitasdiecastbogor/" target="_blank" class="social-btn"> Instagram</a>
+                <a href="https://www.instagram.com/komunitasdiecastbogor/" target="_blank" class="social-btn">Instagram</a>
             </div>
 
             <p class="footer-text">© 2026 Komunitas Diecast Bogor (KDB). Seluruh Hak Cipta Dilindungi.</p>
@@ -435,25 +484,48 @@
         const productGrid = document.getElementById('productGrid');
         const noResultText = document.getElementById('noResultText');
         const allCards = productGrid.getElementsByClassName('market-card');
+        let kategoriAktif = 'semua';
 
         searchTrigger.addEventListener('click', function(e) {
             e.preventDefault();
             searchBoxContainer.classList.toggle('active');
-            if (searchBoxContainer.classList.contains('active')) { searchInput.focus(); } else { searchInput.value = ''; filterProducts(''); }
+            if (searchBoxContainer.classList.contains('active')) {
+                searchInput.focus();
+            } else {
+                searchInput.value = '';
+                filterProducts();
+            }
         });
 
         searchInput.addEventListener('keyup', function() {
-            let filter = searchInput.value.toLowerCase();
-            filterProducts(filter);
+            filterProducts();
         });
 
-        function filterProducts(filter) {
+        function pilihKategori(kategori, btn) {
+            kategoriAktif = kategori;
+            document.querySelectorAll('.cat-btn').forEach(el => el.classList.remove('active'));
+            btn.classList.add('active');
+            filterProducts();
+        }
+
+        function filterProducts() {
+            let filterText = (searchInput.value || '').toLowerCase();
             let visibleCount = 0;
+
             for (let i = 0; i < allCards.length; i++) {
                 let cardName = allCards[i].getAttribute('data-name') || '';
-                if (cardName.includes(filter)) { allCards[i].style.display = ""; visibleCount++; } else { allCards[i].style.display = "none"; }
+                let cardKat = allCards[i].getAttribute('data-kategori') || '';
+                let cocokNama = cardName.includes(filterText);
+                let cocokKategori = (kategoriAktif === 'semua') || (cardKat === kategoriAktif);
+
+                if (cocokNama && cocokKategori) {
+                    allCards[i].style.display = "";
+                    visibleCount++;
+                } else {
+                    allCards[i].style.display = "none";
+                }
             }
-            noResultText.style.display = (visibleCount === 0) ? "block" : "none";
+            noResultText.style.display = (visibleCount === 0 && allCards.length > 0) ? "block" : "none";
         }
     </script>
 </body>

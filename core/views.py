@@ -51,8 +51,12 @@ def galeri(request):
 
 @login_required(login_url='/login/')
 def jualan(request):
-  semua_produk = Produk.objects.all().order_by('-id')
-  return render(request, 'core/jualan.html', {'semua_produk': semua_produk})
+    semua_produk = Produk.objects.all().order_by('-id')
+    metode_pembayaran_list = MetodePembayaran.objects.filter(is_aktif=True)
+    return render(request, 'core/jualan.html', {
+        'semua_produk': semua_produk,
+        'metode_pembayaran_list': metode_pembayaran_list,
+    })
 
 
 def halaman_jualan(request):
