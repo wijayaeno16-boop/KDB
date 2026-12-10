@@ -461,8 +461,9 @@
                     <a href="{% url 'galeri' %}" style="text-decoration: none; color: inherit; display: block;">
                         <div class="gallery-card">
                             <div class="gallery-placeholder">
-                                {% if foto.gambar_atau_media %}
-                                    <img src="{{ foto.gambar_atau_media.url }}" alt="{{ foto.judul }}">
+                                {% if foto.get_media_src %}
+                                    <img src="{{ foto.get_media_src }}" alt="{{ foto.judul }}" referrerpolicy="no-referrer" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';">
+                                    <span style="display: none;">Foto Diorama</span>
                                 {% else %}
                                     <span>Foto Diorama</span>
                                 {% endif %}
