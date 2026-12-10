@@ -98,10 +98,9 @@
                 <textarea name="deskripsi">{{ item.deskripsi }}</textarea>
             </div>
 
-            <!-- INPUT TAMBAHAN UNTUK LINK URL YOUTUBE -->
             <div class="form-group">
-                <label>Link URL YouTube (Opsional, khusus Video)</label>
-                <input type="text" name="media_url" value="{{ item.media_url|default:'' }}" placeholder="Contoh: https://youtu.be/Db6k9WCzLCI">
+                <label>Link URL Foto Google Drive / YouTube / Instagram (Opsional)</label>
+                <input type="text" name="media_url" value="{{ item.media_url|default:'' }}" placeholder="Link Google Drive foto (Anyone with the link) atau link YouTube/IG">
             </div>
 
             <div class="form-group">

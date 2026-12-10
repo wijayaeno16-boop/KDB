@@ -32,7 +32,6 @@ class PasswordResetOTP(models.Model):
     is_used = models.BooleanField(default=False)
 
     def is_expired(self):
-        # OTP berlaku selama 10 menit
         return timezone.now() > self.created_at + datetime.timedelta(minutes=10)
 
 
@@ -71,6 +70,7 @@ class Produk(models.Model):
         if self.gambar:
             return self.gambar.url
         return ""
+
 
 class Transaksi(models.Model):
     id = models.BigAutoField(primary_key=True)
@@ -112,11 +112,18 @@ class GaleriItem(models.Model):
     deskripsi = models.TextField(blank=True, null=True)
     kategori = models.CharField(max_length=10, choices=KATEGORI_CHOICES, default='foto')
     gambar_atau_media = models.ImageField(upload_to='galeri/', blank=True, null=True)
-    media_url = models.URLField(blank=True, null=True)  # URL untuk YouTube / link eksternal
+    media_url = models.URLField(blank=True, null=True)
     tanggal_upload = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
         return f"{self.judul} ({self.kategori})"
+
+    def get_media_src(self):
+        if self.media_url and self.media_url.strip():
+            return ubah_ke_direct_link(self.media_url)
+        if self.gambar_atau_media:
+            return self.gambar_atau_media.url
+        return ""
 
 
 class MemberKDB(models.Model):

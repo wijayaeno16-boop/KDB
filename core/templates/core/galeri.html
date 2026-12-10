@@ -436,8 +436,9 @@
                     {% for foto in foto_list %}
                     <div class="gallery-card" data-name="{{ foto.judul|lower }}">
                         <div class="gallery-placeholder">
-                            {% if foto.gambar_atau_media %}
-                                <img src="{{ foto.gambar_atau_media.url }}" alt="{{ foto.judul }}" onclick="openModal('{{ foto.gambar_atau_media.url }}')">
+                            {% if foto.get_media_src %}
+                                <img src="{{ foto.get_media_src }}" alt="{{ foto.judul }}" referrerpolicy="no-referrer" onclick="openModal('{{ foto.get_media_src }}')" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';">
+                                <span style="display: none;">Foto Diorama</span>
                             {% else %}
                                 <span>Foto Diorama</span>
                             {% endif %}
@@ -519,7 +520,7 @@
 
     <div id="imgModal" class="image-modal" onclick="closeModal()">
         <span class="modal-close">&times;</span>
-        <img id="modalImage" src="" alt="Preview Full">
+        <img id="modalImage" src="" alt="Preview Full" referrerpolicy="no-referrer">
     </div>
 
     <script>

@@ -433,7 +433,7 @@ def edit_galeri_view(request, pk):
 
     media_url = request.POST.get('media_url')
     if media_url:
-      item.media_url = media_url
+       item.media_url = media_url.strip() if media_url else ''
 
     item.save()
     messages.success(request, 'Konten galeri berhasil diperbarui.')
