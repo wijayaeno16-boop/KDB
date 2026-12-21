@@ -37,7 +37,8 @@ ALLOWED_HOSTS = [
     "kdb-production-8f765d08.up.railway.app",
     "kdbogor.pythonanywhere.com",
     ".pythonanywhere.com",
-    
+    "komunitasdiecastbogor.com",
+    "www.komunitasdiecastbogor.com",
 ]
 # Application definition
 INSTALLED_APPS = [
