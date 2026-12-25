@@ -199,6 +199,8 @@ class Kopdar(models.Model):
     gambar = models.ImageField(upload_to='kopdar/', blank=True, null=True)
     gambar_url = models.URLField(blank=True, null=True, help_text="Opsional: isi jika menggunakan link gambar")
     created_at = models.DateTimeField(auto_now_add=True)
+    lokasi = models.CharField(max_length=200)
+    link_maps = models.URLField(blank=True, null=True, help_text="Opsional: tempel link Google Maps di sini")
 
     class Meta:
         ordering = ['-tanggal']

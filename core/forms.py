@@ -41,11 +41,10 @@ class MetodePembayaranForm(forms.ModelForm):
             'is_aktif',
         ]
 
-
 class KopdarForm(forms.ModelForm):
     class Meta:
         model = Kopdar
-        fields = ['judul', 'tanggal', 'waktu', 'lokasi', 'deskripsi', 'gambar', 'gambar_url']
+        fields = ['judul', 'tanggal', 'waktu', 'lokasi', 'link_maps', 'deskripsi', 'gambar', 'gambar_url']
         widgets = {
             'tanggal': forms.DateInput(attrs={'type': 'date'}),
         }

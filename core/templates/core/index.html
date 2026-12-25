@@ -522,6 +522,7 @@
                 </div>
 
                 <!-- ================= PANEL INFO KOPDAR BULANAN (SLIDER) ================= -->
+                <!-- ================= PANEL INFO KOPDAR BULANAN (SLIDER) ================= -->
                 <h2 class="section-title">Info Kopdar Bulanan</h2>
                 <div class="kopdar-slider">
                     {% for kopdar in kopdar_list %}
@@ -532,7 +533,15 @@
                         <div class="kopdar-card-body">
                             <h3>{{ kopdar.judul }}</h3>
                             <p class="kopdar-meta">📅 {{ kopdar.tanggal|date:"d M Y" }}{% if kopdar.waktu %} • {{ kopdar.waktu }}{% endif %}</p>
-                            <p class="kopdar-meta">📍 {{ kopdar.lokasi }}</p>
+                            {% if kopdar.link_maps %}
+                                <p class="kopdar-meta">
+                                    <a href="{{ kopdar.link_maps }}" target="_blank" rel="noopener noreferrer" style="color: #38bdf8; text-decoration: none;">
+                                        📍 {{ kopdar.lokasi }} ↗
+                                    </a>
+                                </p>
+                            {% else %}
+                                <p class="kopdar-meta">📍 {{ kopdar.lokasi }}</p>
+                            {% endif %}
                             {% if kopdar.deskripsi %}
                                 <p class="kopdar-desc">{{ kopdar.deskripsi|truncatechars:120 }}</p>
                             {% endif %}
