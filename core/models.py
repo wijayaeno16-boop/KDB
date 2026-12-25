@@ -214,7 +214,6 @@ class Kopdar(models.Model):
         if self.gambar:
             return self.gambar.url
         return None
-
 class Transaksi(models.Model):
     # ... field kamu yang lain tetap di sini dengan indentasi 4 spasi ...
     bukti_pembayaran = models.ImageField(upload_to='riwayat_transaksi/', blank=True, null=True)
