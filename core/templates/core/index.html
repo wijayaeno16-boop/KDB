@@ -454,6 +454,69 @@
             border-top: 1px solid var(--border-color);
             margin: 50px 0;
         }
+
+        /* === Responsive Mobile (Android & iPhone) === */
+        @media screen and (max-width: 768px) {
+            .navbar {
+                padding: 10px 14px !important;
+                flex-wrap: wrap !important;
+                justify-content: space-between !important;
+                gap: 8px !important;
+            }
+            .logo-section img {
+                height: 36px !important;
+            }
+            .nav-links {
+                width: 100% !important;
+                display: flex !important;
+                justify-content: flex-start !important;
+                gap: 14px !important;
+                overflow-x: auto !important;
+                white-space: nowrap !important;
+                padding: 6px 2px 4px 2px !important;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+            }
+            .nav-links::-webkit-scrollbar { display: none; }
+            .nav-links a {
+                font-size: 0.78rem !important;
+                flex-shrink: 0 !important;
+            }
+            .btn-masuk, .btn-keluar {
+                padding: 5px 12px !important;
+                font-size: 0.75rem !important;
+            }
+            .hero-section {
+                padding: 40px 16px 24px 16px !important;
+            }
+            .hero-title {
+                font-size: 2.5rem !important;
+                letter-spacing: 3px !important;
+            }
+            .hero-buttons {
+                flex-direction: column !important;
+                width: 100% !important;
+                gap: 10px !important;
+            }
+            .btn-jelajahi, .btn-daftar {
+                width: 100% !important;
+                text-align: center !important;
+            }
+            .container-extra {
+                padding: 14px !important;
+            }
+            .history-box {
+                padding: 20px 16px !important;
+                margin-bottom: 28px !important;
+            }
+            .kopdar-card {
+                flex: 0 0 260px !important;
+            }
+            .gallery-grid {
+                grid-template-columns: 1fr !important;
+                gap: 16px !important;
+            }
+        }
     </style>
 </head>
 <body>
@@ -521,7 +584,6 @@
                     <p>Komunitas Diecaste Bogor (KDB) berawal dari perkumpulan kecil para penghobi dan kolektor mobil mainan skala 1:64 di wilayah Bogor. Seiring berjalannya waktu, komunitas ini berkembang menjadi wadah resmi yang menyatukan berbagai kalangan pencinta diecast, mulai dari pencinta custom track, pemburu rare item, hingga penyelenggara kompetisi balap miniatur rutin yang menjunjung tinggi kebersamaan.</p>
                 </div>
 
-                <!-- ================= PANEL INFO KOPDAR BULANAN (SLIDER) ================= -->
                 <!-- ================= PANEL INFO KOPDAR BULANAN (SLIDER) ================= -->
                 <h2 class="section-title">Info Kopdar Bulanan</h2>
                 <div class="kopdar-slider">

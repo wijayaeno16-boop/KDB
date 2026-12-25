@@ -99,6 +99,49 @@
             border-color: var(--accent-orange);
             color: var(--accent-orange);
         }
+
+        /* === Responsive Mobile (Android & iPhone) === */
+        @media screen and (max-width: 768px) {
+            .navbar {
+                padding: 10px 14px !important;
+                flex-wrap: wrap !important;
+                justify-content: space-between !important;
+                gap: 8px !important;
+            }
+            .logo-section img {
+                height: 36px !important;
+            }
+            .nav-links {
+                width: 100% !important;
+                display: flex !important;
+                justify-content: flex-start !important;
+                gap: 14px !important;
+                overflow-x: auto !important;
+                white-space: nowrap !important;
+                padding: 6px 2px 4px 2px !important;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+            }
+            .nav-links::-webkit-scrollbar { display: none; }
+            .nav-links a {
+                font-size: 0.78rem !important;
+                flex-shrink: 0 !important;
+            }
+            .content-section {
+                margin: 20px auto !important;
+                padding: 0 12px !important;
+            }
+            .content-card {
+                padding: 20px 16px !important;
+            }
+            .trx-item {
+                padding: 16px !important;
+            }
+            .btn-kembali {
+                width: 100% !important;
+                box-sizing: border-box !important;
+            }
+        }
     </style>
 </head>
 <body>
