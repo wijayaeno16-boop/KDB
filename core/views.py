@@ -740,12 +740,12 @@ def set_new_password_view(request):
   return render(request, 'core/password_reset_confirm.html')
 
   @login_required
-def upload_bukti_pembayaran(request, transaksi_id):
-    transaksi = get_object_or_404(Transaksi, id=transaksi_id, user=request.user)
-    if request.method == 'POST' and request.FILES.get('bukti_pembayaran'):
-        transaksi.bukti_pembayaran = request.FILES['bukti_pembayaran']
-        transaksi.save()
-        messages.success(request, 'Bukti pembayaran berhasil diunggah!')
-    else:
-        messages.error(request, 'Gagal mengunggah bukti pembayaran. Pilih file gambar terlebih dahulu.')
-    return redirect('riwayat_transaksi')
+  def upload_bukti_pembayaran(request, transaksi_id):
+      transaksi = get_object_or_404(Transaksi, id=transaksi_id, user=request.user)
+      if request.method == 'POST' and request.FILES.get('bukti_pembayaran'):
+          transaksi.bukti_pembayaran = request.FILES['bukti_pembayaran']
+          transaksi.save()
+          messages.success(request, 'Bukti pembayaran berhasil diunggah!')
+      else:
+          messages.error(request, 'Gagal mengunggah bukti pembayaran. Pilih file gambar terlebih dahulu.')
+      return redirect('riwayat_transaksi')
