@@ -1,5 +1,7 @@
+from django.conf import settings
+from django.conf.urls.static import static
 from django.contrib.auth import views as auth_views
-from django.urls import path, include  # <-- Pastikan 'include' sudah di-import
+from django.urls import path, include
 from core import views
 
 urlpatterns = [
@@ -42,6 +44,7 @@ urlpatterns = [
     path('penjual/hapus/<int:pk>/', views.hapus_produk, name='hapus_produk'),
     path('checkout/<int:pk>/', views.checkout_view, name='checkout'),
     path('riwayat/', views.riwayat_transaksi_view, name='riwayat_transaksi'),
+    path('upload-bukti/<int:transaksi_id>/', views.upload_bukti_pembayaran, name='upload_bukti_pembayaran'),
     path('penjual/resi/<int:pk>/', views.update_resi, name='update_resi'),
     path('transaksi/diterima/<int:pk>/', views.konfirmasi_diterima, name='konfirmasi_diterima'),
     path('penjual/transaksi/hapus/<int:pk>/', views.hapus_transaksi, name='hapus_transaksi'),
@@ -70,4 +73,4 @@ urlpatterns = [
     path('penjual/hapus-kopdar/<int:pk>/', views.hapus_kopdar, name='hapus_kopdar'),
     path('penjual/user/toggle/<int:pk>/', views.toggle_status_user, name='toggle_status_user'),
     path('penjual/user/hapus/<int:pk>/', views.hapus_user, name='hapus_user'),
-]
+] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

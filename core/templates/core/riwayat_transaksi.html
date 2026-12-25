@@ -13,7 +13,7 @@
             --bg-deep: #080808;
             --bg-card: #121212;
             --accent-orange: #06b6d4;
-            --accent-orange-glow: rgba(255, 123, 0, 0.25);
+            --accent-orange-glow: rgba(6, 182, 212, 0.25);
             --border-color: #222;
         }
 
@@ -65,7 +65,7 @@
             transition: border-color 0.3s ease, box-shadow 0.3s ease;
         }
         .content-card:hover {
-            border-color: rgba(255, 123, 0, 0.4);
+            border-color: rgba(6, 182, 212, 0.4);
             box-shadow: 0 20px 50px var(--accent-orange-glow);
         }
 
@@ -78,7 +78,7 @@
             transition: transform 0.2s ease, border-color 0.2s ease;
         }
         .trx-item:hover {
-            border-color: rgba(255, 123, 0, 0.5);
+            border-color: rgba(6, 182, 212, 0.5);
             transform: translateY(-2px);
         }
 
@@ -103,10 +103,11 @@
         /* === Responsive Mobile (Android & iPhone) === */
         @media screen and (max-width: 768px) {
             .navbar {
-                padding: 10px 14px !important;
-                flex-wrap: wrap !important;
-                justify-content: space-between !important;
-                gap: 8px !important;
+                padding: 10px 12px !important;
+                flex-direction: column !important;
+                align-items: center !important;
+                justify-content: center !important;
+                gap: 10px !important;
             }
             .logo-section img {
                 height: 36px !important;
@@ -114,18 +115,17 @@
             .nav-links {
                 width: 100% !important;
                 display: flex !important;
-                justify-content: flex-start !important;
-                gap: 14px !important;
-                overflow-x: auto !important;
-                white-space: nowrap !important;
-                padding: 6px 2px 4px 2px !important;
-                -webkit-overflow-scrolling: touch;
-                scrollbar-width: none;
+                flex-wrap: wrap !important;
+                align-items: center !important;
+                justify-content: center !important;
+                gap: 8px 12px !important;
+                overflow-x: visible !important;
+                white-space: normal !important;
+                padding: 0 !important;
             }
-            .nav-links::-webkit-scrollbar { display: none; }
             .nav-links a {
                 font-size: 0.78rem !important;
-                flex-shrink: 0 !important;
+                padding: 4px 6px !important;
             }
             .content-section {
                 margin: 20px auto !important;
@@ -184,6 +184,29 @@
                                 <span style="color: #777; font-size: 11px; display: block; text-transform: uppercase; letter-spacing: 0.5px;">Nomor Resi:</span>
                                 <strong style="color: #ffb74d; font-size: 0.95rem;">{{ trx.no_resi|default:"Belum ada resi" }}</strong>
                             </div>
+                        </div>
+
+                        <!-- BAGIAN UPLOAD BUKTI PEMBAYARAN (PNG/JPG) -->
+                        <div style="margin-top: 14px; padding-top: 14px; border-top: 1px solid #2a2a2a;">
+                            <span style="color: #777; font-size: 11px; display: block; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px;">Bukti Pembayaran (PNG/JPG):</span>
+                            
+                            {% if trx.bukti_pembayaran %}
+                                <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 10px;">
+                                    <a href="{{ trx.bukti_pembayaran.url }}" target="_blank" style="display: inline-flex; align-items: center; gap: 8px; color: #06b6d4; font-size: 0.85rem; text-decoration: none; font-weight: bold;">
+                                        <img src="{{ trx.bukti_pembayaran.url }}" alt="Bukti Bayar" style="width: 40px; height: 40px; object-fit: cover; border-radius: 6px; border: 1px solid #333;">
+                                        Lihat Bukti Pembayaran ↗
+                                    </a>
+                                    <span style="color: #4caf50; font-size: 0.8rem; font-weight: bold;">✔ Sudah diunggah</span>
+                                </div>
+                            {% endif %}
+
+                            <form action="{% url 'upload_bukti_pembayaran' trx.id %}" method="POST" enctype="multipart/form-data" style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
+                                {% csrf_token %}
+                                <input type="file" name="bukti_pembayaran" accept="image/png, image/jpeg, image/jpg" required style="font-size: 0.8rem; color: #ccc; max-width: 230px;">
+                                <button type="submit" style="background: #06b6d4; color: #000; border: none; padding: 7px 14px; border-radius: 6px; font-weight: bold; font-size: 0.8rem; cursor: pointer;">
+                                    {% if trx.bukti_pembayaran %}Ganti Bukti{% else %}Upload Bukti{% endif %}
+                                </button>
+                            </form>
                         </div>
                     </div>
                     {% endfor %}

@@ -814,6 +814,27 @@
                 </div>
             </div>
 
+            <div style="margin-top: 12px; padding-top: 12px; border-top: 1px solid #222;">
+    <span style="color: #777; font-size: 11px; display: block; text-transform: uppercase; margin-bottom: 8px;">Bukti Pembayaran (PNG/JPG):</span>
+    
+    {% if trx.bukti_pembayaran %}
+        <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+            <a href="{{ trx.bukti_pembayaran.url }}" target="_blank" style="color: #06b6d4; font-size: 0.85rem; text-decoration: none; font-weight: bold;">
+                🖼️ Lihat Bukti Pembayaran ↗
+            </a>
+            <span style="color: #4caf50; font-size: 0.8rem;">✔ Sudah diunggah</span>
+        </div>
+    {% endif %}
+
+    <form action="{% url 'upload_bukti_pembayaran' trx.id %}" method="POST" enctype="multipart/form-data" style="display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; align-items: center;">
+        {% csrf_token %}
+        <input type="file" name="bukti_pembayaran" accept="image/png, image/jpeg, image/jpg" required style="font-size: 0.8rem; color: #ccc; max-width: 220px;">
+        <button type="submit" style="background: #06b6d4; color: #000; border: none; padding: 6px 12px; border-radius: 6px; font-weight: bold; font-size: 0.8rem; cursor: pointer;">
+            {% if trx.bukti_pembayaran %}Ganti Bukti{% else %}Upload Bukti{% endif %}
+        </button>
+    </form>
+</div>
+
             <!-- 8. PANEL PESAN MASUK DARI PELANGGAN -->
             <div id="panel-chat" class="panel-section">
                 <div class="admin-box">

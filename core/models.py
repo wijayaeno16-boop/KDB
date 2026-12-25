@@ -214,3 +214,7 @@ class Kopdar(models.Model):
         if self.gambar:
             return self.gambar.url
         return None
+
+    class Transaksi(models.Model):
+    # ... field kamu yang sudah ada (user, produk_nama, harga, status, kurir, no_resi, dll) ...
+    bukti_pembayaran = models.ImageField(upload_to='bukti_bayar/', blank=True, null=True)
