@@ -144,15 +144,6 @@ body {
     display: inline-block;
 }
 
-/* === Responsive Media Query === */
-@media screen and (max-width: 768px) {
-    .navbar { justify-content: center; padding: 15px 20px; }
-    .hero-section { padding: 40px 20px; }
-    .hero-title { font-size: 3.2rem; }
-    .hero-buttons { flex-direction: column; width: 100%; }
-    .btn-jelajahi, .btn-daftar { width: 100%; text-align: center; }
-}
-
 /* --- Styling Halaman Galeri & Market --- */
 .gallery-grid, .market-grid {
     display: grid !important;
@@ -515,4 +506,109 @@ body {
     border-color: #06b6d4;
     transform: translateY(-3px);
     box-shadow: 0 6px 20px rgba(6, 182, 212, 0.3);
+}
+
+/* =========================================================
+   RESPONSIVE MOBILE UI/UX (ANDROID & IPHONE)
+   ========================================================= */
+@media screen and (max-width: 768px) {
+    html, body {
+        overflow-x: hidden !important;
+        max-width: 100vw !important;
+    }
+
+    /* Navbar lebih rapi & tidak memotong teks */
+    .navbar {
+        padding: 10px 14px !important;
+        flex-wrap: wrap !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        gap: 8px !important;
+    }
+
+    .logo-section img, .logo-img {
+        height: 36px !important;
+        max-width: 130px !important;
+    }
+
+    /* Menu link bisa digeser mulus ke samping, tidak terpotong */
+    .nav-links {
+        width: 100% !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+        gap: 14px !important;
+        overflow-x: auto !important;
+        white-space: nowrap !important;
+        padding: 6px 2px 4px 2px !important;
+        -webkit-overflow-scrolling: touch !important;
+        scrollbar-width: none;
+    }
+    .nav-links::-webkit-scrollbar {
+        display: none;
+    }
+
+    .nav-links a {
+        font-size: 0.78rem !important;
+        flex-shrink: 0 !important;
+        padding: 4px 2px !important;
+    }
+
+    .btn-masuk, .btn-keluar {
+        padding: 5px 12px !important;
+        font-size: 0.75rem !important;
+    }
+
+    /* Hero section di Beranda & Galeri lebih proporsional */
+    .hero-section {
+        padding: 40px 16px 24px 16px !important;
+    }
+    .hero-title {
+        font-size: 2.3rem !important;
+        letter-spacing: 2px !important;
+        line-height: 1.15 !important;
+    }
+    .hero-desc {
+        font-size: 0.92rem !important;
+        padding: 0 8px !important;
+    }
+    .hero-buttons {
+        width: 100% !important;
+        flex-direction: column !important;
+        gap: 10px !important;
+    }
+    .btn-jelajahi, .btn-daftar {
+        width: 100% !important;
+        text-align: center !important;
+        box-sizing: border-box !important;
+    }
+
+    /* Container & Card di Beranda, Galeri, dan Profil */
+    .container-extra {
+        padding: 14px !important;
+    }
+    .history-box {
+        padding: 20px 16px !important;
+        margin-bottom: 28px !important;
+    }
+    .gallery-grid, .market-grid {
+        grid-template-columns: 1fr !important;
+        gap: 16px !important;
+    }
+    .gallery-card, .market-card {
+        padding: 14px !important;
+    }
+    .kopdar-card {
+        flex: 0 0 260px !important;
+    }
+
+    /* Mencegah auto-zoom di iPhone Safari saat mengetik */
+    input[type="text"],
+    input[type="email"],
+    input[type="number"],
+    input[type="password"],
+    select,
+    textarea {
+        font-size: 16px !important;
+    }
 }
