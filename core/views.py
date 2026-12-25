@@ -9,12 +9,8 @@ from django.contrib.auth.models import User
 from django.shortcuts import get_object_or_404, redirect, render
 from django.core.mail import send_mail
 from django.core.cache import cache
-from .forms import MemberKDBForm, ProdukForm, MetodePembayaranForm
-from .forms import KopdarForm
-from .models import GaleriItem, MemberKDB, PesanChat, Produk, Transaksi, MetodePembayaran
-from .models import PasswordResetOTP
-from .models import Kopdar
-
+from .forms import MemberKDBForm, ProdukForm, MetodePembayaranForm, KopdarForm
+from .models import GaleriItem, MemberKDB, PesanChat, Produk, Transaksi, MetodePembayaran, PasswordResetOTP, Kopdar
 
 
 def index(request):
@@ -43,7 +39,6 @@ def index_view(request):
 
 
 def galeri(request):
-  # Mengambil data berdasarkan kategori
   foto_list = GaleriItem.objects.filter(kategori='foto').order_by('-tanggal_upload')
   video_list = GaleriItem.objects.filter(kategori='video').order_by('-tanggal_upload')
 
@@ -70,19 +65,15 @@ def halaman_jualan(request):
 
 
 def login_view(request):
-  # Cek apakah sesi saat ini sudah dikunci karena salah 3 kali
   if request.session.get('is_locked_out'):
     messages.error(request, 'Akun Anda dikunci karena salah memasukkan sandi 3 kali. Silakan reset sandi.')
     return redirect('password_reset')
 
   if request.method == 'POST':
     form = AuthenticationForm(request, data=request.POST)
-
-    # Ambil jumlah kegagalan yang sudah tersimpan di session
     fails = request.session.get('login_fails', 0)
 
     if form.is_valid():
-      # Jika login berhasil, reset hitungan gagal
       request.session['login_fails'] = 0
       request.session.pop('is_locked_out', None)
       request.session.modified = True
@@ -97,14 +88,12 @@ def login_view(request):
         messages.success(request, f'Selamat datang, {user.username}!')
         return redirect('profil')
     else:
-      # Jika login gagal, tambahkan hitungan gagal di session
       fails += 1
       request.session['login_fails'] = fails
       request.session.modified = True
 
       sisa_kesempatan = 3 - fails
       if fails >= 3:
-        # Kunci akun dan langsung arahkan ke halaman reset sandi
         request.session['is_locked_out'] = True
         request.session.modified = True
         messages.error(request, 'Anda telah salah memasukkan sandi sebanyak 3 kali. Akun dikunci, silakan reset sandi.')
@@ -296,6 +285,7 @@ def dashboard_penjual(request):
       'galeri_list': GaleriItem.objects.all().order_by('-id'),
       'member_list': MemberKDB.objects.all().order_by('-id'),
       'metode_list': MetodePembayaran.objects.all().order_by('-id'),
+      'kopdar_list': Kopdar.objects.all().order_by('-tanggal'),
       'chats_by_user': chats_by_user,
   }
   return render(request, 'penjual/dashboard.html', context)
@@ -502,6 +492,50 @@ def hapus_metode_pembayaran(request, pk):
   return redirect('dashboard_penjual')
 
 
+@login_required(login_url='/login/')
+def tambah_kopdar(request):
+  if not (request.user.is_superuser or request.user.is_staff):
+    return redirect('profil')
+
+  if request.method == 'POST':
+    form = KopdarForm(request.POST, request.FILES)
+    if form.is_valid():
+      form.save()
+      messages.success(request, 'Info Kopdar berhasil ditambahkan!')
+      return redirect('dashboard_penjual')
+  else:
+    form = KopdarForm()
+  return render(request, 'penjual/tambah_kopdar.html', {'form': form})
+
+
+@login_required(login_url='/login/')
+def edit_kopdar(request, pk):
+  if not (request.user.is_superuser or request.user.is_staff):
+    return redirect('profil')
+
+  kopdar = get_object_or_404(Kopdar, pk=pk)
+  if request.method == 'POST':
+    form = KopdarForm(request.POST, request.FILES, instance=kopdar)
+    if form.is_valid():
+      form.save()
+      messages.success(request, 'Info Kopdar berhasil diperbarui!')
+      return redirect('dashboard_penjual')
+  else:
+    form = KopdarForm(instance=kopdar)
+  return render(request, 'penjual/edit_kopdar.html', {'form': form, 'kopdar': kopdar})
+
+
+@login_required(login_url='/login/')
+def hapus_kopdar(request, pk):
+  if not (request.user.is_superuser or request.user.is_staff):
+    return redirect('profil')
+
+  kopdar = get_object_or_404(Kopdar, pk=pk)
+  kopdar.delete()
+  messages.success(request, 'Info Kopdar berhasil dihapus!')
+  return redirect('dashboard_penjual')
+
+
 @login_required
 def tambah_member(request):
   if request.method == 'POST':
@@ -604,7 +638,7 @@ def custom_password_reset_view(request):
 
       request.session['reset_email'] = email
       messages.success(request, 'Kode OTP telah dikirim ke email Anda.')
-      return redirect('verify_otp')  # Pastikan URL name 'verify_otp' sudah ada di urls.py
+      return redirect('verify_otp')
 
     except User.DoesNotExist:
       messages.error(request, 'Email tidak terdaftar di sistem kami.')

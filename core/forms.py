@@ -1,5 +1,5 @@
 from django import forms
-from .models import Produk, Transaksi, MemberKDB, MetodePembayaran
+from .models import Produk, Transaksi, MemberKDB, MetodePembayaran, Kopdar
 
 
 class ProdukForm(forms.ModelForm):
@@ -40,6 +40,7 @@ class MetodePembayaranForm(forms.ModelForm):
             'pemilik',
             'is_aktif',
         ]
+
 
 class KopdarForm(forms.ModelForm):
     class Meta:
