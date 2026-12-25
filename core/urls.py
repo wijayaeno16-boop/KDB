@@ -65,4 +65,7 @@ urlpatterns = [
     path('chat/kirim/', views.kirim_chat, name='kirim_chat'),
     path('chat/edit/<int:pk>/', views.edit_chat, name='edit_chat'),
     path('chat/hapus/<int:pk>/', views.hapus_chat, name='hapus_chat'),
+    path('penjual/tambah-kopdar/', views.tambah_kopdar, name='tambah_kopdar'),
+    path('penjual/edit-kopdar/<int:pk>/', views.edit_kopdar, name='edit_kopdar'),
+    path('penjual/hapus-kopdar/<int:pk>/', views.hapus_kopdar, name='hapus_kopdar'),
 ]

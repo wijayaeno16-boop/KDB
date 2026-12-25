@@ -189,3 +189,26 @@ class MetodePembayaran(models.Model):
         if self.gambar_qris:
             return self.gambar_qris.url
         return ""
+
+class Kopdar(models.Model):
+    judul = models.CharField(max_length=200)
+    tanggal = models.DateField()
+    waktu = models.CharField(max_length=100, blank=True, null=True, help_text="Contoh: 15.00 WIB - Selesai")
+    lokasi = models.CharField(max_length=200)
+    deskripsi = models.TextField(blank=True, null=True)
+    gambar = models.ImageField(upload_to='kopdar/', blank=True, null=True)
+    gambar_url = models.URLField(blank=True, null=True, help_text="Opsional: isi jika menggunakan link gambar")
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['-tanggal']
+
+    def __str__(self):
+        return self.judul
+
+    def get_image_url(self):
+        if self.gambar_url:
+            return self.gambar_url
+        if self.gambar:
+            return self.gambar.url
+        return None

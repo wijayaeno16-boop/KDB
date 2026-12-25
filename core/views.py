@@ -10,19 +10,24 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.core.mail import send_mail
 from django.core.cache import cache
 from .forms import MemberKDBForm, ProdukForm, MetodePembayaranForm
+from .forms import KopdarForm
 from .models import GaleriItem, MemberKDB, PesanChat, Produk, Transaksi, MetodePembayaran
 from .models import PasswordResetOTP
+from .models import Kopdar
+
 
 
 def index(request):
   foto_list = GaleriItem.objects.filter(kategori='foto').order_by('-id')
   video_list = GaleriItem.objects.filter(kategori='video').order_by('-id')
   member_list = MemberKDB.objects.all().order_by('-id')
+  kopdar_list = Kopdar.objects.all().order_by('-tanggal')
 
   context = {
       'foto_list': foto_list,
       'video_list': video_list,
       'member_list': member_list,
+      'kopdar_list': kopdar_list,
   }
   return render(request, 'core/index.html', context)
 

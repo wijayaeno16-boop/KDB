@@ -299,6 +299,70 @@
             font-size: 0.95rem;
         }
 
+        /* ================= CSS SLIDER KOPDAR BULANAN ================= */
+        .kopdar-slider {
+            display: flex;
+            gap: 20px;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            padding-bottom: 14px;
+            -webkit-overflow-scrolling: touch;
+        }
+        .kopdar-slider::-webkit-scrollbar {
+            height: 6px;
+        }
+        .kopdar-slider::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+        }
+        .kopdar-slider::-webkit-scrollbar-thumb {
+            background: var(--accent-orange);
+            border-radius: 10px;
+        }
+        .kopdar-card {
+            flex: 0 0 300px;
+            scroll-snap-align: start;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+        .kopdar-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(6, 182, 212, 0.6);
+        }
+        .kopdar-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            display: block;
+            background-color: rgba(10, 10, 10, 0.9);
+        }
+        .kopdar-card-body {
+            padding: 16px;
+            text-align: left;
+        }
+        .kopdar-card-body h3 {
+            margin: 0 0 8px 0;
+            font-size: 1.05rem;
+            color: var(--accent-orange);
+        }
+        .kopdar-meta {
+            font-size: 0.82rem;
+            color: #d1d5db;
+            margin: 4px 0;
+        }
+        .kopdar-desc {
+            font-size: 0.85rem;
+            color: #aaa;
+            margin: 10px 0 0 0;
+            line-height: 1.5;
+        }
+        /* ============================================================== */
+
         .section-title {
             font-size: 1.3rem;
             color: #ffffff;
@@ -456,6 +520,31 @@
                     <h2>Histori Komunitas Diecast Bogor (KDB)</h2>
                     <p>Komunitas Diecaste Bogor (KDB) berawal dari perkumpulan kecil para penghobi dan kolektor mobil mainan skala 1:64 di wilayah Bogor. Seiring berjalannya waktu, komunitas ini berkembang menjadi wadah resmi yang menyatukan berbagai kalangan pencinta diecast, mulai dari pencinta custom track, pemburu rare item, hingga penyelenggara kompetisi balap miniatur rutin yang menjunjung tinggi kebersamaan.</p>
                 </div>
+
+                <!-- ================= PANEL INFO KOPDAR BULANAN (SLIDER) ================= -->
+                <h2 class="section-title">Info Kopdar Bulanan</h2>
+                <div class="kopdar-slider">
+                    {% for kopdar in kopdar_list %}
+                    <div class="kopdar-card">
+                        {% if kopdar.get_image_url %}
+                            <img src="{{ kopdar.get_image_url }}" alt="{{ kopdar.judul }}" referrerpolicy="no-referrer">
+                        {% endif %}
+                        <div class="kopdar-card-body">
+                            <h3>{{ kopdar.judul }}</h3>
+                            <p class="kopdar-meta">📅 {{ kopdar.tanggal|date:"d M Y" }}{% if kopdar.waktu %} • {{ kopdar.waktu }}{% endif %}</p>
+                            <p class="kopdar-meta">📍 {{ kopdar.lokasi }}</p>
+                            {% if kopdar.deskripsi %}
+                                <p class="kopdar-desc">{{ kopdar.deskripsi|truncatechars:120 }}</p>
+                            {% endif %}
+                        </div>
+                    </div>
+                    {% empty %}
+                    <p style="color: #aaa; font-size: 0.9rem; margin: 0;">Belum ada jadwal kopdar bulanan yang ditambahkan.</p>
+                    {% endfor %}
+                </div>
+
+                <hr>
+                <!-- ====================================================================== -->
 
                 <h2 class="section-title">Galeri Foto Diorama & Koleksi</h2>
                 <div class="gallery-grid">

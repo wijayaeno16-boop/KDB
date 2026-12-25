@@ -1,0 +1,33 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Info Kopdar - KDB Admin</title>
+    <link rel="icon" type="image/png" href="{% static 'core/images/logo-kdb.png' %}?v=1">
+    <style>
+        body { background-color: #080808; color: #fff; font-family: 'Segoe UI', sans-serif; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+        .form-container { max-width: 600px; width: 100%; background: #121212; border: 1px solid #222; border-radius: 16px; padding: 30px; }
+        h2 { border-left: 4px solid #06b6d4; padding-left: 12px; margin-top: 0; }
+        label { display: block; margin-bottom: 6px; font-weight: 600; color: #ddd; font-size: 14px; }
+        input[type="text"], input[type="date"], input[type="url"], textarea, input[type="file"] {
+            width: 100%; padding: 11px 14px; background: #1a1a1a; border: 1px solid #333; border-radius: 10px; color: #fff; margin-bottom: 16px; box-sizing: border-box;
+        }
+        .helptext { display: block; color: #9ca3af; font-size: 12px; margin-top: -12px; margin-bottom: 14px; }
+        .btn-submit { background: linear-gradient(135deg, #06b6d4, #1d4ed8); color: #fff; padding: 12px; border: none; border-radius: 10px; font-weight: bold; width: 100%; cursor: pointer; }
+        .btn-kembali { display: inline-block; margin-top: 16px; color: #888; text-decoration: none; font-size: 14px; }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h2>Edit Info Kopdar Bulanan</h2>
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn-submit">Simpan Perubahan</button>
+        </form>
+        <a href="{% url 'dashboard_penjual' %}" class="btn-kembali">← Kembali ke Dashboard</a>
+    </div>
+</body>
+</html>
