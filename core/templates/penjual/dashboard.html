@@ -464,6 +464,47 @@
             </div>
         </div>
 
+        <!-- ================= KELOLA KOPDAR BULANAN ================= -->
+        <div class="admin-box">
+            <div class="header-dash">
+                <h3>Kelola Info Kopdar Bulanan</h3>
+                <a href="{% url 'tambah_kopdar' %}" class="btn-action">+ Tambah Kopdar Baru</a>
+            </div>
+            <div class="table-responsive-wrapper">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 5%;">No</th>
+                            <th>Judul</th>
+                            <th>Tanggal</th>
+                            <th>Lokasi</th>
+                            <th style="text-align: center; width: 15%;">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for kopdar in kopdar_list %}
+                        <tr>
+                            <td>{{ forloop.counter }}</td>
+                            <td style="color: #fff; font-weight: 500;">{{ kopdar.judul }}</td>
+                            <td>{{ kopdar.tanggal|date:"d M Y" }}</td>
+                            <td>{{ kopdar.lokasi }}</td>
+                            <td style="text-align: center;">
+                                <div class="action-buttons">
+                                    <a href="{% url 'edit_kopdar' kopdar.pk %}" class="btn-edit">Edit</a>
+                                    <a href="{% url 'hapus_kopdar' kopdar.pk %}" class="btn-danger" onclick="return confirm('Yakin ingin menghapus info kopdar ini?')">Hapus</a>
+                                </div>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="5" style="text-align: center; color: #777; padding: 25px;">Belum ada info kopdar yang ditambahkan.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
         <!-- ================= KELOLA ANGGOTA KDB ================= -->
         <div class="admin-box">
             <div class="header-dash">
@@ -599,7 +640,7 @@
 
     <footer class="footer-kdb">
         <div class="footer-content">
-            <p class="footer-text">&copy; 2026 Komunitas Diecast Bogor (KDB). Seluruh Hak Cipta Dilindungi.</p>
+            <p class="footer-text">© 2026 Komunitas Diecast Bogor (KDB). Seluruh Hak Cipta Dilindungi.</p>
             <div class="social-icons">
                 <a href="https://www.instagram.com/komunitasdiecastbogor/" target="_blank" class="social-btn">Instagram</a>
             </div>
