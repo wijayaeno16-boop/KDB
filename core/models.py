@@ -81,7 +81,7 @@ class Transaksi(models.Model):
     wilayah = models.CharField(max_length=100)
     alamat = models.TextField()
     metode_pembayaran = models.CharField(max_length=50)
-    bukti_pembayaran = models.ImageField(upload_to='bukti_transfer/')
+    bukti_pembayaran = models.ImageField(upload_to='bukti_transfer/', blank=True, null=True)
 
     kurir = models.CharField(max_length=50, blank=True, null=True)
     no_resi = models.CharField(max_length=100, blank=True, null=True)
@@ -190,6 +190,7 @@ class MetodePembayaran(models.Model):
             return self.gambar_qris.url
         return ""
 
+
 class Kopdar(models.Model):
     judul = models.CharField(max_length=200)
     tanggal = models.DateField()
@@ -199,7 +200,6 @@ class Kopdar(models.Model):
     gambar = models.ImageField(upload_to='kopdar/', blank=True, null=True)
     gambar_url = models.URLField(blank=True, null=True, help_text="Opsional: isi jika menggunakan link gambar")
     created_at = models.DateTimeField(auto_now_add=True)
-    lokasi = models.CharField(max_length=200)
     link_maps = models.URLField(blank=True, null=True, help_text="Opsional: tempel link Google Maps di sini")
 
     class Meta:
@@ -214,6 +214,3 @@ class Kopdar(models.Model):
         if self.gambar:
             return self.gambar.url
         return None
-class Transaksi(models.Model):
-    # ... field kamu yang lain tetap di sini dengan indentasi 4 spasi ...
-    bukti_pembayaran = models.ImageField(upload_to='riwayat_transaksi/', blank=True, null=True)
