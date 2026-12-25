@@ -537,6 +537,46 @@ def hapus_kopdar(request, pk):
   return redirect('dashboard_penjual')
 
 
+@login_required(login_url='/login/')
+def toggle_status_user(request, pk):
+  if not (request.user.is_superuser or request.user.is_staff):
+    messages.error(request, 'Hanya Admin yang dapat mengubah status akun.')
+    return redirect('profil')
+
+  target_user = get_object_or_404(User, pk=pk)
+
+  if target_user.is_superuser or target_user.is_staff:
+    messages.error(request, 'Akun Admin tidak dapat dinonaktifkan.')
+    return redirect('dashboard_penjual')
+
+  target_user.is_active = not target_user.is_active
+  target_user.save()
+
+  if target_user.is_active:
+    messages.success(request, f'Akun {target_user.username} berhasil diaktifkan kembali.')
+  else:
+    messages.success(request, f'Akun {target_user.username} berhasil dinonaktifkan.')
+  return redirect('dashboard_penjual')
+
+
+@login_required(login_url='/login/')
+def hapus_user(request, pk):
+  if not (request.user.is_superuser or request.user.is_staff):
+    messages.error(request, 'Hanya Admin yang dapat menghapus akun.')
+    return redirect('profil')
+
+  target_user = get_object_or_404(User, pk=pk)
+
+  if target_user.is_superuser or target_user.is_staff:
+    messages.error(request, 'Akun Admin tidak dapat dihapus.')
+    return redirect('dashboard_penjual')
+
+  username = target_user.username
+  target_user.delete()
+  messages.success(request, f'Akun member {username} berhasil dihapus.')
+  return redirect('dashboard_penjual')
+
+
 @login_required
 def tambah_member(request):
   if request.method == 'POST':

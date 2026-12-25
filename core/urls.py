@@ -68,4 +68,6 @@ urlpatterns = [
     path('penjual/tambah-kopdar/', views.tambah_kopdar, name='tambah_kopdar'),
     path('penjual/edit-kopdar/<int:pk>/', views.edit_kopdar, name='edit_kopdar'),
     path('penjual/hapus-kopdar/<int:pk>/', views.hapus_kopdar, name='hapus_kopdar'),
+    path('penjual/user/toggle/<int:pk>/', views.toggle_status_user, name='toggle_status_user'),
+    path('penjual/user/hapus/<int:pk>/', views.hapus_user, name='hapus_user'),
 ]

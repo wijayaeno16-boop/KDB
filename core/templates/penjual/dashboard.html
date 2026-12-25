@@ -607,6 +607,7 @@
                             <th>Email</th>
                             <th>Tanggal Daftar</th>
                             <th>Status Akun</th>
+                            <th style="text-align: center; width: 20%;">Aksi</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -619,21 +620,37 @@
                             <td>
                                 {% if u.is_superuser or u.is_staff %}
                                     <span class="badge-kat-admin">Admin</span>
+                                {% elif u.is_active %}
+                                    <span style="background: rgba(40,167,69,0.2); color: #28a745; padding: 4px 10px; border-radius: 6px; font-size: 0.8rem; font-weight: 500;">Member Aktif</span>
                                 {% else %}
-                                    <span style="background: rgba(40,167,69,0.2); color: #28a745; padding: 4px 10px; border-radius: 6px; font-size: 0.8rem; font-weight: 500;">Member</span>
+                                    <span style="background: rgba(220,53,69,0.2); color: #dc3545; padding: 4px 10px; border-radius: 6px; font-size: 0.8rem; font-weight: 500;">Nonaktif</span>
+                                {% endif %}
+                            </td>
+                            <td style="text-align: center;">
+                                {% if u.is_superuser or u.is_staff %}
+                                    <span style="color: #777; font-size: 0.8rem;">Dilindungi</span>
+                                {% else %}
+                                    <div class="action-buttons">
+                                        {% if u.is_active %}
+                                            <a href="{% url 'toggle_status_user' u.id %}" class="btn-edit" onclick="return confirm('Admin setuju menonaktifkan akun member {{ u.username }}?')">Nonaktifkan</a>
+                                        {% else %}
+                                            <a href="{% url 'toggle_status_user' u.id %}" class="btn-update" onclick="return confirm('Admin setuju mengaktifkan kembali akun member {{ u.username }}?')">Aktifkan</a>
+                                        {% endif %}
+                                        <a href="{% url 'hapus_user' u.id %}" class="btn-danger" onclick="return confirm('Admin setuju menghapus permanen akun member {{ u.username }}?')">Hapus</a>
+                                    </div>
                                 {% endif %}
                             </td>
                         </tr>
                         {% empty %}
                         <tr>
-                            <td colspan="5" style="text-align: center; color: #777; padding: 25px;">Belum ada akun yang terdaftar.</td>
+                            <td colspan="6" style="text-align: center; color: #777; padding: 25px;">Belum ada akun yang terdaftar.</td>
                         </tr>
                         {% endfor %}
                     </tbody>
                 </table>
             </div>
         </div>
-
+        
         <!-- ================= KELOLA & BALAS CHAT MASUK DARI USER ================= -->
         <div class="admin-box" style="margin-bottom: 0;">
             <div class="header-dash">
