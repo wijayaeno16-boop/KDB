@@ -517,13 +517,13 @@ body {
         max-width: 100vw !important;
     }
 
-    /* Navbar lebih rapi & tidak memotong teks */
+    /* Navbar 2 baris: logo di atas, semua menu wrap rapi di tengah */
     .navbar {
-        padding: 10px 14px !important;
-        flex-wrap: wrap !important;
-        justify-content: space-between !important;
+        padding: 10px 12px !important;
+        flex-direction: column !important;
         align-items: center !important;
-        gap: 8px !important;
+        justify-content: center !important;
+        gap: 10px !important;
     }
 
     .logo-section img, .logo-img {
@@ -531,27 +531,21 @@ body {
         max-width: 130px !important;
     }
 
-    /* Menu link bisa digeser mulus ke samping, tidak terpotong */
     .nav-links {
         width: 100% !important;
         display: flex !important;
+        flex-wrap: wrap !important;
         align-items: center !important;
-        justify-content: flex-start !important;
-        gap: 14px !important;
-        overflow-x: auto !important;
-        white-space: nowrap !important;
-        padding: 6px 2px 4px 2px !important;
-        -webkit-overflow-scrolling: touch !important;
-        scrollbar-width: none;
-    }
-    .nav-links::-webkit-scrollbar {
-        display: none;
+        justify-content: center !important;
+        gap: 10px 14px !important;
+        overflow-x: visible !important;
+        white-space: normal !important;
+        padding: 0 !important;
     }
 
     .nav-links a {
         font-size: 0.78rem !important;
-        flex-shrink: 0 !important;
-        padding: 4px 2px !important;
+        padding: 4px 6px !important;
     }
 
     .btn-masuk, .btn-keluar {
