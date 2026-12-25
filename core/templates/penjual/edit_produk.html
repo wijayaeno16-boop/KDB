@@ -150,15 +150,8 @@
             <form method="POST" enctype="multipart/form-data">
                 {% csrf_token %}
                 
-                <!-- Render form Django secara umum -->
+                <!-- Render form Django secara umum (sudah termasuk Gambar & Gambar URL lama) -->
                 {{ form.as_p }}
-
-                <!-- Tambahan Input Khusus untuk Link URL Gambar -->
-                <p>
-                    <label for="id_gambar_url">Atau Masukkan Link URL Gambar:</label>
-                    <input type="url" name="gambar_url" id="id_gambar_url" placeholder="https://contoh.com/gambar-diecast.jpg">
-                    <span class="helptext">Opsional: Isi jika ingin menggunakan gambar langsung dari link internet alih-alih upload file.</span>
-                </p>
 
                 <div style="display: flex; gap: 15px; margin-top: 35px;">
                     <a href="{% url 'dashboard_penjual' %}" class="btn-kembali">Kembali</a>
