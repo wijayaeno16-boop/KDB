@@ -12,9 +12,9 @@
         :root {
             --bg-deep: #080808;
             --bg-card: #121212;
-            --bg-card-hover: #06b6d4;
+            --bg-card-hover: rgba(6, 182, 212, 0.08);
             --accent-orange: #06b6d4;
-            --accent-orange-glow: rgba(255, 123, 0, 0.25);
+            --accent-orange-glow: rgba(6, 182, 212, 0.2);
             --border-color: #222;
             --text-main: #f0f0f0;
             --text-muted: #888;
@@ -26,6 +26,7 @@
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important;
             overflow-x: hidden !important;
             animation: fadeInPage 0.5s ease-out forwards;
+            margin: 0;
         }
 
         @keyframes fadeInPage {
@@ -64,11 +65,83 @@
             width: 100%;
         }
 
-        .container-extra {
+        /* === LAYOUT SIDEBAR KIRI === */
+        .dashboard-layout {
+            display: flex;
+            align-items: flex-start;
             max-width: 1400px;
             margin: 0 auto;
-            padding: 30px 20px 70px 20px;
+            padding: 25px 20px 70px 20px;
+            gap: 24px;
             box-sizing: border-box;
+            min-height: calc(100vh - 160px);
+        }
+
+        .sidebar-menu {
+            width: 260px;
+            flex-shrink: 0;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 16px;
+            position: sticky;
+            top: 95px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .sidebar-title {
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 4px 10px 10px 10px;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 4px;
+        }
+
+        .tab-btn {
+            width: 100%;
+            text-align: left;
+            background: transparent;
+            color: #ccc;
+            border: 1px solid transparent;
+            padding: 12px 14px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .tab-btn:hover {
+            background: #1a1a1a;
+            color: #fff;
+        }
+        .tab-btn.active {
+            background: rgba(6, 182, 212, 0.15);
+            color: var(--accent-orange);
+            border-color: rgba(6, 182, 212, 0.4);
+        }
+
+        .main-panel-content {
+            flex: 1;
+            min-width: 0; /* Mencegah tabel melebar keluar layar */
+            width: 100%;
+        }
+
+        /* Sembunyikan semua panel kecuali yang aktif */
+        .panel-section {
+            display: none;
+            animation: fadeInUp 0.35s ease both;
+        }
+        .panel-section.active {
+            display: block;
         }
 
         .admin-box {
@@ -76,21 +149,19 @@
             border: 1px solid var(--border-color);
             border-radius: 16px;
             padding: 24px;
-            margin-bottom: 35px;
+            margin-bottom: 0;
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
             width: 100%;
             box-sizing: border-box;
-            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.3s ease;
-            animation: fadeInUp 0.6s ease both;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
         }
         .admin-box:hover {
-            border-color: rgba(255, 123, 0, 0.4);
+            border-color: rgba(6, 182, 212, 0.4);
             box-shadow: 0 15px 40px var(--accent-orange-glow);
-            transform: translateY(-2px);
         }
 
         @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(20px); }
+            from { opacity: 0; transform: translateY(12px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
@@ -107,7 +178,7 @@
             margin-top: 0;
             border-left: 4px solid var(--accent-orange);
             padding-left: 12px;
-            font-size: 1.3rem;
+            font-size: 1.25rem;
             display: flex;
             align-items: center;
         }
@@ -119,7 +190,7 @@
             white-space: nowrap;
         }
         .admin-table th, .admin-table td {
-            padding: 16px 14px;
+            padding: 14px 12px;
             text-align: left;
             border-bottom: 1px solid var(--border-color);
             color: #ccc;
@@ -152,10 +223,10 @@
         }
 
         .btn-action, .btn-edit, .btn-danger, .btn-update {
-            padding: 8px 16px;
+            padding: 8px 14px;
             border-radius: 8px;
             font-weight: 600;
-            font-size: 0.85rem;
+            font-size: 0.82rem;
             display: inline-flex;
             align-items: center;
             justify-content: center;
@@ -174,7 +245,7 @@
             color: #fff;
         }
         .btn-danger {
-            background: linear-gradient(135deg, #007bff, #c0392b);
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
             color: #fff;
         }
         .btn-update {
@@ -265,7 +336,7 @@
             transition: border-color 0.3s ease, background 0.3s ease;
         }
         details[open] {
-            border-color: rgba(255, 123, 0, 0.5) !important;
+            border-color: rgba(6, 182, 212, 0.5) !important;
             background: #171717 !important;
         }
         summary {
@@ -285,7 +356,7 @@
             background: linear-gradient(135deg, #1c1c1c, #242424);
             border-left: 4px solid var(--accent-orange);
             padding: 14px 18px;
-            margin-bottom: 12px;
+            margin-bottom: 18px;
             color: #fff;
             border-radius: 8px;
             font-size: 0.9rem;
@@ -295,6 +366,55 @@
         @keyframes slideInLeft {
             from { opacity: 0; transform: translateX(-15px); }
             to { opacity: 1; transform: translateX(0); }
+        }
+
+        /* === RESPONSIVE MOBILE (ANDROID & IPHONE) === */
+        @media screen and (max-width: 768px) {
+            .navbar {
+                padding: 10px 12px !important;
+                flex-direction: column !important;
+                align-items: center !important;
+                gap: 8px !important;
+            }
+            .logo-section img {
+                height: 38px !important;
+            }
+            .nav-links {
+                width: 100%;
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 10px 14px;
+            }
+            .dashboard-layout {
+                flex-direction: column;
+                padding: 14px 12px 50px 12px;
+                gap: 16px;
+            }
+            .sidebar-menu {
+                width: 100%;
+                position: static;
+                flex-direction: row;
+                flex-wrap: wrap;
+                gap: 8px;
+                padding: 12px;
+            }
+            .sidebar-title {
+                display: none;
+            }
+            .tab-btn {
+                width: auto;
+                flex: 1 1 45%;
+                font-size: 0.8rem;
+                padding: 10px;
+                justify-content: center;
+            }
+            .admin-box {
+                padding: 16px 14px;
+            }
+            .admin-box h3 {
+                font-size: 1.05rem;
+            }
         }
     </style>
 </head>
@@ -311,389 +431,435 @@
         </div>
     </header>
 
-    <div class="container-extra">
+    <div class="dashboard-layout">
+        <!-- ================= SIDEBAR KIRI ================= -->
+        <aside class="sidebar-menu">
+            <div class="sidebar-title">Menu Admin KDB</div>
+            <button type="button" class="tab-btn active" onclick="bukaPanel('panel-produk', this)">
+                📦 Kelola Produk
+            </button>
+            <button type="button" class="tab-btn" onclick="bukaPanel('panel-pesanan', this)">
+                🛒 Pesanan Masuk
+            </button>
+            <button type="button" class="tab-btn" onclick="bukaPanel('panel-galeri', this)">
+                🖼️ Konten Galeri
+            </button>
+            <button type="button" class="tab-btn" onclick="bukaPanel('panel-kopdar', this)">
+                📅 Info Kopdar
+            </button>
+            <button type="button" class="tab-btn" onclick="bukaPanel('panel-anggota', this)">
+                👥 Anggota KDB
+            </button>
+            <button type="button" class="tab-btn" onclick="bukaPanel('panel-pembayaran', this)">
+                💳 Pembayaran & WA
+            </button>
+            <button type="button" class="tab-btn" onclick="bukaPanel('panel-user', this)">
+                🧑‍💻 Akun Terdaftar
+            </button>
+            <button type="button" class="tab-btn" onclick="bukaPanel('panel-chat', this)">
+                💬 Pesan Masuk
+            </button>
+        </aside>
 
-        {% if messages %}
-            <div style="margin-bottom: 25px;">
+        <!-- ================= AREA KONTEN KANAN ================= -->
+        <div class="main-panel-content">
+
+            {% if messages %}
                 {% for message in messages %}
                     <div class="flash-msg">
                         {{ message }}
                     </div>
                 {% endfor %}
-            </div>
-        {% endif %}
+            {% endif %}
 
-        <!-- ================= KELOLA PRODUK ================= -->
-        <div class="admin-box">
-            <div class="header-dash">
-                <h3>Kelola Produk Jualan (Miniscale / Diecast, Figur & Aksesoris)</h3>
-                <a href="{% url 'tambah_produk' %}" class="btn-action">+ Tambah Produk</a>
+            <!-- 1. PANEL PRODUK -->
+            <div id="panel-produk" class="panel-section active">
+                <div class="admin-box">
+                    <div class="header-dash">
+                        <h3>Kelola Produk Jualan (Miniscale / Diecast, Figur & Aksesoris)</h3>
+                        <a href="{% url 'tambah_produk' %}" class="btn-action">+ Tambah Produk</a>
+                    </div>
+                    <div class="table-responsive-wrapper">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th style="width: 5%;">No</th>
+                                    <th>Nama Produk</th>
+                                    <th>Kategori</th>
+                                    <th>Harga</th>
+                                    <th style="width: 10%;">Stok</th>
+                                    <th style="text-align: center; width: 20%;">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for produk in produk_list %}
+                                <tr>
+                                    <td>{{ forloop.counter }}</td>
+                                    <td style="color: #fff; font-weight: 500;">{{ produk.nama_produk }}</td>
+                                    <td>
+                                        <span class="badge-kat-admin">{{ produk.get_kategori_display }}</span>
+                                    </td>
+                                    <td style="color: var(--accent-orange); font-weight: 600;">Rp {{ produk.harga }}</td>
+                                    <td>{{ produk.stok }}</td>
+                                    <td style="text-align: center;">
+                                        <div class="action-buttons">
+                                            <a href="{% url 'edit_produk' produk.id %}" class="btn-edit">Edit</a>
+                                            <a href="{% url 'hapus_produk' produk.id %}" class="btn-danger" onclick="return confirm('Yakin ingin menghapus produk ini?')">Hapus</a>
+                                        </div>
+                                    </td>
+                                </tr>
+                                {% empty %}
+                                <tr>
+                                    <td colspan="6" style="text-align: center; color: #777; padding: 25px;">Belum ada produk yang ditambahkan.</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
             </div>
-            <div class="table-responsive-wrapper">
-                <table class="admin-table">
-                    <thead>
-                        <tr>
-                            <th style="width: 5%;">No</th>
-                            <th>Nama Produk</th>
-                            <th>Kategori</th>
-                            <th>Harga</th>
-                            <th style="width: 10%;">Stok</th>
-                            <th style="text-align: center; width: 20%;">Aksi</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {% for produk in produk_list %}
-                        <tr>
-                            <td>{{ forloop.counter }}</td>
-                            <td style="color: #fff; font-weight: 500;">{{ produk.nama_produk }}</td>
-                            <td>
-                                <span class="badge-kat-admin">{{ produk.get_kategori_display }}</span>
-                            </td>
-                            <td style="color: var(--accent-orange); font-weight: 600;">Rp {{ produk.harga }}</td>
-                            <td>{{ produk.stok }}</td>
-                            <td style="text-align: center;">
-                                <div class="action-buttons">
-                                    <a href="{% url 'edit_produk' produk.id %}" class="btn-edit">Edit</a>
-                                    <a href="{% url 'hapus_produk' produk.id %}" class="btn-danger" onclick="return confirm('Yakin ingin menghapus produk ini?')">Hapus</a>
-                                </div>
-                            </td>
-                        </tr>
-                        {% empty %}
-                        <tr>
-                            <td colspan="6" style="text-align: center; color: #777; padding: 25px;">Belum ada produk yang ditambahkan.</td>
-                        </tr>
-                        {% endfor %}
-                    </tbody>
-                </table>
-            </div>
-        </div>
 
-        <!-- ================= KELOLA TRANSAKSI / PESANAN ================= -->
-        <div class="admin-box">
-            <div class="header-dash">
-                <h3>Daftar Pesanan / Transaksi Masuk</h3>
+            <!-- 2. PANEL TRANSAKSI / PESANAN -->
+            <div id="panel-pesanan" class="panel-section">
+                <div class="admin-box">
+                    <div class="header-dash">
+                        <h3>Daftar Pesanan / Transaksi Masuk</h3>
+                    </div>
+                    <div class="table-responsive-wrapper">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th style="width: 5%;">No</th>
+                                    <th>Pembeli</th>
+                                    <th>Produk</th>
+                                    <th>Total Harga</th>
+                                    <th>Status</th>
+                                    <th>Input Kurir & Resi</th>
+                                    <th style="text-align: center;">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for transaksi in transaksi_list %}
+                                <tr>
+                                    <td>{{ forloop.counter }}</td>
+                                    <td style="font-weight: 500; color: #fff;">{{ transaksi.user.username }}</td>
+                                    <td>{{ transaksi.produk_nama }}</td>
+                                    <td style="color: var(--accent-orange); font-weight: 600;">Rp {{ transaksi.harga }}</td>
+                                    <td>
+                                        <span style="background: rgba(6, 182, 212, 0.15); color: var(--accent-orange); padding: 4px 10px; border-radius: 6px; font-size: 0.8rem; font-weight: bold; border: 1px solid rgba(6, 182, 212, 0.3);">
+                                            {{ transaksi.status }}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <form action="{% url 'update_resi' transaksi.id %}" method="POST" style="display: flex; gap: 6px; align-items: center;">
+                                            {% csrf_token %}
+                                            <input type="text" name="kurir" value="{{ transaksi.kurir|default_if_none:'' }}" placeholder="Kurir" class="input-resi" required>
+                                            <input type="text" name="no_resi" value="{{ transaksi.no_resi|default_if_none:'' }}" placeholder="No Resi" class="input-resi" required>
+                                            <button type="submit" class="btn-update">Simpan</button>
+                                        </form>
+                                    </td>
+                                    <td style="text-align: center;">
+                                        <div class="action-buttons">
+                                            {% if transaksi.status == 'Sedang Dikirim' %}
+                                                <a href="{% url 'konfirmasi_diterima' transaksi.id %}" class="btn-update" style="text-decoration: none; padding: 6px 10px;">Terima</a>
+                                            {% endif %}
+                                            <a href="{% url 'hapus_transaksi' transaksi.id %}" class="btn-danger" onclick="return confirm('Yakin ingin menghapus transaksi ini?')">Hapus</a>
+                                        </div>
+                                    </td>
+                                </tr>
+                                {% empty %}
+                                <tr>
+                                    <td colspan="7" style="text-align: center; color: #777; padding: 25px;">Belum ada transaksi masuk.</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
             </div>
-            <div class="table-responsive-wrapper">
-                <table class="admin-table">
-                    <thead>
-                        <tr>
-                            <th style="width: 5%;">No</th>
-                            <th>Pembeli</th>
-                            <th>Produk</th>
-                            <th>Total Harga</th>
-                            <th>Status</th>
-                            <th>Input Kurir & Resi</th>
-                            <th style="text-align: center;">Aksi</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {% for transaksi in transaksi_list %}
-                        <tr>
-                            <td>{{ forloop.counter }}</td>
-                            <td style="font-weight: 500; color: #fff;">{{ transaksi.user.username }}</td>
-                            <td>{{ transaksi.produk_nama }}</td>
-                            <td style="color: var(--accent-orange); font-weight: 600;">Rp {{ transaksi.harga }}</td>
-                            <td>
-                                <span style="background: rgba(255, 123, 0, 0.15); color: var(--accent-orange); padding: 4px 10px; border-radius: 6px; font-size: 0.8rem; font-weight: bold; border: 1px solid rgba(255, 123, 0, 0.3);">
-                                    {{ transaksi.status }}
-                                </span>
-                            </td>
-                            <td>
-                                <form action="{% url 'update_resi' transaksi.id %}" method="POST" style="display: flex; gap: 6px; align-items: center;">
-                                    {% csrf_token %}
-                                    <input type="text" name="kurir" value="{{ transaksi.kurir|default_if_none:'' }}" placeholder="Kurir" class="input-resi" required>
-                                    <input type="text" name="no_resi" value="{{ transaksi.no_resi|default_if_none:'' }}" placeholder="No Resi" class="input-resi" required>
-                                    <button type="submit" class="btn-update">Simpan</button>
-                                </form>
-                            </td>
-                            <td style="text-align: center;">
-                                <div class="action-buttons">
-                                    {% if transaksi.status == 'Sedang Dikirim' %}
-                                        <a href="{% url 'konfirmasi_diterima' transaksi.id %}" class="btn-update" style="text-decoration: none; padding: 6px 10px;">Terima</a>
-                                    {% endif %}
-                                    <a href="{% url 'hapus_transaksi' transaksi.id %}" class="btn-danger" onclick="return confirm('Yakin ingin menghapus transaksi ini?')">Hapus</a>
-                                </div>
-                            </td>
-                        </tr>
-                        {% empty %}
-                        <tr>
-                            <td colspan="7" style="text-align: center; color: #777; padding: 25px;">Belum ada transaksi masuk.</td>
-                        </tr>
-                        {% endfor %}
-                    </tbody>
-                </table>
-            </div>
-        </div>
 
-        <!-- ================= KELOLA GALERI ================= -->
-        <div class="admin-box">
-            <div class="header-dash">
-                <h3>Kelola Konten Galeri</h3>
-                <a href="{% url 'tambah_galeri' %}" class="btn-action">+ Tambah Galeri Baru</a>
+            <!-- 3. PANEL GALERI -->
+            <div id="panel-galeri" class="panel-section">
+                <div class="admin-box">
+                    <div class="header-dash">
+                        <h3>Kelola Konten Galeri</h3>
+                        <a href="{% url 'tambah_galeri' %}" class="btn-action">+ Tambah Galeri Baru</a>
+                    </div>
+                    <div class="table-responsive-wrapper">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th style="width: 5%;">No</th>
+                                    <th>Judul</th>
+                                    <th>Kategori</th>
+                                    <th style="text-align: center; width: 15%;">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for item in galeri_list %}
+                                <tr>
+                                    <td>{{ forloop.counter }}</td>
+                                    <td style="color: #fff; font-weight: 500;">{{ item.judul }}</td>
+                                    <td>{{ item.kategori }}</td>
+                                    <td style="text-align: center;">
+                                        <div class="action-buttons">
+                                            <a href="{% url 'edit_galeri' item.pk %}" class="btn-edit">Edit</a>
+                                            <a href="{% url 'hapus_galeri' item.id %}" class="btn-danger" onclick="return confirm('Yakin ingin menghapus galeri ini?')">Hapus</a>
+                                        </div>
+                                    </td>
+                                </tr>
+                                {% empty %}
+                                <tr>
+                                    <td colspan="4" style="text-align: center; color: #777; padding: 25px;">Belum ada konten galeri yang diunggah.</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
             </div>
-            <div class="table-responsive-wrapper">
-                <table class="admin-table">
-                    <thead>
-                        <tr>
-                            <th style="width: 5%;">No</th>
-                            <th>Judul</th>
-                            <th>Kategori</th>
-                            <th style="text-align: center; width: 15%;">Aksi</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {% for item in galeri_list %}
-                        <tr>
-                            <td>{{ forloop.counter }}</td>
-                            <td style="color: #fff; font-weight: 500;">{{ item.judul }}</td>
-                            <td>{{ item.kategori }}</td>
-                            <td style="text-align: center;">
-                                <div class="action-buttons">
-                                    <a href="{% url 'edit_galeri' item.pk %}" class="btn-edit">Edit</a>
-                                    <a href="{% url 'hapus_galeri' item.id %}" class="btn-danger" onclick="return confirm('Yakin ingin menghapus galeri ini?')">Hapus</a>
-                                </div>
-                            </td>
-                        </tr>
-                        {% empty %}
-                        <tr>
-                            <td colspan="4" style="text-align: center; color: #777; padding: 25px;">Belum ada konten galeri yang diunggah.</td>
-                        </tr>
-                        {% endfor %}
-                    </tbody>
-                </table>
-            </div>
-        </div>
 
-        <!-- ================= KELOLA KOPDAR BULANAN ================= -->
-        <div class="admin-box">
-            <div class="header-dash">
-                <h3>Kelola Info Kopdar Bulanan</h3>
-                <a href="{% url 'tambah_kopdar' %}" class="btn-action">+ Tambah Kopdar Baru</a>
+            <!-- 4. PANEL KOPDAR BULANAN -->
+            <div id="panel-kopdar" class="panel-section">
+                <div class="admin-box">
+                    <div class="header-dash">
+                        <h3>Kelola Info Kopdar Bulanan</h3>
+                        <a href="{% url 'tambah_kopdar' %}" class="btn-action">+ Tambah Kopdar Baru</a>
+                    </div>
+                    <div class="table-responsive-wrapper">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th style="width: 5%;">No</th>
+                                    <th>Judul</th>
+                                    <th>Tanggal</th>
+                                    <th>Lokasi</th>
+                                    <th style="text-align: center; width: 15%;">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for kopdar in kopdar_list %}
+                                <tr>
+                                    <td>{{ forloop.counter }}</td>
+                                    <td style="color: #fff; font-weight: 500;">{{ kopdar.judul }}</td>
+                                    <td>{{ kopdar.tanggal|date:"d M Y" }}</td>
+                                    <td>{{ kopdar.lokasi }}</td>
+                                    <td style="text-align: center;">
+                                        <div class="action-buttons">
+                                            <a href="{% url 'edit_kopdar' kopdar.pk %}" class="btn-edit">Edit</a>
+                                            <a href="{% url 'hapus_kopdar' kopdar.pk %}" class="btn-danger" onclick="return confirm('Yakin ingin menghapus info kopdar ini?')">Hapus</a>
+                                        </div>
+                                    </td>
+                                </tr>
+                                {% empty %}
+                                <tr>
+                                    <td colspan="5" style="text-align: center; color: #777; padding: 25px;">Belum ada info kopdar yang ditambahkan.</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
             </div>
-            <div class="table-responsive-wrapper">
-                <table class="admin-table">
-                    <thead>
-                        <tr>
-                            <th style="width: 5%;">No</th>
-                            <th>Judul</th>
-                            <th>Tanggal</th>
-                            <th>Lokasi</th>
-                            <th style="text-align: center; width: 15%;">Aksi</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {% for kopdar in kopdar_list %}
-                        <tr>
-                            <td>{{ forloop.counter }}</td>
-                            <td style="color: #fff; font-weight: 500;">{{ kopdar.judul }}</td>
-                            <td>{{ kopdar.tanggal|date:"d M Y" }}</td>
-                            <td>{{ kopdar.lokasi }}</td>
-                            <td style="text-align: center;">
-                                <div class="action-buttons">
-                                    <a href="{% url 'edit_kopdar' kopdar.pk %}" class="btn-edit">Edit</a>
-                                    <a href="{% url 'hapus_kopdar' kopdar.pk %}" class="btn-danger" onclick="return confirm('Yakin ingin menghapus info kopdar ini?')">Hapus</a>
-                                </div>
-                            </td>
-                        </tr>
-                        {% empty %}
-                        <tr>
-                            <td colspan="5" style="text-align: center; color: #777; padding: 25px;">Belum ada info kopdar yang ditambahkan.</td>
-                        </tr>
-                        {% endfor %}
-                    </tbody>
-                </table>
-            </div>
-        </div>
 
-        <!-- ================= KELOLA ANGGOTA KDB ================= -->
-        <div class="admin-box">
-            <div class="header-dash">
-                <h3>Kelola Anggota & Member KDB</h3>
-                <a href="{% url 'tambah_member' %}" class="btn-action">+ Tambah Anggota Baru</a>
+            <!-- 5. PANEL ANGGOTA KDB -->
+            <div id="panel-anggota" class="panel-section">
+                <div class="admin-box">
+                    <div class="header-dash">
+                        <h3>Kelola Anggota & Member KDB</h3>
+                        <a href="{% url 'tambah_member' %}" class="btn-action">+ Tambah Anggota Baru</a>
+                    </div>
+                    <div class="table-responsive-wrapper">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th style="width: 5%;">No</th>
+                                    <th>Nama</th>
+                                    <th>Peran</th>
+                                    <th style="text-align: center; width: 15%;">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for member in member_list %}
+                                <tr>
+                                    <td>{{ forloop.counter }}</td>
+                                    <td style="color: #fff; font-weight: 500;">{{ member.nama }}</td>
+                                    <td style="color: var(--accent-orange); font-weight: bold;">{{ member.peran }}</td>
+                                    <td style="text-align: center;">
+                                        <div class="action-buttons">
+                                            <a href="{% url 'edit_member' member.pk %}" class="btn-edit">Edit</a>
+                                            <a href="{% url 'hapus_member' member.id %}" class="btn-danger" onclick="return confirm('Yakin ingin menghapus anggota ini?')">Hapus</a>
+                                        </div>
+                                    </td>
+                                </tr>
+                                {% empty %}
+                                <tr>
+                                    <td colspan="4" style="text-align: center; color: #777; padding: 25px;">Belum ada data anggota KDB yang ditambahkan.</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
             </div>
-            <div class="table-responsive-wrapper">
-                <table class="admin-table">
-                    <thead>
-                        <tr>
-                            <th style="width: 5%;">No</th>
-                            <th>Nama</th>
-                            <th>Peran</th>
-                            <th style="text-align: center; width: 15%;">Aksi</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {% for member in member_list %}
-                        <tr>
-                            <td>{{ forloop.counter }}</td>
-                            <td style="color: #fff; font-weight: 500;">{{ member.nama }}</td>
-                            <td style="color: var(--accent-orange); font-weight: bold;">{{ member.peran }}</td>
-                            <td style="text-align: center;">
-                                <div class="action-buttons">
-                                    <a href="{% url 'edit_member' member.pk %}" class="btn-edit">Edit</a>
-                                    <a href="{% url 'hapus_member' member.id %}" class="btn-danger" onclick="return confirm('Yakin ingin menghapus anggota ini?')">Hapus</a>
-                                </div>
-                            </td>
-                        </tr>
-                        {% empty %}
-                        <tr>
-                            <td colspan="4" style="text-align: center; color: #777; padding: 25px;">Belum ada data anggota KDB yang ditambahkan.</td>
-                        </tr>
-                        {% endfor %}
-                    </tbody>
-                </table>
-            </div>
-        </div>
 
-        <!-- ================= KELOLA METODE PEMBAYARAN & NO WA ================= -->
-        <div class="admin-box">
-            <div class="header-dash">
-                <h3>Kelola Metode Pembayaran & No. WA</h3>
-                <a href="{% url 'tambah_metode_pembayaran' %}" class="btn-action">+ Tambah Metode Baru</a>
-            </div>
-            <div class="table-responsive-wrapper">
-                <table class="admin-table">
-                    <thead>
-                        <tr>
-                            <th style="width: 5%;">No</th>
-                            <th>Nama Metode / Bank / WA</th>
-                            <th>Nomor Tujuan</th>
-                            <th>Atas Nama</th>
-                            <th>Status</th>
-                            <th style="text-align: center; width: 15%;">Aksi</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {% for m in metode_list %}
-                        <tr>
-                            <td>{{ forloop.counter }}</td>
-                            <td style="color: #fff; font-weight: bold;">{{ m.nama_metode }}</td>
-                            <td style="color: var(--accent-orange); font-weight: 500;">{{ m.nomor_tujuan }}</td>
-                            <td style="color: #ccc;">{{ m.pemilik|default:"-" }}</td>
-                            <td>
-                                {% if m.is_aktif %}
-                                    <span style="background: rgba(40,167,69,0.2); color: #28a745; padding: 4px 10px; border-radius: 6px; font-size: 0.8rem; font-weight: 500;">Aktif</span>
-                                {% else %}
-                                    <span style="background: rgba(220,53,69,0.2); color: #dc3545; padding: 4px 10px; border-radius: 6px; font-size: 0.8rem; font-weight: 500;">Nonaktif</span>
-                                {% endif %}
-                            </td>
-                            <td style="text-align: center;">
-                                <div class="action-buttons">
-                                    <a href="{% url 'edit_metode_pembayaran' m.id %}" class="btn-edit">Edit</a>
-                                    <a href="{% url 'hapus_metode_pembayaran' m.id %}" class="btn-danger" onclick="return confirm('Yakin ingin menghapus metode ini?')">Hapus</a>
-                                </div>
-                            </td>
-                        </tr>
-                        {% empty %}
-                        <tr>
-                            <td colspan="6" style="text-align: center; color: #777; padding: 25px;">Belum ada metode pembayaran yang ditambahkan.</td>
-                        </tr>
-                        {% endfor %}
-                    </tbody>
-                </table>
-            </div>
-        </div>
-
-        <!-- ================= DAFTAR AKUN TERDAFTAR ================= -->
-        <div class="admin-box">
-            <div class="header-dash">
-                <h3>Daftar Akun Pengguna Terdaftar</h3>
-            </div>
-            <div class="table-responsive-wrapper">
-                <table class="admin-table">
-                    <thead>
-                        <tr>
-                            <th style="width: 5%;">No</th>
-                            <th>Username</th>
-                            <th>Email</th>
-                            <th>Tanggal Daftar</th>
-                            <th>Status Akun</th>
-                            <th style="text-align: center; width: 20%;">Aksi</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {% for u in user_list %}
-                        <tr>
-                            <td>{{ forloop.counter }}</td>
-                            <td style="color: #fff; font-weight: 500;">{{ u.username }}</td>
-                            <td style="color: #ccc;">{{ u.email|default:"-" }}</td>
-                            <td>{{ u.date_joined|date:"d M Y H:i" }}</td>
-                            <td>
-                                {% if u.is_superuser or u.is_staff %}
-                                    <span class="badge-kat-admin">Admin</span>
-                                {% elif u.is_active %}
-                                    <span style="background: rgba(40,167,69,0.2); color: #28a745; padding: 4px 10px; border-radius: 6px; font-size: 0.8rem; font-weight: 500;">Member Aktif</span>
-                                {% else %}
-                                    <span style="background: rgba(220,53,69,0.2); color: #dc3545; padding: 4px 10px; border-radius: 6px; font-size: 0.8rem; font-weight: 500;">Nonaktif</span>
-                                {% endif %}
-                            </td>
-                            <td style="text-align: center;">
-                                {% if u.is_superuser or u.is_staff %}
-                                    <span style="color: #777; font-size: 0.8rem;">Dilindungi</span>
-                                {% else %}
-                                    <div class="action-buttons">
-                                        {% if u.is_active %}
-                                            <a href="{% url 'toggle_status_user' u.id %}" class="btn-edit" onclick="return confirm('Admin setuju menonaktifkan akun member {{ u.username }}?')">Nonaktifkan</a>
+            <!-- 6. PANEL METODE PEMBAYARAN & NO WA -->
+            <div id="panel-pembayaran" class="panel-section">
+                <div class="admin-box">
+                    <div class="header-dash">
+                        <h3>Kelola Metode Pembayaran & No. WA</h3>
+                        <a href="{% url 'tambah_metode_pembayaran' %}" class="btn-action">+ Tambah Metode Baru</a>
+                    </div>
+                    <div class="table-responsive-wrapper">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th style="width: 5%;">No</th>
+                                    <th>Nama Metode / Bank / WA</th>
+                                    <th>Nomor Tujuan</th>
+                                    <th>Atas Nama</th>
+                                    <th>Status</th>
+                                    <th style="text-align: center; width: 15%;">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for m in metode_list %}
+                                <tr>
+                                    <td>{{ forloop.counter }}</td>
+                                    <td style="color: #fff; font-weight: bold;">{{ m.nama_metode }}</td>
+                                    <td style="color: var(--accent-orange); font-weight: 500;">{{ m.nomor_tujuan }}</td>
+                                    <td style="color: #ccc;">{{ m.pemilik|default:"-" }}</td>
+                                    <td>
+                                        {% if m.is_aktif %}
+                                            <span style="background: rgba(40,167,69,0.2); color: #28a745; padding: 4px 10px; border-radius: 6px; font-size: 0.8rem; font-weight: 500;">Aktif</span>
                                         {% else %}
-                                            <a href="{% url 'toggle_status_user' u.id %}" class="btn-update" onclick="return confirm('Admin setuju mengaktifkan kembali akun member {{ u.username }}?')">Aktifkan</a>
+                                            <span style="background: rgba(220,53,69,0.2); color: #dc3545; padding: 4px 10px; border-radius: 6px; font-size: 0.8rem; font-weight: 500;">Nonaktif</span>
                                         {% endif %}
-                                        <a href="{% url 'hapus_user' u.id %}" class="btn-danger" onclick="return confirm('Admin setuju menghapus permanen akun member {{ u.username }}?')">Hapus</a>
-                                    </div>
-                                {% endif %}
-                            </td>
-                        </tr>
-                        {% empty %}
-                        <tr>
-                            <td colspan="6" style="text-align: center; color: #777; padding: 25px;">Belum ada akun yang terdaftar.</td>
-                        </tr>
-                        {% endfor %}
-                    </tbody>
-                </table>
-            </div>
-        </div>
-        
-        <!-- ================= KELOLA & BALAS CHAT MASUK DARI USER ================= -->
-        <div class="admin-box" style="margin-bottom: 0;">
-            <div class="header-dash">
-                <h3>Pesan Masuk dari Pelanggan</h3>
+                                    </td>
+                                    <td style="text-align: center;">
+                                        <div class="action-buttons">
+                                            <a href="{% url 'edit_metode_pembayaran' m.id %}" class="btn-edit">Edit</a>
+                                            <a href="{% url 'hapus_metode_pembayaran' m.id %}" class="btn-danger" onclick="return confirm('Yakin ingin menghapus metode ini?')">Hapus</a>
+                                        </div>
+                                    </td>
+                                </tr>
+                                {% empty %}
+                                <tr>
+                                    <td colspan="6" style="text-align: center; color: #777; padding: 25px;">Belum ada metode pembayaran yang ditambahkan.</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
             </div>
 
-            <div class="chat-container" style="margin-top: 15px;">
-                {% for user_lawan, daftar_pesan in chats_by_user.items %}
-                    <details>
-                        <summary>
-                            <span>👤 Chat dengan: <span style="color: var(--accent-orange);">{{ user_lawan.username }}</span></span>
-                            <span style="background: #222; padding: 4px 10px; border-radius: 12px; font-size: 0.8rem; color: #aaa; border: 1px solid #333;">{{ daftar_pesan|length }} Pesan</span>
-                        </summary>
+            <!-- 7. PANEL DAFTAR AKUN TERDAFTAR -->
+            <div id="panel-user" class="panel-section">
+                <div class="admin-box">
+                    <div class="header-dash">
+                        <h3>Daftar Akun Pengguna Terdaftar</h3>
+                    </div>
+                    <div class="table-responsive-wrapper">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th style="width: 5%;">No</th>
+                                    <th>Username</th>
+                                    <th>Email</th>
+                                    <th>Tanggal Daftar</th>
+                                    <th>Status Akun</th>
+                                    <th style="text-align: center; width: 20%;">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for u in user_list %}
+                                <tr>
+                                    <td>{{ forloop.counter }}</td>
+                                    <td style="color: #fff; font-weight: 500;">{{ u.username }}</td>
+                                    <td style="color: #ccc;">{{ u.email|default:"-" }}</td>
+                                    <td>{{ u.date_joined|date:"d M Y H:i" }}</td>
+                                    <td>
+                                        {% if u.is_superuser or u.is_staff %}
+                                            <span class="badge-kat-admin">Admin</span>
+                                        {% elif u.is_active %}
+                                            <span style="background: rgba(40,167,69,0.2); color: #28a745; padding: 4px 10px; border-radius: 6px; font-size: 0.8rem; font-weight: 500;">Member Aktif</span>
+                                        {% else %}
+                                            <span style="background: rgba(220,53,69,0.2); color: #dc3545; padding: 4px 10px; border-radius: 6px; font-size: 0.8rem; font-weight: 500;">Nonaktif</span>
+                                        {% endif %}
+                                    </td>
+                                    <td style="text-align: center;">
+                                        {% if u.is_superuser or u.is_staff %}
+                                            <span style="color: #777; font-size: 0.8rem;">Dilindungi</span>
+                                        {% else %}
+                                            <div class="action-buttons">
+                                                {% if u.is_active %}
+                                                    <a href="{% url 'toggle_status_user' u.id %}" class="btn-edit" onclick="return confirm('Admin setuju menonaktifkan akun member {{ u.username }}?')">Nonaktifkan</a>
+                                                {% else %}
+                                                    <a href="{% url 'toggle_status_user' u.id %}" class="btn-update" onclick="return confirm('Admin setuju mengaktifkan kembali akun member {{ u.username }}?')">Aktifkan</a>
+                                                {% endif %}
+                                                <a href="{% url 'hapus_user' u.id %}" class="btn-danger" onclick="return confirm('Admin setuju menghapus permanen akun member {{ u.username }}?')">Hapus</a>
+                                            </div>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                                {% empty %}
+                                <tr>
+                                    <td colspan="6" style="text-align: center; color: #777; padding: 25px;">Belum ada akun yang terdaftar.</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
 
-                        <div style="margin-top: 15px; padding-top: 15px; border-top: 1px solid #222; max-height: 320px; overflow-y: auto; padding-right: 5px;">
-                            {% for chat in daftar_pesan %}
-                                <div class="{% if chat.pengirim == request.user %}chat-row-admin{% else %}chat-row-user{% endif %}">
-                                    <small style="color: #777; font-size: 0.75rem;">{{ chat.waktu_kirim|date:"d M Y H:i" }}</small><br>
+            <!-- 8. PANEL PESAN MASUK DARI PELANGGAN -->
+            <div id="panel-chat" class="panel-section">
+                <div class="admin-box">
+                    <div class="header-dash">
+                        <h3>Pesan Masuk dari Pelanggan</h3>
+                    </div>
 
-                                    <div class="chat-bubble {% if chat.pengirim == request.user %}admin{% else %}user{% endif %}">
-                                        {{ chat.isi_pesan }}
-                                    </div>
+                    <div class="chat-container" style="margin-top: 15px;">
+                        {% for user_lawan, daftar_pesan in chats_by_user.items %}
+                            <details>
+                                <summary>
+                                    <span>👤 Chat dengan: <span style="color: var(--accent-orange);">{{ user_lawan.username }}</span></span>
+                                    <span style="background: #222; padding: 4px 10px; border-radius: 12px; font-size: 0.8rem; color: #aaa; border: 1px solid #333;">{{ daftar_pesan|length }} Pesan</span>
+                                </summary>
 
-                                    <a href="{% url 'hapus_chat' chat.id %}" style="color: #e74c3c; font-size: 11px; margin-left: 6px; text-decoration: none; font-weight: bold;" onclick="return confirm('Hapus pesan ini?')">[Hapus]</a>
+                                <div style="margin-top: 15px; padding-top: 15px; border-top: 1px solid #222; max-height: 320px; overflow-y: auto; padding-right: 5px;">
+                                    {% for chat in daftar_pesan %}
+                                        <div class="{% if chat.pengirim == request.user %}chat-row-admin{% else %}chat-row-user{% endif %}">
+                                            <small style="color: #777; font-size: 0.75rem;">{{ chat.waktu_kirim|date:"d M Y H:i" }}</small><br>
+
+                                            <div class="chat-bubble {% if chat.pengirim == request.user %}admin{% else %}user{% endif %}">
+                                                {{ chat.isi_pesan }}
+                                            </div>
+
+                                            <a href="{% url 'hapus_chat' chat.id %}" style="color: #e74c3c; font-size: 11px; margin-left: 6px; text-decoration: none; font-weight: bold;" onclick="return confirm('Hapus pesan ini?')">[Hapus]</a>
+                                        </div>
+                                    {% endfor %}
+
+                                    <form action="{% url 'kirim_chat' %}" method="POST" style="margin-top: 20px; display: flex; gap: 8px;">
+                                        {% csrf_token %}
+                                        <input type="hidden" name="penerima_id" value="{{ user_lawan.id }}">
+                                        <input type="text" name="isi_pesan" placeholder="Balas {{ user_lawan.username }}..." required autocomplete="off"
+                                               style="flex: 1; padding: 10px 14px; border-radius: 8px; border: 1px solid #333; background: #181818; color: #fff; font-size: 0.85rem; outline: none; transition: border-color 0.3s;"
+                                               onfocus="this.style.borderColor='#06b6d4'" onblur="this.style.borderColor='#333'">
+                                        <button type="submit" class="btn-update">Kirim</button>
+                                    </form>
                                 </div>
-                            {% endfor %}
-
-                            <form action="{% url 'kirim_chat' %}" method="POST" style="margin-top: 20px; display: flex; gap: 8px;">
-                                {% csrf_token %}
-                                <input type="hidden" name="penerima_id" value="{{ user_lawan.id }}">
-                                <input type="text" name="isi_pesan" placeholder="Balas {{ user_lawan.username }}..." required autocomplete="off"
-                                       style="flex: 1; padding: 10px 14px; border-radius: 8px; border: 1px solid #333; background: #181818; color: #fff; font-size: 0.85rem; outline: none; transition: border-color 0.3s;"
-                                       onfocus="this.style.borderColor='#ff7b00'" onblur="this.style.borderColor='#333'">
-                                <button type="submit" class="btn-update">Kirim</button>
-                            </form>
-                        </div>
-                    </details>
-                {% empty %}
-                    <p style="color: #777; text-align: center; padding: 25px;">Belum ada pesan chat masuk dari user.</p>
-                {% endfor %}
+                            </details>
+                        {% empty %}
+                            <p style="color: #777; text-align: center; padding: 25px;">Belum ada pesan chat masuk dari user.</p>
+                        {% endfor %}
+                    </div>
+                </div>
             </div>
-        </div>
 
+        </div>
     </div>
 
     <footer class="footer-kdb">
@@ -704,6 +870,27 @@
             </div>
         </div>
     </footer>
+
+    <script>
+        function bukaPanel(panelId, btnElement) {
+            document.querySelectorAll('.panel-section').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+
+            const target = document.getElementById(panelId);
+            if (target) target.classList.add('active');
+            if (btnElement) btnElement.classList.add('active');
+
+            localStorage.setItem('activeAdminPanel', panelId);
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const lastPanel = localStorage.getItem('activeAdminPanel');
+            if (lastPanel && document.getElementById(lastPanel)) {
+                const btn = document.querySelector(`.tab-btn[onclick*="${lastPanel}"]`);
+                bukaPanel(lastPanel, btn);
+            }
+        });
+    </script>
 
 </body>
 </html>
