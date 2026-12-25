@@ -42,11 +42,11 @@
         .nav-links a {
             position: relative;
             transition: color 0.3s ease;
-            color: #ffffff !important; /* Warna default teks putih */
+            color: #ffffff !important;
             text-decoration: none;
         }
         .nav-links a:hover {
-            color: #06b6d4 !important; /* Berubah jadi biru saat kursor mendekat */
+            color: #06b6d4 !important;
         }
         .nav-links a::after {
             content: '';
@@ -55,7 +55,7 @@
             height: 2px;
             bottom: -4px;
             left: 0;
-            background-color: #06b6d4; /* Garis bawah juga jadi biru */
+            background-color: #06b6d4;
             transition: width 0.3s ease;
         }
         .nav-links a:hover::after { width: 100%; }
@@ -216,6 +216,72 @@
             transition: opacity 0.2s;
         }
         .chat-submit:hover { opacity: 0.9 !important; }
+
+        /* === Responsive Mobile UI/UX (Android & iPhone) === */
+        @media screen and (max-width: 768px) {
+            html, body {
+                overflow-x: hidden !important;
+                max-width: 100vw !important;
+            }
+
+            .navbar {
+                padding: 10px 12px !important;
+                flex-direction: column !important;
+                align-items: center !important;
+                justify-content: center !important;
+                gap: 10px !important;
+            }
+
+            .logo-section img, .logo-img {
+                height: 36px !important;
+                max-width: 130px !important;
+            }
+
+            .nav-links {
+                width: 100% !important;
+                display: flex !important;
+                flex-wrap: wrap !important;
+                align-items: center !important;
+                justify-content: center !important;
+                gap: 8px 12px !important;
+                overflow-x: visible !important;
+                white-space: normal !important;
+                padding: 0 !important;
+            }
+
+            .nav-links a {
+                font-size: 0.78rem !important;
+                padding: 4px 6px !important;
+            }
+
+            .btn-masuk, .btn-keluar {
+                padding: 5px 12px !important;
+                font-size: 0.75rem !important;
+            }
+
+            main.content-section {
+                padding: 16px 12px !important;
+                margin: 15px auto !important;
+            }
+
+            .profile-container {
+                padding: 20px 16px !important;
+            }
+
+            input[type="text"],
+            input[type="email"],
+            input[type="password"],
+            .chat-input {
+                font-size: 16px !important;
+            }
+
+            .chat-window {
+                width: calc(100vw - 24px) !important;
+                right: 12px !important;
+                bottom: 85px !important;
+                height: 60vh !important;
+            }
+        }
     </style>
 </head>
 <body>
@@ -357,7 +423,7 @@
     <div class="chat-window" id="chatWindow">
         <div class="chat-header" id="chat-box">
             <div>Chat <span>Bogor Diecasters</span></div>
-            <button class="close-chat" onclick="toggleChat()">&times;</button>
+            <button class="close-chat" onclick="toggleChat()">×</button>
         </div>
         <div class="chat-body" id="chatBody">
             <div class="chat-bubble admin">
