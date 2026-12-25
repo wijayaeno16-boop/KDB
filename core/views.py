@@ -286,6 +286,7 @@ def dashboard_penjual(request):
       'member_list': MemberKDB.objects.all().order_by('-id'),
       'metode_list': MetodePembayaran.objects.all().order_by('-id'),
       'kopdar_list': Kopdar.objects.all().order_by('-tanggal'),
+      'user_list': User.objects.all().order_by('-date_joined'),
       'chats_by_user': chats_by_user,
   }
   return render(request, 'penjual/dashboard.html', context)

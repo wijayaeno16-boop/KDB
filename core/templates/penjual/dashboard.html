@@ -593,6 +593,47 @@
             </div>
         </div>
 
+        <!-- ================= DAFTAR AKUN TERDAFTAR ================= -->
+        <div class="admin-box">
+            <div class="header-dash">
+                <h3>Daftar Akun Pengguna Terdaftar</h3>
+            </div>
+            <div class="table-responsive-wrapper">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 5%;">No</th>
+                            <th>Username</th>
+                            <th>Email</th>
+                            <th>Tanggal Daftar</th>
+                            <th>Status Akun</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for u in user_list %}
+                        <tr>
+                            <td>{{ forloop.counter }}</td>
+                            <td style="color: #fff; font-weight: 500;">{{ u.username }}</td>
+                            <td style="color: #ccc;">{{ u.email|default:"-" }}</td>
+                            <td>{{ u.date_joined|date:"d M Y H:i" }}</td>
+                            <td>
+                                {% if u.is_superuser or u.is_staff %}
+                                    <span class="badge-kat-admin">Admin</span>
+                                {% else %}
+                                    <span style="background: rgba(40,167,69,0.2); color: #28a745; padding: 4px 10px; border-radius: 6px; font-size: 0.8rem; font-weight: 500;">Member</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="5" style="text-align: center; color: #777; padding: 25px;">Belum ada akun yang terdaftar.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
         <!-- ================= KELOLA & BALAS CHAT MASUK DARI USER ================= -->
         <div class="admin-box" style="margin-bottom: 0;">
             <div class="header-dash">
