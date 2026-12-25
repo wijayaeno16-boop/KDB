@@ -131,11 +131,10 @@
 
         .main-panel-content {
             flex: 1;
-            min-width: 0; /* Mencegah tabel melebar keluar layar */
+            min-width: 0;
             width: 100%;
         }
 
-        /* Sembunyikan semua panel kecuali yang aktif */
         .panel-section {
             display: none;
             animation: fadeInUp 0.35s ease both;
@@ -534,6 +533,7 @@
                                     <th>Produk</th>
                                     <th>Total Harga</th>
                                     <th>Status</th>
+                                    <th>Bukti Bayar</th>
                                     <th>Input Kurir & Resi</th>
                                     <th style="text-align: center;">Aksi</th>
                                 </tr>
@@ -549,6 +549,16 @@
                                         <span style="background: rgba(6, 182, 212, 0.15); color: var(--accent-orange); padding: 4px 10px; border-radius: 6px; font-size: 0.8rem; font-weight: bold; border: 1px solid rgba(6, 182, 212, 0.3);">
                                             {{ transaksi.status }}
                                         </span>
+                                    </td>
+                                    <td>
+                                        {% if transaksi.bukti_pembayaran %}
+                                            <a href="{{ transaksi.bukti_pembayaran.url }}" target="_blank" style="display: inline-flex; align-items: center; gap: 6px; color: #06b6d4; text-decoration: none; font-size: 0.82rem; font-weight: 600;">
+                                                <img src="{{ transaksi.bukti_pembayaran.url }}" alt="Bukti" style="width: 36px; height: 36px; object-fit: cover; border-radius: 6px; border: 1px solid #333;">
+                                                Lihat
+                                            </a>
+                                        {% else %}
+                                            <span style="color: #777; font-size: 0.8rem;">Belum upload</span>
+                                        {% endif %}
                                     </td>
                                     <td>
                                         <form action="{% url 'update_resi' transaksi.id %}" method="POST" style="display: flex; gap: 6px; align-items: center;">
@@ -569,7 +579,7 @@
                                 </tr>
                                 {% empty %}
                                 <tr>
-                                    <td colspan="7" style="text-align: center; color: #777; padding: 25px;">Belum ada transaksi masuk.</td>
+                                    <td colspan="8" style="text-align: center; color: #777; padding: 25px;">Belum ada transaksi masuk.</td>
                                 </tr>
                                 {% endfor %}
                             </tbody>
@@ -813,27 +823,6 @@
                     </div>
                 </div>
             </div>
-
-            <div style="margin-top: 12px; padding-top: 12px; border-top: 1px solid #222;">
-    <span style="color: #777; font-size: 11px; display: block; text-transform: uppercase; margin-bottom: 8px;">Bukti Pembayaran (PNG/JPG):</span>
-    
-    {% if trx.bukti_pembayaran %}
-        <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
-            <a href="{{ trx.bukti_pembayaran.url }}" target="_blank" style="color: #06b6d4; font-size: 0.85rem; text-decoration: none; font-weight: bold;">
-                🖼️ Lihat Bukti Pembayaran ↗
-            </a>
-            <span style="color: #4caf50; font-size: 0.8rem;">✔ Sudah diunggah</span>
-        </div>
-    {% endif %}
-
-    <form action="{% url 'upload_bukti_pembayaran' trx.id %}" method="POST" enctype="multipart/form-data" style="display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; align-items: center;">
-        {% csrf_token %}
-        <input type="file" name="bukti_pembayaran" accept="image/png, image/jpeg, image/jpg" required style="font-size: 0.8rem; color: #ccc; max-width: 220px;">
-        <button type="submit" style="background: #06b6d4; color: #000; border: none; padding: 6px 12px; border-radius: 6px; font-weight: bold; font-size: 0.8rem; cursor: pointer;">
-            {% if trx.bukti_pembayaran %}Ganti Bukti{% else %}Upload Bukti{% endif %}
-        </button>
-    </form>
-</div>
 
             <!-- 8. PANEL PESAN MASUK DARI PELANGGAN -->
             <div id="panel-chat" class="panel-section">
