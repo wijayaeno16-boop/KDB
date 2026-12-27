@@ -9,6 +9,7 @@ from django.contrib.auth.models import User
 from django.shortcuts import get_object_or_404, redirect, render
 from django.core.mail import send_mail
 from django.core.cache import cache
+from django.http import HttpResponse
 from .forms import MemberKDBForm, ProdukForm, MetodePembayaranForm, KopdarForm
 from .models import GaleriItem, MemberKDB, PesanChat, Produk, Transaksi, MetodePembayaran, PasswordResetOTP, Kopdar
 
@@ -749,3 +750,29 @@ def upload_bukti_pembayaran(request, transaksi_id):
   else:
     messages.error(request, 'Gagal mengunggah bukti pembayaran. Pilih file gambar terlebih dahulu.')
   return redirect('riwayat_transaksi')
+
+  def robots_txt(request):
+    content = (
+        "User-agent: *\n"
+        "Allow: /\n"
+        "Sitemap: https://komunitasdiecastbogor.com/sitemap.xml\n"
+    )
+    return HttpResponse(content, content_type="text/plain")
+
+def sitemap_xml(request):
+    content = """<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+    <url>
+        <loc>https://komunitasdiecastbogor.com/</loc>
+        <priority>1.0</priority>
+    </url>
+    <url>
+        <loc>https://komunitasdiecastbogor.com/jualan/</loc>
+        <priority>0.9</priority>
+    </url>
+    <url>
+        <loc>https://komunitasdiecastbogor.com/galeri/</loc>
+        <priority>0.8</priority>
+    </url>
+</urlset>"""
+    return HttpResponse(content, content_type="application/xml")

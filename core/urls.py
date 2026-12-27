@@ -73,4 +73,6 @@ urlpatterns = [
     path('penjual/hapus-kopdar/<int:pk>/', views.hapus_kopdar, name='hapus_kopdar'),
     path('penjual/user/toggle/<int:pk>/', views.toggle_status_user, name='toggle_status_user'),
     path('penjual/user/hapus/<int:pk>/', views.hapus_user, name='hapus_user'),
+    path('robots.txt', views.robots_txt, name='robots_txt'),
+    path('sitemap.xml', views.sitemap_xml, name='sitemap_xml'),
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
