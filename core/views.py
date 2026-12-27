@@ -751,13 +751,14 @@ def upload_bukti_pembayaran(request, transaksi_id):
     messages.error(request, 'Gagal mengunggah bukti pembayaran. Pilih file gambar terlebih dahulu.')
   return redirect('riwayat_transaksi')
 
-  def robots_txt(request):
+def robots_txt(request):
     content = (
         "User-agent: *\n"
         "Allow: /\n"
         "Sitemap: https://komunitasdiecastbogor.com/sitemap.xml\n"
     )
     return HttpResponse(content, content_type="text/plain")
+
 
 def sitemap_xml(request):
     content = """<?xml version="1.0" encoding="UTF-8"?>
