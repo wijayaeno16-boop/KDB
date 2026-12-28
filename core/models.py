@@ -209,8 +209,8 @@ class Kopdar(models.Model):
         return self.judul
 
     def get_image_url(self):
-        if self.gambar_url:
-            return self.gambar_url
-        if self.gambar:
-            return self.gambar.url
-        return None
+      if self.gambar_url and self.gambar_url.strip():
+        return ubah_ke_direct_link(self.gambar_url)
+      if self.gambar:
+        return self.gambar.url
+      return None
